@@ -1,4 +1,4 @@
-/* Shared parts, ported from Passbook Noir. Nothing screen-specific lives here.
+/* Shared parts. Nothing screen-specific lives here.
    Sections: dot matrix, buttons, terminal, syntax colors, code block, paper and ledger,
    ticket, verdict band and validation slot, help slip, stamp, toast, popover, modal, sheet,
    security print (rosette, weave). */

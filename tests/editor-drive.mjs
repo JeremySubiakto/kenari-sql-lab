@@ -419,7 +419,7 @@ async function phone(b) {
   const bar = await p.ev(`(() => { const k = document.querySelector('.ed-keybar'); if (!k || k.hidden) return null; const r = k.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, h: r.height, vh: innerHeight, keys: [...k.querySelectorAll('.ed-key')].filter((x) => x.offsetParent).map((x) => { const q = x.getBoundingClientRect(); return [x.textContent, q.width, q.height]; }) }; })()`);
   ok(bar && Math.abs(bar.bottom - bar.vh) < 1, 'key bar shows at the bottom while focused', bar);
   ok(bar && bar.keys.every(([, w, hh]) => w >= 44 && hh >= 44), 'all keys are 44px or larger', bar && bar.keys);
-  ok(bar && bar.keys.map((k) => k[0]).join(' ').startsWith('Next blank SELECT FROM WHERE * , \' = ( ) ; AND GROUP BY ORDER BY'), 'the keys from the spec', bar && bar.keys.map((k) => k[0]));
+  ok(bar && bar.keys.map((k) => k[0]).join(' ').startsWith('Next blank SELECT FROM WHERE * , \' = ( ) ; AND GROUP BY ORDER BY'), 'the phone keys, in order', bar && bar.keys.map((k) => k[0]));
   await p.shot('phone-keybar');
 
   /* Tapping a key keeps focus and inserts */

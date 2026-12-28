@@ -1,5 +1,4 @@
-/* Home, Journey, Passbook and the rank-up sheet. Ported from Passbook Noir, with Level Up's route and rank-up
-   structure and Green-bar's ledger jokes. Owned by the home module. Tokens only, no literal colors.
+/* Home, Journey, Passbook and the rank-up sheet. Tokens only, no literal colors.
    Sections: hero, main button, stats, mini route, live query, journey, passbook, foot, rank-up, phone, print. */
 
 .hm{display:flex;flex-direction:column;min-width:0}

@@ -1,11 +1,11 @@
 /*
- * Kenari.Mission: the heart of the product. See docs/DESIGN.md.
+ * Kenari.Mission: the mission screen.
  *
  * Desktop: two panes, each scrolling on its own. The right pane is a stage over a docked console.
  * Everything the database says back rises out of the console as paper and covers the stage, so
  * nothing shifts.
  *
- * Phone (below 1000px, see docs/PHONE.md): an app, not a page. One locked screen with a mission bar,
+ * Phone (below 1000px): one locked screen with a mission bar,
  * Learn | Task | Result tabs, one step at a time, and a fixed bottom bar with one main action. The same
  * parts are used. root.dataset.step says which step shows, and mission.css does the rest.
  *
@@ -1202,7 +1202,7 @@
 
     function claudeBtn(outcome, sql) {
       return el('button', {
-        type: 'button', class: 'tlink ms-claude', text: 'Copy for AI',
+        type: 'button', class: 'tlink ms-copyai', text: 'Copy for AI',
         onClick: () => UI.copyForClaude({ kind: review ? 'review' : 'mission', lesson, sql, outcome })
       });
     }

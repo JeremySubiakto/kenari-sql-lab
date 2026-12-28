@@ -1,5 +1,5 @@
 /*
- * Kenari.UI: shared DOM helpers and the signature pieces ported from Passbook Noir.
+ * Kenari.UI: shared DOM helpers and the parts every screen uses.
  * Sections: helpers, SQL highlight, rich text and glossary, code block, ledger, toast and copy,
  * dialogs, dot matrix and icons, stamp, rosettes and guilloche, sound, theme, Copy for AI.
  */

@@ -1,4 +1,4 @@
-/* The mission screen, owned by the mission agent. Review reuses it. See docs/DESIGN.md and docs/PHONE.md.
+/* The mission screen. Review reuses it.
    Sections: frame, left pane, example, bridge, right pane, ticket, tables, quiz, order,
    console, hints, paper and verdict, help slip, phone (everything below 1000px wide lives there). */
 
@@ -371,7 +371,7 @@ button.col:hover code{text-decoration:underline;text-underline-offset:3px}
   .ms-enter{display:none}
 }
 
-/* ---------- Phone and tablet: an app, not a page. See docs/PHONE.md ---------- */
+/* ---------- Phone and tablet ---------- */
 /* These parts exist at every size and only show below 1000px. */
 .ms-mbar,.ms-segs,.ms-chips,.ms-req1,.ms-try,.ms-edit,.ms-ex-t,.ms-copy-w{display:none}
 

@@ -1,6 +1,6 @@
 /*
  * Kenari.Home: the hero with its live query, the Journey, the Passbook and the rank-up sheet.
- * Routes #/, #/journey and #/passbook. See docs/DESIGN.md.
+ * Routes #/, #/journey and #/passbook.
  * Every count and title comes from the lesson files through Kenari.levels and Kenari.lessons.
  *
  * Kenari.Home.rankUp(level) shows the rank-up sheet. It takes a level object or a level number

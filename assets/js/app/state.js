@@ -1,6 +1,6 @@
 /*
  * Kenari.State: progress and settings in localStorage, always in try/catch with an in-memory
- * fallback, so the app keeps working when storage is blocked. See docs/APP-API.md.
+ * fallback, so the app keeps working when storage is blocked.
  * Dates are the learner's local calendar day, as YYYY-MM-DD.
  */
 (function () {

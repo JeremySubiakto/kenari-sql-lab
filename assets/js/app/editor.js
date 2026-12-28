@@ -11,7 +11,6 @@
  * - The tokenizer keeps every character of the text, so the layers always hold the same string.
  *
  * Every edit made here goes through execCommand when the textarea has focus, so the browser's own undo keeps working.
- * API: docs/APP-API.md, under Kenari.Editor.
  */
 (function () {
   'use strict';

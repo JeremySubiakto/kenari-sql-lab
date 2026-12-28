@@ -1,5 +1,5 @@
 /*
- * Kenari.Share: the "Share this rank" picture on the rank-up sheet. See docs/APP-API.md.
+ * Kenari.Share: the "Share this rank" picture on the rank-up sheet.
  * A page of the mission passbook with the level's rank stamp, drawn on a canvas on this device
  * as a 1080x1350 PNG. Nothing is uploaded.
  * The rows are the passbook's own lines: the last three passes up to the one that cleared the level,
@@ -9,7 +9,7 @@
   'use strict';
   const K = (window.Kenari = window.Kenari || {});
 
-  /* The approved mock is 540x675 CSS px, drawn at 2x. Every position here is measured from it, in CSS px,
+  /* The card is 540x675 CSS px, drawn at 2x. Positions are in CSS px,
      with rules and baselines on the device-pixel grid, as the browser drew them. */
   const W = 540;
   const H = 675;
@@ -176,7 +176,7 @@
     const canvas = document.createElement('canvas');
     canvas.width = W * S;
     canvas.height = H * S;
-    /* In the page, hidden, the canvas sets its words with the page's own font smoothing, as the mock was. */
+    /* In the page, hidden, the canvas sets its words with the page's own font smoothing. */
     canvas.hidden = true;
     document.body.append(canvas);
     try {

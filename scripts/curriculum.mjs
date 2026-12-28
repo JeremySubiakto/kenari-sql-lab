@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Prints docs/CURRICULUM.md from the lesson files, so it can never drift: node --no-warnings scripts/curriculum.mjs > docs/CURRICULUM.md */
+/* Prints an outline of the course from the lesson files: node --no-warnings scripts/curriculum.mjs */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';

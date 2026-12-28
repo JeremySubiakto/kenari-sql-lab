@@ -1,5 +1,5 @@
 /*
- * Kenari.Engine: the page's only door to SQLite. See docs/APP-API.md.
+ * Kenari.Engine: the page's only door to SQLite.
  * Jobs run one at a time. Each job gets 8 seconds. After that the worker is terminated,
  * a new one starts from the saved seed bytes, and the job rejects with {type:'timeout'}.
  */
