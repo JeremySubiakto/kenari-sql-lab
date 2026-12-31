@@ -201,21 +201,19 @@
     }
   }
 
-  /* ---------- The opening shows the course's own rows and counts ---------- */
-  async function testIntro() {
-    const where = 'intro';
-    const I = K.Intro && K.Intro.data;
-    check(!!I, where, 'Kenari.Intro.data is missing');
-    if (!I) return;
-    const rows = async (sql) => (await K.Engine.run(sql, { db: 'reference' })).results[0].rows;
-    const loans = await rows('SELECT loan_id, branch_id, product, dpd, outstanding FROM loans ORDER BY loan_id LIMIT 40');
-    check(JSON.stringify(loans) === JSON.stringify(I.LOANS), where, 'the 40 loans in the opening must match the database');
-    const names = await rows('SELECT branch_id, branch_name FROM branches ORDER BY branch_id');
-    check(names.length === I.BRANCH.length - 1 && names.every((r) => I.BRANCH[r[0]] === r[1]), where, 'the opening\'s branch names must match the database');
-    const over = await rows('SELECT b.branch_name, COUNT(*) FROM loans l JOIN branches b ON b.branch_id = l.branch_id WHERE l.dpd > 90 GROUP BY b.branch_name');
-    const want = new Map(over.map((r) => [r[0], r[1]]));
-    check(over.length === I.OVER.length && I.OVER.every((o) => want.get(o[0]) === o[1]), where, 'the opening\'s loans over 90 days per branch must match the database');
-    check(I.OVER.every((o, i) => i === 0 || I.OVER[i - 1][1] >= o[1]), where, 'the opening\'s bars must be longest first');
+  /* ---------- The story knows every level and every caller ---------- */
+  function testStory() {
+    const where = 'story';
+    const D = K.Story && K.Story.data;
+    check(!!D, where, 'Kenari.Story.data is missing');
+    if (!D) return;
+    const people = new Set(K.lessons.map((l) => l.from).filter(Boolean));
+    check(D.ROOM.length === K.levels.length + 1, where, 'the room needs one line per level');
+    K.levels.filter((l) => l.n > 0).forEach((l) => {
+      const call = D.CALLS[l.n];
+      check(!!call && people.has(call[0]), where, 'Level ' + l.n + ' needs a caller who also asks for something in the lessons');
+    });
+    D.OPENING.forEach((o) => check(!!(o.pic && o.alt && o.text), where, 'a scene of the opening needs a picture, a description and words'));
   }
 
   /* ---------- The engine's promises ---------- */
@@ -415,7 +413,7 @@
     }
     paint('Testing the engine\'s promises, including an 8-second timeout.');
     try { await testEngine(); } catch (e) { check(false, 'engine', 'crash: ' + (e.stack || e.message || JSON.stringify(e))); }
-    try { await testIntro(); } catch (e) { check(false, 'intro', 'crash: ' + (e.stack || e.message || JSON.stringify(e))); }
+    try { testStory(); } catch (e) { check(false, 'story', 'crash: ' + (e.stack || e.message || JSON.stringify(e))); }
 
     report.ms = Math.round(performance.now() - t0);
     report.passed = total - failures.length;

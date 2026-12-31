@@ -29,19 +29,12 @@
 })();
 </script>
 <script>
-/* The opening (assets/js/app/intro.js) plays once a visit, and only when a visit starts on Home. It is decided before
-   first paint, so Home never flashes ahead of it: html.kn-cover hides the page until main.js starts the opening.
-   The visit is marked on its first page, whatever the screen, so a later reload of Home does not play it mid-visit.
-   ?nointro skips it and ?intro forces it. Not in a hidden tab, and not in forced colors (it needs its own colours). */
+/* The first visit starts with the story (assets/js/app/story.js). It is decided before first paint, so Home never flashes ahead of it.
+   ?nostory skips it. */
 (function () {
   try {
-    var q = location.search, html = document.documentElement, force = /[?&]intro\b/.test(q), seen = null;
-    /* storage blocked: the visit cannot be remembered, so only ?intro plays it */
-    try { seen = sessionStorage.getItem('kenari.intro.v1'); sessionStorage.setItem('kenari.intro.v1', '1'); } catch (e) { if (!force) return; }
-    if (!/^#?\/?$/.test(location.hash) || /[?&]nointro\b/.test(q) || document.visibilityState === 'hidden' || !html.animate) return;
-    if (matchMedia('(forced-colors: active)').matches || (seen && !force)) return;
-    html.classList.add('kn-cover');
-  } catch (e) { /* no opening */ }
+    if (/^#?\/?$/.test(location.hash) && !/[?&]nostory\b/.test(location.search) && !localStorage.getItem('kenari.story.v1')) document.documentElement.classList.add('st-cover');
+  } catch (e) { /* storage blocked: Home shows first */ }
 })();
 </script>
 <script>
@@ -49,10 +42,10 @@
 (function () {
   function failed() {
     if (window.Kenari && Kenari.booted) return;
-    document.documentElement.classList.remove('kn-cover');
+    document.documentElement.classList.remove('st-cover');
     var view = document.getElementById('view');
     if (!view) return;
-    view.innerHTML = '<div class="wrap wrap-narrow notfound"><h1 class="page-title">The lab did not finish loading</h1><p class="page-lead">A file did not arrive, which can happen on a patchy connection or a strict office network. Your progress is safe in this browser. Reload the page to try again.</p><a class="key canary" href="" onclick="location.reload();return false">Reload the page</a></div>';
+    view.innerHTML = '<div class="wrap wrap-narrow notfound"><h1 class="page-title">The page did not finish loading</h1><p class="page-lead">A file did not arrive. Your progress is safe. Reload the page to try again.</p><a class="key canary" href="" onclick="location.reload();return false">Reload the page</a></div>';
   }
   window.addEventListener('error', function (e) {
     var t = e.target;
@@ -73,7 +66,7 @@
 <link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/tools.css">
 <link rel="stylesheet" href="assets/css/demos.css">
-<link rel="stylesheet" href="assets/css/intro.css">
+<link rel="stylesheet" href="assets/css/story.css">
 <script defer src="assets/js/core/data.js"></script>
 <script defer src="assets/js/core/check.js"></script>
 <script defer src="assets/js/core/reference.js"></script>
@@ -100,7 +93,7 @@
 <script defer src="assets/js/app/review.js"></script>
 <script defer src="assets/js/app/scratch.js"></script>
 <script defer src="assets/js/app/sheet.js"></script>
-<script defer src="assets/js/app/intro.js"></script>
+<script defer src="assets/js/app/story.js"></script>
 <script defer src="assets/js/app/main.js"></script>
 </head>
 <body>
@@ -129,7 +122,7 @@
 <main id="view" tabindex="-1">
   <div class="boot" aria-busy="true">
     <p class="boot-promise"><span>Learn SQL</span> <span>in the basement.</span></p>
-    <p class="boot-note">Opening the lab.</p>
+    <p class="boot-note">Opening.</p>
   </div>
 </main>
 <nav class="tabbar" id="tabbar" aria-label="Main">

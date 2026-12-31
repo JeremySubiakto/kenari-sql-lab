@@ -1529,7 +1529,8 @@
         return;
       }
       if (S.levelCleared && K.Home && K.Home.rankUp) {
-        const after = (res) => { if (!S.disposed) K.navigate((res && res.hash) || (next ? '#/m/' + next.id : '#/passbook')); };
+        const go = (res) => { if (!S.disposed) K.navigate((res && res.hash) || (next ? '#/m/' + next.id : '#/passbook')); };
+        const after = (res) => { if (S.disposed) return; K.Story.levelEnd().then(() => go(res), () => go(res)); };
         const shown = K.Home.rankUp(S.levelCleared);
         if (shown && shown.then) shown.then(after, () => after());
         else after();

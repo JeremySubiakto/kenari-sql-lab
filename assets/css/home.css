@@ -1,26 +1,10 @@
 /* Home, Journey, Passbook and the rank-up sheet. Tokens only, no literal colors.
-   Sections: hero, main button, stats, mini route, live query, journey, passbook, foot, rank-up, phone, print. */
+   Sections: main button, stats, mini route, journey, passbook, foot, rank-up, phone, print. */
 
 .hm{display:flex;flex-direction:column;min-width:0}
 
-/* ---------- Hero ---------- */
-.hm-hero{position:relative;isolation:isolate;z-index:2;display:flex;flex-direction:column;--hero-full:min(calc(100dvh - var(--topbar-h) - env(safe-area-inset-top,0px)),880px)}
-.hm-gl{--cx:88%;--cy:84%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.24) 34%,#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.24) 34%,#000 62%)}
-.hm-hero-in{height:max(500px,calc(var(--hero-full) - 36px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(24px,3.6vw,60px);width:100%;max-width:var(--page-w);margin:0 auto;padding:clamp(22px,5.4vh,60px) max(var(--gutter),env(safe-area-inset-right,0px)) clamp(14px,3vh,34px) max(var(--gutter),env(safe-area-inset-left,0px))}
-.hm-l{display:flex;flex-direction:column;min-width:0;min-height:0}
-.hm-r{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
-.hm-weave{--wh:36px;opacity:.6;flex:none}
-.hm-off .gl canvas,.hm-off .weave i,.hm-off .hm-run::after,.hm-off .hm-medal::before{animation-play-state:paused}
-@media (max-height:679px) and (min-width:1000px){
-  .hm-weave{display:none}
-  .hm-hero-in{height:max(500px,var(--hero-full))}
-}
+.hm-off .gl canvas,.hm-off .weave i,.hm-off .hm-medal::before{animation-play-state:paused}
 
-.hm-h1{font:500 clamp(34px,min(5vw,10.3vh),86px)/1.03 var(--f-display);font-stretch:125%;letter-spacing:-.028em;color:var(--text);text-wrap:initial}
-.hm-h1 span{display:block;white-space:nowrap}
-.hm-h1 .soft{color:var(--text-2)}
-[data-mode="back"] .hm-h1,[data-mode="done"] .hm-h1{font-size:clamp(28px,min(3.7vw,7.2vh),66px);line-height:1.05}
-.hm-who{margin:8px 0 6px;color:var(--text-2);font:400 16px/1.45 var(--f-body)}
 
 /* ---------- The main button is a queue ticket ---------- */
 .hm-cta{display:flex;margin:clamp(14px,3.2vh,36px) 0 clamp(10px,2.4vh,26px)}
@@ -62,7 +46,6 @@
 .hm-week i.today{outline:1px solid var(--text-3);outline-offset:1px}
 
 /* ---------- Mini route ---------- */
-.hm-mr-host{margin:0 0 6px;min-width:0}
 .mr{display:block;width:100%;max-width:640px;height:88px;text-decoration:none;color:inherit;border-radius:3px;--mr-ink:var(--text);--mr-2:var(--text-2);--mr-3:var(--text-3);--mr-rest:var(--hair-2);--mr-bg:var(--ground)}
 .mr svg{overflow:visible}
 .mr-paper{--mr-ink:var(--paper-ink);--mr-2:var(--paper-ink-2);--mr-3:var(--paper-ink-3);--mr-rest:var(--paper-rule-2);--mr-bg:var(--paper)}
@@ -80,40 +63,8 @@
 a.mr:hover .mr-here{text-decoration:underline}
 
 /* ---------- Live query ---------- */
-.hm-mc{flex:none;z-index:3}
-.hm-ed{min-width:0}
-.hm-mc .mc-act{padding:10px 14px 12px;flex-wrap:nowrap;min-height:66px}
-.hm-tr{flex:0 1 auto;min-width:0;font-size:15px;line-height:1.3;color:var(--mc-text-2)}
-.hm-over{color:var(--sx-kw);flex:none}
-.hm-run{flex:none}
-@media (pointer:coarse){.hm-run .kbd{display:none}}
-.hm-mc .hm-run:not(.canary){background:var(--mc-3);color:var(--mc-text);box-shadow:inset 0 0 0 1px var(--mc-hair),0 2px 0 var(--mc-edge)}
-.hm-mc .hm-run:not(.canary):hover{background:var(--mc-2)}
-.hm-mc .hm-run:not(.canary) .kbd{border-left-color:var(--mc-hair)}
-.hm-run.canary::after{content:"";position:absolute;inset:-1px;border-radius:5px;box-shadow:0 0 0 1.5px var(--canary);animation:hmInvite 3s ease-out infinite;pointer-events:none}
-.hm-run.used::after{display:none}
-@keyframes hmInvite{0%{opacity:.55;scale:1}55%,100%{opacity:0;scale:1.12 1.3}}
-.hm-help{padding:0 12px}
-.hm-help:not(:empty){padding:10px 12px 2px}
-.hm-slip-help{font-size:15.5px}
-.hm-slip-help .vband-tips{margin-top:6px;padding-top:6px;border-top:1px dashed var(--paper-rule-2)}
 
 /* The paper comes out of the slot, and rows scroll inside it */
-.hm-feed{position:relative;z-index:2;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;margin:-4px 0 -30px;padding:4px 10px 30px;overflow:hidden}
-.hm-feed>.paper{flex:0 1 auto;min-height:0}
-.hm-tongue{display:flex;align-items:center;gap:12px;flex:none;min-height:50px;padding:6px 22px 0;color:var(--paper-ink-2);font-size:15.5px}
-.hm-tongue b{font-weight:600;color:var(--paper-ink)}
-.hm-tongue svg{flex:none;width:16px;height:16px}
-.hm-feed .lg{font-size:clamp(12.5px,.94vw,14.5px)}
-.hm-feed .lg td,.hm-feed .lg th{padding-left:8px;padding-right:8px}
-.hm-band{grid-template-columns:minmax(0,1fr) auto;font-size:15px;line-height:1.36;padding:8px 14px}
-.hm-band .vband-title{font-size:17px}
-.hm-band code{white-space:nowrap}
-.hm-band .vband-line{white-space:pre-wrap;font-size:13px;margin-top:3px}
-@container (max-width:520px){.hm-line-d{display:none}}
-.hm-band-wait>div:first-child{visibility:hidden}
-.hm-spot{width:110px;height:1px}
-.hm-noresult .hm-band{border-bottom:0;padding:12px 16px}
 
 /* ---------- Section heads ---------- */
 .hm-sec{position:relative;width:100%;max-width:var(--page-w);margin:0 auto;padding:clamp(44px,8vh,84px) max(var(--gutter),env(safe-area-inset-right,0px)) clamp(26px,5vh,54px) max(var(--gutter),env(safe-area-inset-left,0px));scroll-margin-top:-34px}
@@ -327,29 +278,12 @@ dialog.rk::backdrop{background:var(--overlay)}
 @media (max-width:999px){
   /* One section a screen: Home, then Journey and Passbook on their own tabs. */
   html:not([data-section]) .hm-journey,html:not([data-section]) .hm-passbook{display:none}
-  html[data-section] .hm-hero,html[data-section] .hm-teasers,html[data-section] .hm-foot{display:none}
+  html[data-section] .hm-room,html[data-section] .hm-stats,html[data-section] .hm-teasers,html[data-section] .hm-foot{display:none}
   html[data-section="journey"] .hm-passbook,html[data-section="passbook"] .hm-journey{display:none}
 
   /* Hero: one calm stack. The rosette stays behind it, dimmed and still. */
-  .hm-hero{--hero-full:auto}
-  .hm-hero-in{height:auto;display:flex;flex-direction:column;gap:0;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
-  .hm-l,.hm-r{display:contents}
-  .hm-weave,.hm-mr-host{display:none}
-  .hm-gl{--cx:96%;--cy:30%;opacity:.3;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 60%,transparent 100%)}
-  .hm-h1,[data-mode="back"] .hm-h1,[data-mode="done"] .hm-h1{order:2;font-size:min(8.3vw,44px);line-height:1.08;font-stretch:112%;letter-spacing:-.024em;margin-bottom:12px}
-  .hm-hero[data-mode="new"] .hm-h1 span:nth-child(-n+2){display:inline}
-  .hm-hero[data-mode="new"] .hm-who{order:2}
 
-  .hm-hero[data-mode="new"] .hm-mc{order:3}
-  .hm-hero[data-mode="new"] .hm-feed{order:4}
-  .hm-hero[data-mode="new"] .hm-cta{order:5;margin:14px 0 2px}
-  .hm-hero[data-mode="new"] .hm-acct-host{display:none}
   /* Returning: Continue comes first, then where you stand. */
-  .hm-hero:not([data-mode="new"]) .hm-h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .hm-hero:not([data-mode="new"]) .hm-cta{order:1;margin:2px 0 12px}
-  .hm-hero:not([data-mode="new"]) .hm-acct-host{order:2;margin:0 0 14px}
-  .hm-hero:not([data-mode="new"]) .hm-mc{order:3}
-  .hm-hero:not([data-mode="new"]) .hm-feed{order:4}
 
   .hm-slip{width:100%;min-height:64px}
   .hm-slip:hover{translate:none}
@@ -360,25 +294,7 @@ dialog.rk::backdrop{background:var(--overlay)}
   .hm-slip-a{padding-right:12px}
 
   /* Live query: a full-width Run in thumb reach */
-  .hm-mc .mc-bar{min-height:34px;padding:3px 12px}
-  .hm-mc .mc-note{font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
-  .hm-mc .mc-act{flex-wrap:wrap;gap:6px 10px;min-height:0;padding:6px 12px 10px}
-  .hm-mc .mc-act .sp{display:none}
-  .hm-tr{flex:1 1 100%;font-size:15px}
-  .hm-over{flex:none;min-height:44px}
-  .hm-mc .hm-run{flex:1 1 0;min-height:50px;font-size:17px}
-  .hm-mc .hm-run .kbd{display:none}
-  .hm-run.canary::after{display:none}
-  .hm-mc .slot{height:9px}
-  .hm-mc .slot::after{top:4px}
 
-  .hm-feed{flex:none;margin:-3px 0 0;padding:3px 8px 0;overflow:clip;overflow-clip-margin:30px}
-  .hm-feed .ledger{--lg-max:196px}
-  .hm-feed .lg{font-size:14px}
-  .hm-tongue{min-height:40px;padding:4px 14px 2px;font-size:15px;gap:9px}
-  .hm-tongue svg{width:14px;height:14px}
-  .hm-band{padding:8px 12px;font-size:15px}
-  .hm-band .vband-title{font-size:16.5px}
 
   /* Where you stand: a compact row, printed as ledger marks */
   .hm-acct{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr);gap:0 10px;border-top:0;border-bottom:1px solid var(--hair);padding-bottom:10px}
@@ -527,14 +443,14 @@ dialog.rk::backdrop{background:var(--overlay)}
 }
 @media (prefers-reduced-motion:reduce){
   .hm-slip,.hm-slip-a svg,.hm-medal,.hm-jl-medal,.hm-medal svg.ros{transition:none}
-  .hm-run.canary::after,.hm-stn.here .hm-medal::before{animation:none;opacity:0}
+  .hm-stn.here .hm-medal::before{animation:none;opacity:0}
   .hm-pb tr.newl{animation:none}
   .hm-book::before{transition:none}
 }
 
 /* ---------- Print: the completed passbook ---------- */
 @media print{
-  .top,.tabbar,.hm-hero,.hm-teasers,.hm-journey,.hm-foot,.hm-noprint,.hm-micro{display:none!important}
+  .top,.tabbar,.hm-room,.hm-stats,.hm-teasers,.hm-journey,.hm-foot,.hm-noprint,.hm-micro{display:none!important}
   html,body,#view{background:var(--paper)!important;display:block}
   .hm-sec{padding:0}
   .hm-book::before{display:none}

@@ -1,12 +1,12 @@
 # Kenari Collection SQL Lab
 
-A free SQL course built around the work of a bank's collection team. It starts with pressing Run on a query that's already written and ends with an exam, 198 missions in total.
+A free SQL course. You're the new one in a damp basement office, people upstairs call and want lists, and you learn SQL by pulling them. It starts with pressing Run on a query that's already written and ends with an exam, 198 missions in total.
 
 Try it here: https://jeremysubiakto.github.io/kenari-sql-lab/
 
 The queries run on real SQLite in your browser ([sql.js](https://sql.js.org)), so you can break things as much as you want. There's no account and no analytics. Your progress stays in your browser, and you can download it as a file if you switch laptops.
 
-Bank Kenari is not a real bank. The customers, loans, phone numbers and coworkers are all made up.
+The people and numbers in the data are invented.
 
 ## Run it
 
@@ -31,11 +31,12 @@ Each level is one file in `assets/js/lessons/`. A mission looks like this:
   task: '...',
   starter: 'SELECT ...\nWHERE ____ = ____;',
   solution: 'SELECT ...',
-  hints: ['...', '...', '...']
+  hints: ['...', '...', '...'],
+  win: 'what the caller says when the right list arrives'
 }
 ```
 
-Your answer isn't compared as text. The site runs your query and the solution on the same data and compares the results. The tables are described in `docs/DATA.md`.
+Your answer isn't compared as text. The site runs your query and the solution on the same data and compares the results. The tables are described in `docs/DATA.md`. The scenes and the lines between the levels are in `assets/js/app/story.js`.
 
 ## Tests
 

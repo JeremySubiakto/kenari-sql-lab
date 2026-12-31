@@ -10,8 +10,6 @@
   'use strict';
   const K = (window.Kenari = window.Kenari || {});
 
-  const STARTER = 'SELECT * FROM branches;';
-  const FIRST_ID = '0.1';
   const NAME_KEY = 'kenari.passbook.name.v1';
   const LINES_PER_PAGE = 12;
   const TAU = Math.PI * 2;
@@ -23,7 +21,6 @@
   const EXCEL_URL = 'https://jeremysubiakto.github.io/kenari-excel-lab/';
 
   const missions = (n) => n + (n === 1 ? ' mission' : ' missions');
-  const rows = (n) => Number(n).toLocaleString('en-US') + (n === 1 ? ' row' : ' rows');
   const lowerFirst = (s) => String(s).charAt(0).toLowerCase() + String(s).slice(1);
 
   function readName() {
@@ -226,21 +223,17 @@
     let gone = false;
 
     const mode = !State.nextRank() ? 'done' : State.doneCount() === 0 ? 'new' : 'back';
-    let won = false;
-    let holding = false;
     const total = K.lessons.length;
 
-    /* ---------- Hero, left: promise, main button, mini route, stats ---------- */
+    /* ---------- Hero: main button and stats ---------- */
     const slipHost = el('div', { class: 'hm-cta' });
     const acctHost = el('div', { class: 'hm-acct-host' });
-    const routeHost = mode === 'new' ? null : el('div', { class: 'hm-mr-host' });
 
     function paintSlip() {
       const cur = State.current();
-      const canary = mode !== 'new' || won;
-      const small = !cur ? 'Every mission cleared' : won ? 'Next' : State.doneCount() === 0 ? 'Start' : 'Continue';
+      const small = !cur ? 'Every mission cleared' : State.doneCount() === 0 ? 'Start' : 'Continue';
       const big = cur ? 'Mission ' + cur.id + ' ' + cur.title : 'Open your finished passbook';
-      const slip = el('a', { class: 'hm-slip' + (canary ? ' canary' : ''), href: cur ? '#/m/' + cur.id : '#/passbook' },
+      const slip = el('a', { class: 'hm-slip canary', href: cur ? '#/m/' + cur.id : '#/passbook' },
         el('span', { class: 'hm-slip-no', html: UI.dm(cur ? cur.id : String(total), { p: 3 }) }),
         el('span', { class: 'hm-slip-t' }, el('small', { text: small }), el('b', { text: big })),
         el('span', { class: 'hm-slip-a', html: UI.icons.arrow }));
@@ -254,7 +247,6 @@
       const done = State.doneCount();
       const saldoDd = el('dd', { html: '<span class="hm-saldo">' + UI.dm(done, { p: 3 }) + '</span><span class="vh">' + done + '</span><span class="hm-of">of ' + total + '</span>' });
       if (mode === 'new') {
-        cell('Levels', el('dd', { html: UI.dm(K.levels.length, { p: 3 }) + '<span class="vh">' + K.levels.length + '</span>' }));
         cell('Saldo', saldoDd);
         cell('Account', el('dd', {}, el('b', { text: 'None needed' })));
         cell('Runs in', el('dd', {}, el('b', { text: 'This browser' })));
@@ -284,49 +276,37 @@
       acctHost.replaceChildren(dl);
     }
 
-    function paintMiniRoute() {
-      if (!routeHost) return;
-      routeHost.replaceChildren();
-      const mr = miniRoute();
-      routeHost.append(mr);
-      stops.push(() => mr._stop && mr._stop());
-      mr._draw();
+    /* ---------- Hero: the room as it looks now, and who is on the phone ---------- */
+    /** The first sentence of the next request, as the caller says it. */
+    function firstSentence(task) {
+      const t = UI.plainOf(task || '').replace(/\s+/g, ' ').trim();
+      const m = /^.{12,110}?[.?](?=\s|$)/.exec(t);
+      return m ? m[0] : '';
     }
-
-    let h1;
-    if (mode === 'done') {
-      h1 = el('h1', { class: 'hm-h1', id: 'hmPromise' }, el('span', { text: 'From zero to SQL pro.' }), el('span', { class: 'soft', text: 'The passbook is full,' }), el('span', { class: 'soft', text: 'and the rank is yours.' }));
-    } else {
-      h1 = el('h1', { class: 'hm-h1', id: 'hmPromise', html: mode === 'new'
-        ? '<span>Learn SQL</span> <span class="soft">in the basement.</span>'
-        : '<span>Learn SQL</span> <span class="soft">in the basement.</span>' });
+    const callBox = el('div', { class: 'hm-call' });
+    const roomPic = el('div', { class: 'hm-room-pic' });
+    function paintCall() {
+      const cur = State.current();
+      const again = el('button', { type: 'button', class: 'hm-again', text: 'Watch the beginning', onClick: () => K.Story.opening() });
+      if (mode === 'new') {
+        callBox.replaceChildren(el('h1', { id: 'hmPromise', text: 'Learn SQL in the basement.' }), el('p', { class: 'hm-call-p', text: 'You start from zero. Free, no account.' }), slipHost, again);
+      } else if (!cur) {
+        callBox.replaceChildren(el('h1', { id: 'hmPromise', text: 'All ' + total + ' done.' }), el('p', { class: 'hm-call-p', text: 'The phone still rings. You know what to do.' }), slipHost, again);
+      } else {
+        const says = firstSentence(cur.task || cur.question);
+        const caller = says && !cur.id.startsWith('0.') ? cur.from : '';
+        callBox.replaceChildren(...[caller ? el('p', { class: 'hm-call-who', text: caller }) : null, el('h1', { id: 'hmPromise', class: 'is-call', text: says || 'Level ' + cur.level.n + ', ' + cur.level.title }), slipHost].filter(Boolean));
+      }
     }
-    /* A first visit says who the course is for, right under the promise. */
-    const who = mode === 'new' ? el('p', { class: 'hm-who', text: 'You start from zero. Free, no account.' }) : null;
-    const left = el('div', { class: 'hm-l' },
-      h1, who, slipHost, routeHost, acctHost);
-
-    /* ---------- Hero, right: the live query, which really runs ---------- */
-    const lampEl = el('span', { class: 'mc-lamp', 'aria-hidden': 'true' });
-    const noteEl = el('span', { class: 'mc-note', text: 'Real SQL. It runs in this browser.' });
-    const edHost = el('div', { class: 'hm-ed' });
-    const helpHost = el('div', { class: 'hm-help', 'aria-live': 'polite' });
-    const trEl = el('p', { class: 'hm-tr', text: 'Show every column from the table called branches.' });
-    const overBtn = el('button', { type: 'button', class: 'plain hm-over', hidden: true, text: 'Start over' });
-    const runBtn = el('button', { type: 'button', class: 'key' + (mode === 'new' ? ' canary' : '') + ' hm-run' }, 'Run', el('span', { class: 'kbd', text: UI.runKeys() }));
-    const mc = el('div', { class: 'mc hm-mc' },
-      el('div', { class: 'mc-bar' }, lampEl, el('b', { text: 'Live query' }), noteEl),
-      edHost, helpHost,
-      el('div', { class: 'mc-act' }, trEl, overBtn, el('span', { class: 'sp' }), runBtn),
-      el('div', { class: 'slot', 'aria-hidden': 'true' }));
-    const tongue = () => el('div', { class: 'paper hm-tongue', html: UI.icons.up + '<span>Press <b>Run</b>. Your result prints here.</span>' });
-    const feed = el('div', { class: 'hm-feed' }, tongue());
-    const right = el('div', { class: 'hm-r' }, mc, feed);
-
-    const gl = el('div', { class: 'gl hm-gl', 'aria-hidden': 'true' });
-    const weave = el('div', { class: 'weave hm-weave', 'aria-hidden': 'true' }, el('i'));
-    const hero = el('section', { class: 'hm-hero', 'aria-labelledby': 'hmPromise', dataset: { mode } },
-      gl, el('div', { class: 'hm-hero-in' }, left, right), weave);
+    let roomShown = -1;
+    function paintRoom() {
+      const n = K.Story.roomState();
+      if (n === roomShown) return;
+      roomShown = n;
+      roomPic.replaceChildren(K.Story.picture(K.Story.roomName(n), K.Story.ROOM_ALT));
+    }
+    const hero = el('section', { class: 'hm-room', 'aria-labelledby': 'hmPromise', dataset: { mode } }, roomPic, callBox);
+    const stats = mode === 'new' ? null : el('div', { class: 'hm-stats' }, acctHost);
 
     /* ---------- Phone: Home ends in two teasers, and each opens its own tab ---------- */
     const teasers = el('div', { class: 'hm-teasers' });
@@ -703,405 +683,18 @@
       stops.push(() => pauseIO.disconnect());
     }
 
-    const root = el('div', { class: 'hm' }, hero, teasers, journey, passbook, foot);
+    const root = el('div', { class: 'hm' }, hero, stats, teasers, journey, passbook, foot);
     container.append(root);
 
     paintSlip();
+    paintRoom();
+    paintCall();
     paintAcct();
-    paintMiniRoute();
     paintTeasers();
     paintJourney();
     const firstBook = paintPassbook();
 
-    /* ---------- The editor ---------- */
-    const ed = K.Editor.create(edHost, {
-      id: 'home-live',
-      value: STARTER,
-      lines: { min: 1, max: 6 },
-      autocomplete: true,
-      /* Below 1000px the key bar brings its own Run key, so Run is never cut by the keyboard. */
-      keybar: !UI.isWide(),
-      runKey: !UI.isWide(),
-      label: 'Live SQL query',
-      onRun: () => runHero(),
-      onInput: () => {
-        clearHelp();
-        const same = ed.value.trim() === STARTER;
-        trEl.hidden = !same;
-        overBtn.hidden = same;
-      }
-    });
-    stops.push(() => { try { ed.destroy(); } catch (e) { /* already gone */ } });
-    if (ed.refresh) requestAnimationFrame(() => { if (!gone) ed.refresh(); });
-    /* On a phone, the hero is hidden on the Journey and Passbook tabs, so the editor measures again on the way back. */
-    const onSection = () => { if (!gone && ed.refresh) ed.refresh(); };
-    document.addEventListener('kenari:section', onSection);
-    stops.push(() => document.removeEventListener('kenari:section', onSection));
-
-    overBtn.addEventListener('click', () => {
-      if (ed.replaceAll) ed.replaceAll(STARTER);
-      else ed.value = STARTER;
-      clearHelp();
-      trEl.hidden = false;
-      overBtn.hidden = true;
-      resetFeed();
-      ed.focus();
-    });
-    runBtn.addEventListener('click', () => runHero());
-
-    /* ---------- Engine status ---------- */
-    let waitingForEngine = false;
-    const paintStatus = (s) => {
-      if (s === 'loading') {
-        noteEl.textContent = 'Warming up the database';
-        lampEl.dataset.state = 'busy';
-      } else if (s === 'failed') {
-        noteEl.textContent = 'The database did not load';
-        lampEl.dataset.state = 'help';
-      } else {
-        noteEl.textContent = 'Real SQL. It runs in this browser.';
-        if (!running) lampEl.dataset.state = '';
-      }
-    };
-    let running = false;
-    if (Engine && Engine.onStatus) {
-      paintStatus(Engine.status);
-      stops.push(Engine.onStatus(paintStatus));
-    }
-
-    /* ---------- Running the hero query ---------- */
-    let currentLedger = null;
-    let printing = false;
-    let finishEarly = null;
-
-    function clearHelp() { helpHost.replaceChildren(); }
-    function resetFeed() {
-      currentLedger = null;
-      feed.classList.remove('printed');
-      feed.replaceChildren(tongue());
-    }
-
-    /** Where the help slip's pointer goes: the marked word, inside the terminal. */
-    function pointerFor() {
-      const rect = ed.markedRect ? ed.markedRect() : null;
-      if (!rect) return 60;
-      const box = helpHost.getBoundingClientRect();
-      return Math.max(18, Math.min(box.width - 44, rect.left + rect.width / 2 - box.left - 12));
-    }
-
-    function showHelpSlip(parts) {
-      lampEl.dataset.state = 'help';
-      const slip = el('div', { class: 'helpslip hm-slip-help', style: { '--ax': (parts.ax || 60) + 'px' } });
-      slip.append(el('h3', { text: parts.title }));
-      if (parts.plain) slip.append(UI.rich(parts.plain));
-      if (parts.tips && parts.tips.length) {
-        const ul = el('ul', { class: 'vband-tips' });
-        parts.tips.forEach((t) => ul.append(el('li', {}, UI.rich(t, { inline: true }))));
-        slip.append(ul);
-      }
-      if (parts.action) slip.append(el('div', { class: 'help-act' }, parts.action));
-      slip.append(el('p', { class: 'help-sub' }, parts.note ? UI.rich(parts.note, { inline: true }) : 'Nothing broke. Every Run starts with clean data.'));
-      if (parts.raw) slip.append(el('p', { class: 'help-raw', text: 'The database said: ' + parts.raw }));
-      helpHost.replaceChildren(slip);
-      UI.anim(slip, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
-      UI.announce(parts.title);
-    }
-
-    function band(title, bodyHtml, withSpot) {
-      const main = el('div', {},
-        el('p', { class: 'vband-title', text: title }),
-        bodyHtml ? el('div', { class: 'vband-body' }, UI.rich(bodyHtml, { inline: true })) : null);
-      const b = el('div', { class: 'vband hm-band', dataset: { state: 'pass' } }, main);
-      if (withSpot) b.append(el('div', { class: 'hm-spot', 'aria-hidden': 'true' }));
-      return b;
-    }
-
-    /** On a phone, the page moves so the paper is in view, just under the header. */
-    function revealPaper() {
-      if (UI.isWide()) return;
-      const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 48;
-      /* Measured from the feed, because the paper itself is mid-animation. */
-      window.scrollTo({ top: feed.getBoundingClientRect().top + window.scrollY - topH - 8, behavior: UI.motionOK() ? 'smooth' : 'auto' });
-    }
-
-    /** Line-feed: the paper comes down out of the slot in steps, while its rows print. */
-    function printPaper(node, led) {
-      feed.replaceChildren(node);
-      currentLedger = led || null;
-      if (!UI.motionOK()) return;
-      const h = node.getBoundingClientRect().height;
-      UI.anim(node, [{ transform: 'translateY(' + -Math.max(0, h - 40) + 'px)' }, { transform: 'none' }], { duration: 520, easing: 'steps(12, end)' });
-    }
-
-    async function runHero() {
-      if (running || gone) return;
-      if (printing) { if (finishEarly) finishEarly(); return; }
-      running = true;
-      runBtn.classList.add('used');
-      if (!UI.isWide() && ed.blur) ed.blur();
-      UI.announce('');
-      clearHelp();
-      if (ed.clearError) ed.clearError();
-      const sql = ed.value;
-      lampEl.dataset.state = 'busy';
-      resetFeed();
-      const lesson = K.lessonById(FIRST_ID);
-      let r;
-      waitingForEngine = Engine.status !== 'ready';
-      if (waitingForEngine) noteEl.textContent = 'Starting the database. Your Run is next.';
-      try {
-        r = await K.evaluate(lesson, sql);
-      } catch (e) {
-        r = { kind: 'engine', message: (e && e.message) || 'The database could not answer. Reload the page to try again.' };
-      }
-      waitingForEngine = false;
-      running = false;
-      if (gone) return;
-      paintStatus(Engine.status);
-      if (Engine.status === 'ready') lampEl.dataset.state = '';
-      if (r.kind !== 'blanks' && r.kind !== 'empty') State.bumpQueries();
-
-      if (r.kind === 'empty') {
-        overBtn.hidden = false;
-        showHelpSlip({ title: 'The editor is empty', plain: 'The editor is empty. Press <b>Start over</b>, or type a query.', ax: 60 });
-        return;
-      }
-      if (r.kind === 'blanks') {
-        lampEl.dataset.state = 'todo';
-        showHelpSlip({ title: 'Fill in the blanks first', plain: 'The yellow boxes are waiting for you. Your cursor is in the first one.', ax: 60 });
-        ed.selectFirstBlank();
-        return;
-      }
-      if (r.kind === 'timeout') {
-        showHelpSlip({ title: 'That query took too long', plain: r.message, tips: r.tips, ax: 60 });
-        return;
-      }
-      if (r.kind === 'engine') {
-        const retry = el('button', { type: 'button', class: 'fixbtn', text: 'Try loading it again', onClick: () => { clearHelp(); Engine.retry(); } });
-        showHelpSlip({ title: 'The database could not load', plain: r.message, action: retry, note: 'Your progress is safe.', ax: 60 });
-        return;
-      }
-      if (r.kind === 'error') {
-        showError(r.error);
-        return;
-      }
-
-      /* It ran. */
-      const pass = r.verdict && r.verdict.state === 'pass';
-      const firstWin = pass && !State.isDone(FIRST_ID);
-      if (firstWin) { win(r, sql); return; }
-      showResult(r, sql, pass);
-    }
-
-    function showError(error) {
-      const e = error || {};
-      if (e.token) ed.markError(e.token);
-      let action = null;
-      if (e.fix && e.fix.to) {
-        const from = e.fix.from || e.token;
-        action = el('button', { type: 'button', class: 'fixbtn', html: 'Change <code>' + UI.esc(from) + '</code> to <code>' + UI.esc(e.fix.to) + '</code>', onClick: () => {
-          if (!(ed.replaceMarked && ed.replaceMarked(e.fix.to))) ed.value = ed.value.replace(from, e.fix.to);
-          clearHelp();
-          lampEl.dataset.state = '';
-          trEl.hidden = ed.value.trim() !== STARTER;
-          overBtn.hidden = !trEl.hidden;
-          ed.focus();
-        } });
-      }
-      overBtn.hidden = false;
-      trEl.hidden = true;
-      showHelpSlip({ title: e.title || 'The database did not understand that', plain: e.plain, tips: e.tips, action, note: e.note, raw: e.raw, ax: pointerFor() });
-    }
-
-    function ledgerFor(r, opts) {
-      const list = r.results || [];
-      const last = list[list.length - 1];
-      return UI.ledger(last, Object.assign({
-        animate: true,
-        label: 'Result of your live query',
-        title: list.length > 1 ? 'Result ' + list.length + ' of ' + list.length + ', the last one' : null
-      }, opts || {}));
-    }
-
-    function showResult(r, sql, pass) {
-      const list = r.results || [];
-      const last = list[list.length - 1];
-      let title, body;
-      if (r.changeNote) {
-        title = 'That ran on a throwaway copy.';
-        body = r.changeNote;
-      } else if (!last) {
-        title = 'It ran, and no table came back.';
-        body = 'That kind of query prints no rows.';
-      } else if (/\bcollectors\b/i.test(sql) && last.rows.length) {
-        title = 'One word, a whole different table.';
-        body = 'You changed the word after <code>FROM</code> and got ' + rows(last.rows.length) + ' from <code>collectors</code>.';
-      } else if (!last.rows.length) {
-        title = 'It ran, and no rows matched.';
-        body = 'The query is fine. Nothing in the data fits it.';
-      } else if (pass) {
-        title = rows(last.rows.length) + ' came back.';
-        body = 'Change the table after <code>FROM</code> and run it again, or start the first mission.';
-      } else {
-        title = rows(last.rows.length) + ' came back.';
-        body = 'Your own query.';
-      }
-      const b = band(title, body, false);
-      if (!last) {
-        const sheet = el('div', { class: 'paper ledger hm-noresult' }, b);
-        printPaper(sheet, null);
-        UI.announce(title);
-        feed.classList.add('printed');
-        revealPaper();
-        return;
-      }
-      const led = ledgerFor(r);
-      led.prepend(b);
-      printPaper(led, led);
-      revealPaper();
-      led.printed.then(() => { if (!gone) feed.classList.add('printed'); });
-      UI.announce(title);
-      trEl.hidden = ed.value.trim() !== STARTER;
-      overBtn.hidden = !trEl.hidden;
-    }
-
-    /* The first Run is a real win: rows, stamp, Mission 0.1 cleared, Saldo 1, next step. */
-    function win(r, sql) {
-      const lesson = K.lessonById(FIRST_ID);
-      State.recordAttempt(FIRST_ID, r.verdict);
-      holding = true;
-      K.Header.hold();
-      const outcome = State.recordPass(FIRST_ID);
-      ed.readOnly = true;
-      printing = true;
-
-      const b = band('That was a real query.', 'Now change <code>branches</code> to <code>collectors</code>.', true);
-      b.classList.add('hm-band-wait');
-      const lineEl = el('p', { class: 'vband-line', html: '<span class="hm-line-d">' + UI.esc(UI.stampDate(State.today(), true)) + '  </span>' + UI.esc(lesson.id + ' ' + lesson.title) + '  +1  Saldo ' + outcome.balance });
-      b.firstChild.append(lineEl);
-      const led = ledgerFor(r);
-      led.prepend(b);
-      printPaper(led, led);
-      led.scroller.focus({ preventScroll: true });
-
-      const fast = (e) => {
-        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-        if (e.type === 'keydown') e.preventDefault();
-        led.finish();
-      };
-      finishEarly = () => led.finish();
-      document.addEventListener('keydown', fast, true);
-      led.addEventListener('click', fast);
-
-      led.printed.then(() => {
-        document.removeEventListener('keydown', fast, true);
-        led.removeEventListener('click', fast);
-        finishEarly = null;
-        if (gone) { K.Header.release(); return; }
-        const paperW = led.getBoundingClientRect().width;
-        const size = paperW < 430 ? 108 : paperW < 620 ? 118 : 128;
-        const spot = b.querySelector('.hm-spot');
-        if (spot) spot.style.width = (size - 6) + 'px';
-        /* When columns run off a narrow sheet, the stamp stays inside the band, so it covers no column name either. */
-        const tag = led.querySelector('.lg-morecols');
-        if (tag && !tag.hidden) b.style.minHeight = Math.round(size * 0.94) + 'px';
-        const bandH = b.getBoundingClientRect().height;
-        UI.stamp(led, {
-          mission: lesson.id,
-          size,
-          right: paperW < 430 ? 4 : 12,
-          top: Math.max(2, (bandH - size) / 2 + 6),
-          jolt: led,
-          onImpact: () => {
-            holding = false;
-            won = true;
-            K.Header.release();
-            b.classList.remove('hm-band-wait');
-            UI.jolt(mc, 0.25);
-            ed.readOnly = false;
-            printing = false;
-            feed.classList.add('printed');
-            runBtn.classList.remove('canary');
-            paintAcct();
-            const slip = paintSlip();
-            paintTeasers();
-            paintJourney();
-            paintPassbook();
-            UI.anim(slip, [{ transform: 'translateY(4px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'ease-out' });
-            slip.focus({ preventScroll: true });
-            UI.announce('Stamped. Mission ' + lesson.id + ' cleared. Saldo ' + outcome.balance + '. That was a real query. Now change branches to collectors.');
-            /* On a phone, bring the stamped paper and the next button into view together. */
-            revealPaper();
-            if (outcome.levelCleared) setTimeout(() => { if (!gone) rankUp(outcome.levelCleared); }, 1400);
-          }
-        });
-      });
-    }
-
-    /* ---------- Security print and the UV lamp ---------- */
-    const glSize = window.innerWidth < 760 ? 720 : Math.round(Math.min(1300, Math.max(980, window.innerWidth * 0.82)));
-    const guil = UI.guilloche(gl, glSize, { uv: true });
-    stops.push(() => guil.destroy());
-    const lampOK = !UI.coarse() && UI.motionOK() && matchMedia('(hover: hover)').matches;
-    let sweep = 0;
-    let lampRaf = 0;
-    if (lampOK && guil.uvWrap) {
-      const wrap = guil.uvWrap;
-      let px = 0, py = 0;
-      const place = (x, y) => { gl.style.setProperty('--mx', x + 'px'); gl.style.setProperty('--my', y + 'px'); };
-      const move = (e) => {
-        if (e.pointerType === 'touch') return;
-        const r = hero.getBoundingClientRect();
-        px = e.clientX - r.left;
-        py = e.clientY - r.top;
-        if (sweep) { cancelAnimationFrame(sweep); sweep = 0; }
-        if (lampRaf) return;
-        lampRaf = requestAnimationFrame(() => {
-          lampRaf = 0;
-          guil.prepUV();
-          place(px, py);
-          wrap.classList.add('on');
-        });
-      };
-      const leave = () => wrap.classList.remove('on');
-      hero.addEventListener('pointermove', move, { passive: true });
-      hero.addEventListener('pointerleave', leave);
-      /* The lamp's canvas is drawn at idle, so the first pointer move never stutters. */
-      UI.whenIdle(() => { if (!gone) { guil.prepUV(); UI.prepFlare(); } });
-      /* First visit only: the lamp passes once over the rosette, so the hidden print has a chance to be noticed. */
-      if (mode === 'new' && window.innerWidth > 1100) {
-        let t = 0;
-        const pass = () => {
-          if (gone || won) return;
-          guil.prepUV();
-          const r = hero.getBoundingClientRect();
-          const a = [r.width * 0.98, r.height * 0.5];
-          const b = [r.width * 0.62, r.height * 0.98];
-          const t0 = performance.now();
-          const dur = 2600;
-          wrap.classList.add('on');
-          const tick = (now) => {
-            if (gone) return;
-            const k = Math.min(1, (now - t0) / dur), ez = k * k * (3 - 2 * k);
-            place(a[0] + (b[0] - a[0]) * ez, a[1] + (b[1] - a[1]) * ez);
-            if (k < 0.85) sweep = requestAnimationFrame(tick);
-            else { wrap.classList.remove('on'); sweep = 0; }
-          };
-          sweep = requestAnimationFrame(tick);
-        };
-        /* While the opening (intro.js) covers Home, a pass would go unseen: it waits until the opening ends. */
-        const after = () => { t = setTimeout(pass, 1400); };
-        t = setTimeout(() => {
-          if (K.Intro && K.Intro.current) document.addEventListener('kenari:intro-end', after, { once: true });
-          else pass();
-        }, 1400);
-        stops.push(() => { clearTimeout(t); document.removeEventListener('kenari:intro-end', after); });
-      }
-    } else {
-      UI.whenIdle(() => { if (!gone) UI.prepFlare(); });
-    }
-    stops.push(() => { if (sweep) cancelAnimationFrame(sweep); if (lampRaf) cancelAnimationFrame(lampRaf); });
-
+    UI.whenIdle(() => { if (!gone) UI.prepFlare(); });
     /* The engine warms up at idle, so the first Run answers fast. */
     UI.whenIdle(() => { if (!gone) { try { Engine.ready.catch(() => {}); } catch (e) { /* reported by status */ } } });
 
@@ -1134,14 +727,15 @@
     let changeTimer = 0;
     const onProgress = () => {
       changeTimer = 0;
-      if (gone || holding) return;
+      if (gone) return;
       const next = progressSig();
       if (next === sig) return;
       sig = next;
       if ((mode !== 'new' && State.doneCount() === 0) || (mode !== 'done' && !State.nextRank())) { K.refresh(); return; }
       paintSlip();
+      paintRoom();
+      paintCall();
       paintAcct();
-      paintMiniRoute();
       paintTeasers();
       paintJourney();
       paintPassbook();
@@ -1153,7 +747,6 @@
 
     return () => {
       gone = true;
-      if (holding) K.Header.release();
       stops.forEach((fn) => { try { fn(); } catch (e) { /* nothing to stop */ } });
     };
   }
