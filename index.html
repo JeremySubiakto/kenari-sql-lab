@@ -35,7 +35,7 @@
   try {
     if (/^#?\/?$/.test(location.hash) && !/[?&]nostory\b/.test(location.search) && !localStorage.getItem('kenari.story.v1')) {
       document.documentElement.classList.add('st-cover');
-      new Image().src = 'assets/story/s1' + (matchMedia('(max-aspect-ratio:4/5)').matches ? '-tall' : '') + '.webp';
+      new Image().src = 'assets/story/room-0' + (matchMedia('(max-aspect-ratio:4/5)').matches ? '-tall' : '') + '.webp';
     }
   } catch (e) { /* storage blocked: Home shows first */ }
 })();
