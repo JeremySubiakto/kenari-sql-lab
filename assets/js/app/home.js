@@ -15,7 +15,7 @@
   const TAU = Math.PI * 2;
   const NUM_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
   const SCISSORS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6.5" r="2.7"/><circle cx="6" cy="17.5" r="2.7"/><path d="M8.3 8 20 17M8.3 16 20 7"/></svg>';
-  const MICRO = 'BANK KENARI ADALAH BANK FIKTIF '.repeat(14);
+  const MICRO = 'KENARI SQL LAB ROOM B1 '.repeat(12);
   const STAMP_ROT = [-9, 7, -5, 11, -12, 6, -7, 9, -4, -10];
   /* The sister course. Linked once, from the rank-up that ends this course. */
   const EXCEL_URL = 'https://jeremysubiakto.github.io/kenari-excel-lab/';
@@ -332,7 +332,7 @@
             el('span', { class: 'hm-tz-t' }, el('b', { text: l.id }), ' ' + l.title),
             el('span', { class: 'hm-tz-b', text: String(l.balance) }))))
           : el('span', { class: 'hm-tz-s', text: 'Each cleared mission prints a line here.' }),
-        el('span', { class: 'hm-tz-eoe' }, el('span', { text: 'E. & O.E.' }), el('span', { class: 'hm-tz-saldo', text: 'Saldo ' + State.doneCount() })));
+        el('span', { class: 'hm-tz-eoe' }, el('span', { class: 'hm-tz-saldo', text: 'Saldo ' + State.doneCount() })));
       teasers.replaceChildren(jCard, pCard);
       mr._draw();
     }
@@ -350,7 +350,7 @@
       const word = NUM_WORDS[levels.length] || String(levels.length);
       const head = el('div', { class: 'hm-sec-head' },
         el('h2', { id: 'hmJh', text: 'The journey' }),
-        el('p', { text: word + ' levels and ' + total + ' missions, from ' + levels[0].rank + ' to ' + levels[levels.length - 1].rank + '. Nothing is locked, so jump to any level you like.' }));
+        el('p', { text: word + ' levels and ' + total + ' missions. Nothing is locked, start where you like.' }));
 
       /* Route */
       const ribbon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -555,8 +555,7 @@
         + '<div class="hm-pg-head"><h3 lang="id">Buku tabungan misi<small lang="en">Mission passbook</small></h3><p class="hm-pg-acct">Account <b>0000-0001-2026</b><br>Branch <b>KC Jakarta Sudirman</b></p></div>'
         + '<table class="hm-pb"><thead><tr><th scope="col"><span lang="id">Tanggal</span><small>Date</small></th><th scope="col"><span lang="id">Keterangan</span><small>Particulars</small></th><th scope="col" class="r cr"><span lang="id">Kredit</span><small>Credit</small></th><th scope="col" class="r"><span lang="id">Saldo</span><small>Balance</small></th></tr></thead><tbody>'
         + ledgerPageRows(lines, pages, pageIx) + '</tbody></table>';
-      const foot = el('div', { class: 'hm-pb-foot' },
-        el('div', { class: 'hm-pb-eoe' }, el('span', { text: 'E. & O.E.' }), el('span', { text: 'TOTAL DEBITS 0. CLEARED MISSIONS STAY CLEARED.' })));
+      const foot = el('div', { class: 'hm-pb-foot' });
       if (pages.length > 1) {
         const prev = el('button', { type: 'button', class: 'tlink', disabled: pageIx === 0, html: UI.icons.left + 'Earlier page', onClick: () => { pageIx--; onTurn(); } });
         const next = el('button', { type: 'button', class: 'tlink', disabled: pageIx === pages.length - 1, html: 'Later page' + UI.icons.right, onClick: () => { pageIx++; onTurn(); } });
@@ -627,14 +626,12 @@
         '<tbody><tr><th scope="row">Opened</th><td>' + UI.esc(UI.stampDate(opened)) + '</td></tr>'
         + '<tr><th scope="row">Closed</th><td>' + UI.esc(UI.stampDate(closed)) + '</td></tr>'
         + '<tr><th scope="row">Queries run</th><td>' + State.queryCount().toLocaleString('en-US') + '</td></tr>'
-        + '<tr><th scope="row">Total debits</th><td>0</td></tr>'
         + '<tr class="final"><th scope="row">Saldo</th><td>' + UI.dm(missionLines.length || State.doneCount(), { p: 4 }) + '<span class="vh">' + State.doneCount() + '</span></td></tr></tbody>' });
       pg.append(el('div', { class: 'hm-closing-mid' }, sum, big));
       pg.append(el('div', { class: 'hm-closing-act hm-noprint' },
         el('button', { type: 'button', class: 'tlink', text: 'See every printed line', onClick: () => { finishedView = 'ledger'; paintPassbook(); } }),
         el('button', { type: 'button', class: 'tlink', text: 'Print this passbook', onClick: () => window.print() })));
       pg.append(el('div', { class: 'hm-pb-foot' },
-        el('div', { class: 'hm-pb-eoe' }, el('span', { text: 'E. & O.E.' }), el('span', { text: 'TOTAL DEBITS 0. CLEARED MISSIONS STAY CLEARED.' })),
         el('div', { class: 'hm-micro', 'aria-hidden': 'true', text: MICRO })));
       return pg;
     }

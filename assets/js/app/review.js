@@ -128,7 +128,7 @@
           el('p', { class: 'page-lead' },
             capped
               ? 'Five a day is plenty. ' + (waiting === 1 ? 'One more mission is' : waiting + ' more missions are') + ' waiting, and they will be here tomorrow.'
-              : 'Your next review is ' + (when === longDate(next) ? 'on ' : '') + when + (when === 'tomorrow' ? ', ' + longDate(next) : '') + ', with ' + missions(Math.min(dueThatDay, 5)) + '. Nothing you need to do until then.')));
+              : 'Your next review is ' + (when === longDate(next) ? 'on ' : '') + when + (when === 'tomorrow' ? ', ' + longDate(next) : '') + ', with ' + missions(Math.min(dueThatDay, 5)) + '.')));
         wrap.append(el('div', { class: 'rv-calm-act' },
           cur ? el('a', { class: 'key rv-go', href: '#/m/' + cur.id }, 'Continue: Mission ' + cur.id + ' ' + cur.title, el('span', { html: UI.icons.arrow })) : el('a', { class: 'key rv-go', href: '#/scratchpad', text: 'Open the Scratchpad' })));
         const s = shelf(State);
@@ -292,7 +292,7 @@
             el('td', {}, el('span', { class: 'rv-slip-id', text: d.id }), ' ', d.title),
             el('td', { class: d.ok ? 'ok' : 'back', text: d.ok ? 'Cleared' : 'Back to the first box' }),
             el('td', { class: 'r', text: shortDate(d.due) }))))),
-        el('p', { class: 'rv-slip-foot' }, 'E. & O.E. ', el('span', { text: done.length + (done.length === 1 ? ' review' : ' reviews') + ' posted today.' })),
+        el('p', { class: 'rv-slip-foot' }, el('span', { text: done.length + (done.length === 1 ? ' review' : ' reviews') + ' posted today.' })),
         held === done.length ? el('div', { class: 'rv-slip-stamp' }) : null);
       if (held === done.length) slip.classList.add('has-stamp');
 

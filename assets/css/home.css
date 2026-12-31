@@ -195,7 +195,6 @@ a.mr:hover .mr-here{text-decoration:underline}
 .hm-d-mono{display:none;font-size:13.5px}
 .hm-pb tr.newl{animation:rowIn .5s steps(12) both;animation-delay:.3s}
 .hm-pb-foot{position:relative;margin-top:auto;padding-top:12px}
-.hm-pb-eoe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font:500 12.5px/1.3 var(--f-mono);letter-spacing:.03em;color:var(--paper-ink-2)}
 .hm-pb-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:14.5px;color:var(--paper-ink-2)}
 .hm-pb-pager .tlink svg{width:13px;height:13px}
 .hm-pb-pager .tlink[disabled]{opacity:.4;cursor:default;text-decoration:none}
@@ -378,7 +377,6 @@ dialog.rk::backdrop{background:var(--overlay)}
   .hm-pb tr.bf td.t{font:500 14px/1.2 var(--f-mono)}
   .hm-pb tr.blank td{height:30px;padding:0}
   .hm-pb tr.blank~tr.blank~tr.blank~tr.blank{display:none}
-  .hm-pb-eoe{font-size:13px}
   .hm-pb-pager .tlink{min-height:44px;font-size:15px}
   .hm-micro{margin-top:6px}
   .hm-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}

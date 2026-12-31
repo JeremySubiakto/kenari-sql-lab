@@ -26,7 +26,7 @@
   const STAMP_PAD = 10;             // stamp units kept round the stamp's viewBox, as the page lets it draw past it
   const SITE = 'Kenari Collection SQL Lab';
   const ADDRESS = 'jeremysubiakto.github.io/kenari-sql-lab';
-  const SMALL_PRINT = ['E. & O.E.', 'TOTAL DEBITS 0.', 'CLEARED MISSIONS', 'STAY CLEARED.'];
+  const SMALL_PRINT = ['KENARI SQL LAB', 'ROOM B1'];
   const SMALL_BASE = [445, 465, 486, 506];
   const FAILED = 'The image could not be made on this browser.';
 
