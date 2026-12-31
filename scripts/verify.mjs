@@ -126,6 +126,9 @@ const ALLOWED_DEMOS = new Set(['anatomy', 'order', 'join', 'join-left', 'group',
 const BANNED_FUNCS = /\b(pow|median|stdev|variance|mode|lower_quartile|upper_quartile|regexp)\s*\(/i;
 const SOFT_WORDS = /\b(simply|just|obviously|easy|easily|basically|trivial|of course|clearly|stupid|dumb)\b/i;
 
+/* Wording that must not come back: talk about the data being invented, praise and morals. */
+const STALE = /\b(made[- ]up|make-believe|fictional|invented|fake|real-looking|Bank Kenari|good analysts|careful analysts|well done|great job|that is the whole idea|you now know|you will use this)\b/i;
+
 const glossary = Object.assign({}, Ref.GLOSSARY);
 ALL_LEVELS.forEach((L) => Object.assign(glossary, L.terms || {}));
 const glossaryLower = new Set(Object.keys(glossary).map((k) => k.toLowerCase()));
@@ -207,21 +210,30 @@ function verifyLesson(L, lesson) {
   if (!/^\d+\.\d+$/.test(id || '')) say('ERROR', id, 'id must look like 3.12');
   if (String(id).split('.')[0] !== String(L.n)) say('ERROR', id, `id does not belong to level ${L.n}`);
   if (!['write', 'fix', 'quiz', 'order'].includes(type)) say('ERROR', id, `unknown type ${type}`);
-  for (const f of ['title', 'newIdea', 'teach', 'bridge', 'win']) if (!lesson[f]) say('ERROR', id, `missing ${f}`);
+  for (const f of ['title', 'teach', 'win']) if (!lesson[f]) say('ERROR', id, `missing ${f}`);
+  for (const f of ['newIdea', 'bridge', 'atWork', 'exNote']) if (lesson[f]) say('ERROR', id, `${f} is gone, use teach or other`);
   if (type !== 'quiz' && !lesson.from) say('ERROR', id, 'missing from');
   if (type !== 'quiz' && !lesson.task) say('ERROR', id, 'missing task');
   if (lesson.title && lesson.title.length > 44) say('WARN', id, `title is long (${lesson.title.length} characters)`);
 
   /* Voice */
-  const prose = [lesson.teach, lesson.task, lesson.question, lesson.bridge, lesson.win, lesson.exNote, lesson.atWork, ...(lesson.hints || [])].filter(Boolean);
+  const messages = [...(lesson.traps || []), ...(lesson.requires || [])].map((t) => t.msg);
+  const prose = [lesson.teach, lesson.task, lesson.question, lesson.win, lesson.other, ...(lesson.hints || []), ...messages].filter(Boolean);
   for (const p of prose) {
     if (/—/.test(p)) say('ERROR', id, `em dash in: "${plainText(p).slice(0, 60)}"`);
     const hit = plainText(p).match(SOFT_WORDS);
     if (hit) say('WARN', id, `word "${hit[0]}" in: "${plainText(p).slice(0, 60)}"`);
+    const stale = plainText(p).match(STALE);
+    if (stale) say('ERROR', id, `stale wording "${stale[0]}" in: "${plainText(p).slice(0, 60)}"`);
     checkTerms(id, p);
   }
-  if (wordCount(lesson.teach) > 110) say('WARN', id, `teach is ${wordCount(lesson.teach)} words, aim for 110 or fewer`);
-  if (wordCount(lesson.task || lesson.question) > 60) say('WARN', id, `task is ${wordCount(lesson.task || lesson.question)} words, aim for 60 or fewer`);
+  const limit = (name, text, max) => { if (text && wordCount(text) > max) say('WARN', id, `${name} is ${wordCount(text)} words, at most ${max}`); };
+  limit('teach', lesson.teach, /<table|<ul|<ol/.test(lesson.teach) ? 80 : 45);
+  limit('task', lesson.task || lesson.question, 45);
+  limit('win', lesson.win, 16);
+  limit('other', lesson.other, 24);
+  for (const h of lesson.hints || []) limit('hint', h, 28);
+  for (const m of messages) limit('message', m, 30);
   if (JSON.stringify(lesson, (k, v) => (v instanceof RegExp ? v.source : v)).includes('TODO' + '(human)')) todo++;
 
   /* Annotated example */

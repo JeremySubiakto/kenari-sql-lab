@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Run a query against the fake bank: node --no-warnings scripts/q.mjs "SELECT * FROM branches LIMIT 3" */
+/* Run a query against the course data: node --no-warnings scripts/q.mjs "SELECT * FROM branches LIMIT 3" */
 import { createRequire } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
