@@ -106,9 +106,10 @@
           const clean = () => old.forEach((x) => x.remove());
           if (fade && fade.finished) fade.finished.then(clean, clean); else setTimeout(clean, ms);
         };
-        /* A picture that is late or missing never blocks the story: the last one stays, and the words go on. */
-        const ready = img.decode ? img.decode().catch(() => {}) : new Promise((r) => { img.onload = img.onerror = r; });
-        return Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => { if (img.naturalWidth) show(); });
+        /* A picture that is late never blocks the story: the last one stays, the words go on, and it comes in when it arrives. */
+        const ready = new Promise((r) => { if (img.complete && img.naturalWidth) r(); else { img.onload = r; img.onerror = r; } })
+          .then(() => (img.decode ? img.decode().catch(() => {}) : null)).then(() => { if (img.naturalWidth) show(); });
+        return Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]);
       }
 
       function paint(s) {
