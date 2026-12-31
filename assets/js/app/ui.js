@@ -1050,18 +1050,17 @@
     let prompt;
     let said;
     if (opt.kind === 'scratch') {
-      prompt = 'I am practicing SQL in Kenari Collection SQL Lab, on a made-up bank database that runs in my browser (SQLite). Please explain this query line by line in plain English, then tell me one way to make it better.\n\n'
+      prompt = 'I am practicing SQL on Kenari SQL Lab (SQLite, in my browser). Please explain this query line by line in plain English, then tell me one way to make it better.\n\n'
         + 'Tables:\n' + tablesFor(sql, true) + '\n\nMy query:\n' + sql + '\n\nWhat happened:\n' + outcomeText(opt.outcome);
-      said = 'Copied a prompt that asks an AI assistant to explain your query line by line. If it holds anything from work, remove customer data before you paste.';
+      said = 'Copied. Paste it into an AI assistant. Remove customer data first if it holds anything from work.';
     } else {
       const l = opt.lesson || {};
-      prompt = 'I am learning SQL in Kenari Collection SQL Lab, a practice site with a made-up bank (Bank Kenari), running SQLite. Please tutor me. Do not give me the final query. Point me to the part to look at, and ask me one question at a time.\n\n'
+      prompt = 'I am learning SQL on Kenari SQL Lab (SQLite). Please tutor me. Do not give me the final query. Point me to the part to look at, and ask me one question at a time.\n\n'
         + 'Mission ' + l.id + ': ' + l.title + '\n'
-        + (l.newIdea ? 'The idea of this mission: ' + plainOf(l.newIdea) + '\n' : '')
         + 'The request: ' + plainOf(l.task || l.question) + '\n\n'
         + 'Tables:\n' + tablesFor(l.solution, true) + '\n\n'
         + 'My query:\n' + sql + '\n\nWhat happened:\n' + outcomeText(opt.outcome);
-      said = 'Copied a tutoring prompt with this mission, the tables and your query.';
+      said = 'Copied, with the task, the tables and your query.';
     }
     return writeClipboard(prompt).then((ok) => {
       const body = el('span', {}, ok ? said + ' ' : 'Your browser blocked the clipboard, so nothing was copied. ');

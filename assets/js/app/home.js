@@ -167,11 +167,10 @@
           el('p', { class: 'rk-label', text: 'Level ' + level.n + ' cleared, ' + total + ' of ' + total + ' missions' }),
           el('h2', { class: 'rk-rank', id: 'rkTitle' }, el('small', { text: 'New rank' }), level.rank),
           el('p', { class: 'rk-can' }, 'You can now ' + lowerFirst(level.goal)),
-          heldBack ? el('p', { class: 'rk-held', text: 'This stamp is yours. Your rank in the passbook stays ' + State.rank() + ' until Level ' + nr.level.n + ' is cleared too.' }) : null,
+          heldBack ? el('p', { class: 'rk-held', text: 'Your rank stays ' + State.rank() + ' until you finish Level ' + nr.level.n + ' too.' }) : null,
           el('div', { class: 'rk-act' }, go),
           share,
           route,
-          el('p', { class: 'rk-foot', text: 'Bank Kenari is made up. This rank is yours.' }),
           finished ? el('p', { class: 'rk-foot rk-xl' }, 'Next, the same idea for Excel: ',
             el('a', { href: EXCEL_URL, target: '_blank', rel: 'noopener', text: 'Kenari Excel Lab' }), '.') : null),
         seal);
@@ -299,13 +298,12 @@
       h1 = el('h1', { class: 'hm-h1', id: 'hmPromise' }, el('span', { text: 'From zero to SQL pro.' }), el('span', { class: 'soft', text: 'The passbook is full,' }), el('span', { class: 'soft', text: 'and the rank is yours.' }));
     } else {
       h1 = el('h1', { class: 'hm-h1', id: 'hmPromise', html: mode === 'new'
-        ? '<span>From zero</span> <span>to SQL pro,</span> <span class="soft">on a fake bank’s</span> <span class="soft">real-looking data.</span>'
-        : '<span>From zero to SQL pro,</span> <span class="soft">on a fake bank’s</span> <span class="soft">real-looking data.</span>' });
+        ? '<span>Learn SQL</span> <span class="soft">in the basement.</span>'
+        : '<span>Learn SQL</span> <span class="soft">in the basement.</span>' });
     }
     /* A first visit says who the course is for, right under the promise. */
-    const who = mode === 'new' ? el('p', { class: 'hm-who', text: 'For anyone starting SQL from zero. Excel helps, but you do not need it.' }) : null;
+    const who = mode === 'new' ? el('p', { class: 'hm-who', text: 'You start from zero. Free, no account.' }) : null;
     const left = el('div', { class: 'hm-l' },
-      el('p', { class: 'hm-eyebrow', html: UI.icons.shield + '<span>Bank Kenari is made up. You cannot break anything here.</span>' }),
       h1, who, slipHost, routeHost, acctHost);
 
     /* ---------- Hero, right: the live query, which really runs ---------- */
@@ -643,7 +641,7 @@
       pg.append(el('div', { class: 'hm-namebox' },
         el('label', { for: 'hmName', text: 'This passbook belongs to' }),
         input,
-        el('p', { text: 'Your name stays on this device. Nothing is sent anywhere.' })));
+        el('p', { text: 'Your name stays on this device.' })));
       const big = el('div', { class: 'hm-closing-st', html: UI.stampSVG({ word: [String(lastL.rank).toUpperCase()], upper: 'LEVEL ' + lastL.n, lower: UI.stampDate(stampDateOf(lastL.n), true) }) });
       const sum = el('table', { class: 'hm-sum', html:
         '<tbody><tr><th scope="row">Opened</th><td>' + UI.esc(UI.stampDate(opened)) + '</td></tr>'
@@ -652,7 +650,6 @@
         + '<tr><th scope="row">Total debits</th><td>0</td></tr>'
         + '<tr class="final"><th scope="row">Saldo</th><td>' + UI.dm(missionLines.length || State.doneCount(), { p: 4 }) + '<span class="vh">' + State.doneCount() + '</span></td></tr></tbody>' });
       pg.append(el('div', { class: 'hm-closing-mid' }, sum, big));
-      pg.append(el('p', { class: 'hm-closing-line', text: 'Bank Kenari is made up. This rank is yours.' }));
       pg.append(el('div', { class: 'hm-closing-act hm-noprint' },
         el('button', { type: 'button', class: 'tlink', text: 'See every printed line', onClick: () => { finishedView = 'ledger'; paintPassbook(); } }),
         el('button', { type: 'button', class: 'tlink', text: 'Print this passbook', onClick: () => window.print() })));
@@ -667,7 +664,7 @@
       const finished = !State.nextRank();
       const head = el('div', { class: 'hm-sec-head hm-noprint' },
         el('h2', { id: 'hmPh', text: finished ? 'Your completed passbook' : 'Your passbook' }),
-        el('p', { text: finished ? 'Every mission is on a line, and every level has its stamp. Add your name and keep it.' : 'Each cleared mission prints a line. Each cleared level earns a stamp and a rank.' }));
+        el('p', { text: finished ? 'Every mission, every stamp. Put your name on it.' : 'One line per mission, one stamp per level.' }));
 
       const leftPage = finished && finishedView === 'closing' ? closingPage() : ledgerPage(paintPassbook);
       if (finished && finishedView === 'ledger') {
@@ -679,7 +676,7 @@
       const cover = el('div', { class: 'hm-cover', 'aria-hidden': 'true', html:
         '<div class="hm-cover-t"><span lang="id">Buku tabungan misi</span></div>'
         + '<svg class="hm-cover-r"><use href="#hm-ros-big"/></svg>'
-        + '<div class="hm-cover-t"><b>Bank Kenari</b><small lang="id">Bank fiktif</small></div>' });
+        + '<div class="hm-cover-t"><b>Kenari SQL Lab</b><small>Room B1</small></div>' });
       const leaf = el('div', { class: 'hm-leaf' }, el('div', { class: 'hm-leaf-in' }, leftPage), cover);
       const book = el('div', { class: 'hm-book' + (finished ? ' finished' : '') },
         leaf,
@@ -694,7 +691,7 @@
     /* ---------- Foot ---------- */
     const foot = el('footer', { class: 'hm-foot' },
       el('div', { class: 'weave rev', 'aria-hidden': 'true' }, el('i')),
-      el('p', { text: 'Bank Kenari is made up. Every name, loan and phone number here is invented. Your queries run only in this browser, and no account is needed.' }));
+      el('p', { text: 'Everything runs in your browser. No account.' }));
 
     /* Animations stop when they are off-screen. */
     let pauseIO = null;
@@ -803,7 +800,7 @@
         slip.append(ul);
       }
       if (parts.action) slip.append(el('div', { class: 'help-act' }, parts.action));
-      slip.append(el('p', { class: 'help-sub' }, parts.note ? UI.rich(parts.note, { inline: true }) : 'Nothing broke. Every Run starts from a clean copy of the data.'));
+      slip.append(el('p', { class: 'help-sub' }, parts.note ? UI.rich(parts.note, { inline: true }) : 'Nothing broke. Every Run starts with clean data.'));
       if (parts.raw) slip.append(el('p', { class: 'help-raw', text: 'The database said: ' + parts.raw }));
       helpHost.replaceChildren(slip);
       UI.anim(slip, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
@@ -851,7 +848,7 @@
       const lesson = K.lessonById(FIRST_ID);
       let r;
       waitingForEngine = Engine.status !== 'ready';
-      if (waitingForEngine) noteEl.textContent = 'Warming up the database. Your Run is in the queue.';
+      if (waitingForEngine) noteEl.textContent = 'Starting the database. Your Run is next.';
       try {
         r = await K.evaluate(lesson, sql);
       } catch (e) {
@@ -866,7 +863,7 @@
 
       if (r.kind === 'empty') {
         overBtn.hidden = false;
-        showHelpSlip({ title: 'The editor is empty', plain: 'There is no query to run yet. Press <b>Start over</b> to bring the first query back, or type your own.', ax: 60 });
+        showHelpSlip({ title: 'The editor is empty', plain: 'The editor is empty. Press <b>Start over</b>, or type a query.', ax: 60 });
         return;
       }
       if (r.kind === 'blanks') {
@@ -935,19 +932,19 @@
         body = r.changeNote;
       } else if (!last) {
         title = 'It ran, and no table came back.';
-        body = 'That kind of query does its work without printing rows.';
+        body = 'That kind of query prints no rows.';
       } else if (/\bcollectors\b/i.test(sql) && last.rows.length) {
         title = 'One word, a whole different table.';
-        body = 'You changed the word after <code>FROM</code> and got ' + rows(last.rows.length) + ' from <code>collectors</code>. That was real too.';
+        body = 'You changed the word after <code>FROM</code> and got ' + rows(last.rows.length) + ' from <code>collectors</code>.';
       } else if (!last.rows.length) {
         title = 'It ran, and no rows matched.';
-        body = 'The query is fine. Nothing in the data fits what it asks for.';
+        body = 'The query is fine. Nothing in the data fits it.';
       } else if (pass) {
         title = rows(last.rows.length) + ' came back.';
-        body = 'That was a real query. Change the table after <code>FROM</code> and run it again, or carry on with your missions.';
+        body = 'Change the table after <code>FROM</code> and run it again, or start the first mission.';
       } else {
-        title = rows(last.rows.length) + ' came back from the made-up bank.';
-        body = 'Your own query, run on a clean copy of the data.';
+        title = rows(last.rows.length) + ' came back.';
+        body = 'Your own query.';
       }
       const b = band(title, body, false);
       if (!last) {

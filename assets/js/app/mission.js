@@ -103,11 +103,11 @@
     return sql.replace(re, (all, before, hit) => (hit !== undefined ? before + to : all));
   }
 
-  /* Pick the example line that carries the new idea, but only when that is obvious. */
+  /* Pick the example line that carries the new keyword, but only when that is obvious. */
   function keyLine(lesson) {
     const ex = lesson.ex;
     if (!ex || ex.length < 2) return -1;
-    const idea = String(lesson.newIdea || '');
+    const idea = String(lesson.teach || '');
     const tokens = [];
     idea.replace(/<code>([^<]+)<\/code>/g, (a, t) => { tokens.push(t.trim()); return a; });
     (idea.replace(/<[^>]+>/g, ' ').match(/\b[A-Z][A-Z_]{1,}\b/g) || []).forEach((t) => { if (K.UI.SQL_KEYWORDS.includes(t) || K.UI.SQL_FUNCTIONS.includes(t)) tokens.push(t); });
@@ -376,27 +376,11 @@
           lesson.checkpoint || isExam ? el('span', { class: 'ms-tag', text: isExam ? 'Final exam' : 'Checkpoint' }) : null,
           el('h1', { text: lesson.title })));
 
-      const idea = el('div', { class: 'ms-idea' },
-        el('div', { class: 'weave' }, el('i')),
-        el('div', { class: 'ms-idea-b' },
-          el('div', { class: 'ms-idea-l', text: isExam ? 'What this tests' : 'The one new idea' }),
-          UI.rich(lesson.newIdea)),
-        el('div', { class: 'weave rev' }, el('i')));
-
-      const parts = [where, dotsNav(), head, idea, el('div', { class: 'ms-teach' }, UI.rich(wording(lesson.teach)))];
+      const parts = [where, dotsNav(), head, el('div', { class: 'ms-teach' }, UI.rich(wording(lesson.teach)))];
 
       if (lesson.ex && lesson.ex.length) parts.push(buildExample());
 
-      if (lesson.bridge) {
-        parts.push(el('aside', { class: 'ms-bridge' },
-          el('span', { class: 'ms-fx', 'aria-hidden': 'true', text: 'fx' }),
-          el('div', {}, el('h2', { text: 'In terms you already know' }), UI.rich(lesson.bridge))));
-      }
-      if (lesson.atWork) {
-        parts.push(el('details', { class: 'ms-atwork' },
-          el('summary', { html: '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3.5 1.5v9L9 6z"/></svg><span>On real databases at work</span>' }),
-          UI.rich(lesson.atWork)));
-      }
+      if (lesson.other) parts.push(el('p', { class: 'ms-other' }, UI.rich(lesson.other, { inline: true })));
 
       const glHost = el('div', { class: 'gl', 'aria-hidden': 'true' });
       const pane = el('div', { class: 'ms-learn', id: 'ms-panel-learn' }, glHost, el('div', { class: 'ms-learn-in' }, parts));
@@ -427,8 +411,7 @@
         el('h2', { class: 'ms-sub', text: 'An example, line by line' }),
         el('div', { class: 'mc ms-ex-mc' }, lines),
         feedToggle,
-        feed,
-        lesson.exNote ? el('div', { class: 'ms-ex-note' }, UI.rich(lesson.exNote)) : null);
+        feed);
       if (!lesson.exNoResult) {
         const sql = lesson.ex.map((x) => x[0]).join('\n');
         const paint = () => {
@@ -552,7 +535,7 @@
           Promise.all([Engine.run('SELECT * FROM ' + table + ' LIMIT 5', { db: 'reference' }), tableSize(table)]).then(([r, size]) => {
             box.replaceChildren(UI.ledger(r.results[0], { compact: true, foot: false, label: 'First 5 rows of ' + table }),
               el('p', { class: 'tk-more', text: 'First 5 rows' + (size != null ? ' of ' + size.toLocaleString('en-US') : '') }));
-          }, () => box.replaceChildren(el('p', { class: 'ms-wait', text: 'The database is not available right now, so the peek cannot load.' })));
+          }, () => box.replaceChildren(el('p', { class: 'ms-wait', text: 'The database is not ready. Try again in a moment.' })));
         }
       });
       host.after(box);
@@ -869,7 +852,7 @@
     let ed = null;
     const lamp = el('span', { class: 'mc-lamp', 'data-state': 'todo' });
     const statusEl = el('b', { class: 'ms-status', text: '' });
-    const noteEl = el('span', { class: 'mc-note ms-note', text: 'Every Run starts from a clean copy of the data' });
+    const noteEl = el('span', { class: 'mc-note ms-note', text: 'Every Run starts with clean data' });
     const hintsBox = el('div', { class: 'ms-hints', hidden: true });
     const edHost = el('div', { class: 'ms-edhost' });
     const edBox = el('div', { class: 'ms-edbox' }, edHost);
@@ -916,7 +899,7 @@
       if (Engine.status === 'loading') noteEl.textContent = 'Warming up the database';
       else if (Engine.status === 'failed') {
         noteEl.append(el('button', { type: 'button', class: 'plain', text: 'Try loading it again', onClick: () => retryEngine() }));
-      } else noteEl.textContent = 'Every Run starts from a clean copy of the data';
+      } else noteEl.textContent = 'Every Run starts with clean data';
     }
     function retryEngine() {
       const p = Engine.retry();
@@ -1110,7 +1093,7 @@
     }
 
     function openModel() {
-      UI.modal({ title: 'A model answer', body: el('div', { class: 'ms-model-b' }, UI.rich('<p>This is one good way to write it. Yours can look different and still be right.</p>'), UI.code(lesson.solution, { copy: true, label: 'Model answer' })), wide: true });
+      UI.modal({ title: 'A model answer', body: el('div', { class: 'ms-model-b' }, UI.rich('<p>Yours can look different and still be right.</p>'), UI.code(lesson.solution, { copy: true, label: 'Model answer' })), wide: true });
     }
 
     /* ---------- Paper: what came back ---------- */
@@ -1378,7 +1361,7 @@
       const body = el('div', { class: 'ms-slip-b' });
       body.append(el('h3', { text: err.title }));
       const rightLines = isOrder && builtLines.length === (lesson.lines || []).length && builtLines.every((t) => (lesson.lines || []).includes(t.text));
-      if (rightLines) body.append(UI.rich('<p>These are the right lines, in an order the database cannot read. SQL needs its parts in a fixed order. ' + (coarse ? 'Tap' : 'Click') + ' a line to take it back, then place it again.</p>'));
+      if (rightLines) body.append(UI.rich('<p>Right lines, wrong order. SQL wants its parts in a fixed order. ' + (coarse ? 'Tap' : 'Click') + ' a line to take it back, then place it again.</p>'));
       else if (err.plain) body.append(UI.rich(err.plain));
       if (err.tips && err.tips.length) body.append(el('ul', { class: 'ms-sliptips' }, err.tips.map((t) => el('li', {}, UI.rich(t, { inline: true })))));
       const act = el('div', { class: 'help-act' });
@@ -1650,7 +1633,10 @@
     /* ---------- The pass moment ---------- */
     function passExtras(r) {
       const out = [];
-      if (lesson.win) out.push(el('div', { class: 'vband-body ms-win' }, UI.rich(lesson.win)));
+      if (lesson.win) {
+        const who = lesson.id.startsWith('0.') ? null : requester(lesson.from);
+        out.push(el('div', { class: 'vband-body ms-win' }, who ? el('b', { text: who.name + ': ' }) : null, UI.rich(lesson.win, { inline: true })));
+      }
       const cn = changeNode(r || {});
       if (cn) out.push(cn);
       if (r && r.plan) out.push(el('p', { class: 'vband-line', text: 'The plan now reads: ' + r.plan }));

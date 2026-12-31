@@ -29,7 +29,7 @@
   /* loans over 90 days past due, per branch, longest first */
   var OVER = [['KC Semarang Simpang Lima', 10], ['KC Surabaya Darmo', 8], ['KCP Bekasi Timur', 6], ['KC Makassar Losari', 6], ['KC Bandung Dago', 6], ['KCP Kelapa Gading', 5], ['KCP Cimahi', 5], ['KCP Palembang Ilir', 4], ['KCP Malang Ijen', 4], ['KC Jakarta Sudirman', 4], ['KC Denpasar Renon', 4], ['KC Medan Merdeka', 2]];
   var TITLE = ['Kenari Collection', 'SQL Lab'];
-  var SUB = 'Learn SQL on real-looking collection data.';
+  var SUB = 'Learn SQL in the basement.';
 
   /* ---------- timeline (ms) ---------- */
   var T = { from: 60, where: 340, scan: 660, scanEnd: 1120, fly: 1300, group: 1330, grow: 1370, order: 1760, sort: 1900,

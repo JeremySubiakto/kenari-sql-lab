@@ -42,7 +42,7 @@ ORDER BY o.bucket;`;
   const STAYS = 'This stays on your practice copy until you press Reset practice data.';
   const STAYS_TAB = 'This stays on your practice copy until you press Reset practice data or close this tab. You have changed so much that it is too big to keep after that.';
   const REPLAY_MAX_CHARS = 200000;
-  const WORK_NOTE = 'Queries run only in this browser, and nothing is sent anywhere. Before you paste anything from work into another tool, check your company\'s rules and remove customer data.';
+  const WORK_NOTE = 'Queries run only in this browser. Never paste customer data from work into another tool.';
   const ICON_GROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg>';
   const ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
@@ -207,7 +207,7 @@ ORDER BY o.bucket;`;
     });
     const exampleBar = el('div', { class: 'sp-example' },
       el('span', { class: 'sp-tag', text: 'Example' }),
-      el('span', { text: 'A report a colleague might send: overdue loans by days-late bucket, with how many were contacted this month. It is yours to change.' }));
+      el('span', { text: 'Overdue loans by days late, and how many were contacted this month. Change what you like.' }));
     /* On a short window the sentence goes, and this tag keeps the example clearly marked. */
     const exampleTag = el('span', { class: 'sp-tag sp-tag-bar', text: 'Example' });
 
@@ -505,7 +505,7 @@ ORDER BY o.bucket;`;
       p.replaceChildren();
       tabLabel.saved.textContent = sc().saved.length || '';
       if (!sc().saved.length) {
-        p.append(el('p', { class: 'sp-none', text: 'Nothing saved yet. When a query is worth keeping, press Save this query and give it a name you will recognize next month. Saved queries stay in this browser.' }));
+        p.append(el('p', { class: 'sp-none', text: 'Nothing saved yet. Press Save this query to keep one. It stays in this browser.' }));
         return;
       }
       p.append(el('div', { class: 'sp-panel-h' }, el('h2', { text: 'Your saved queries' })));
@@ -549,7 +549,7 @@ ORDER BY o.bucket;`;
           el('label', { for: 'sp-name', text: 'Name' }),
           input,
           msg,
-          el('p', { class: 'sp-form-note', text: 'Saved queries stay in this browser. Using a name you already have replaces that query.' })),
+          el('p', { class: 'sp-form-note', text: 'A name you already have replaces that query.' })),
         actions: [
           { label: 'Cancel', value: false },
           { label: 'Save', primary: true, onClick: () => submit() }
@@ -878,7 +878,7 @@ ORDER BY o.bucket;`;
       const warming = Engine.status !== 'ready';
       status('busy', warming ? 'Warming up the database' : 'Running');
       out.replaceChildren();
-      if (warming) out.append(el('div', { class: 'sp-idle' }, el('p', { text: 'Warming up the database. Your query runs as soon as it is ready.' })));
+      if (warming) out.append(el('div', { class: 'sp-idle' }, el('p', { text: 'Starting the database. Your query runs next.' })));
       if (matchMedia('(max-width:999px)').matches && !o.silent) {
         if (edHost.contains(document.activeElement)) ed.blur();
         else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -950,7 +950,7 @@ ORDER BY o.bucket;`;
       if (practiceChanged()) {
         const yes = await UI.confirmInPage({
           title: 'Reset the practice data?',
-          body: 'All nine tables go back to how they came, and temp tables you made are removed. The text in the editor, your history and your saved queries all stay.',
+          body: 'All nine tables go back to how they were. The editor, your history and your saved queries stay.',
           confirm: 'Reset practice data', cancel: 'Keep my changes', danger: true
         });
         if (!yes) return;
@@ -971,7 +971,7 @@ ORDER BY o.bucket;`;
       renderTables();
       showIdle();
       ready();
-      UI.toast('Practice data reset. Everything is back to how it came.');
+      UI.toast('Practice data reset.');
     }
 
     /* ---------- Toasts clear the bottom bars, and the screen follows a change of width ---------- */

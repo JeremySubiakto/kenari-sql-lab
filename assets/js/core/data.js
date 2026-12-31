@@ -1,7 +1,7 @@
 /*
  * Bank Kenari: the made-up collection database behind the lab.
  *
- * Everything here is invented. The generator is seeded, so the browser, the
+ * The generator is seeded, so the browser, the
  * Web Worker and the Node test harness all build exactly the same rows.
  * Classic script in the browser (window.KenariData), CommonJS in Node.
  */
@@ -129,7 +129,7 @@
     BR.forEach((b, i) => stB.run([i + 1, b[0], b[1], b[2]]));
     stB.free();
 
-    /* Names: invented combinations, each used once */
+    /* Names: each combination is used once */
     const FIRST = 'Dewi Agus Siti Budi Rina Putu Made Yusuf Ayu Hendra Nur Rizky Fitri Andi Wulan Dimas Sri Eko Maya Bayu Lestari Joko Indah Fajar Ratna Teguh Citra Arif Mega Gita Yohanes Maria Ketut Nia Rudi Intan Wahyu Tika Gilang Sari'.split(' ');
     const LAST = 'Wijaya Santoso Hidayat Pratama Saputra Kusuma Siregar Nasution Lubis Wibowo Utami Rahayu Permata Setiawan Gunawan Halim Tanjung Harahap Sihombing Pangestu Manurung Sinaga Purnomo Suryadi Anggraini Maharani Firmansyah Ramadhan Kurniawan Hartono Nugroho Wahyudi Sutanto Mahendra Tampubolon Daulay Latuconsina Mokoginta Pattinama Rumbewas'.split(' ');
     const used = new Set();

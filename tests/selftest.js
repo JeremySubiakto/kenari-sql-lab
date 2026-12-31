@@ -142,7 +142,7 @@
     const HUMAN_MARK = 'TODO' + '(human)';
     let humanTodos = 0;
     for (const l of K.lessons) {
-      const fields = [l.teach, l.task, l.question, l.bridge, l.win, l.exNote, l.atWork, l.newIdea, ...(l.hints || [])];
+      const fields = [l.teach, l.task, l.question, l.win, l.other, ...(l.hints || [])];
       (l.ex || []).forEach((x) => fields.push(x[1]));
       (l.choices || []).forEach((c) => { fields.push(c.t); fields.push(c.why); });
       for (const html of fields) {

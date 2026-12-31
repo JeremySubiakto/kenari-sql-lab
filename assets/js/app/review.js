@@ -47,7 +47,7 @@
     if (!total && !always) return null;
     return el('section', { class: 'rv-shelf', 'aria-labelledby': 'rv-shelf-h' },
       el('h2', { id: 'rv-shelf-h', text: total ? 'How long each one is holding' : 'How the boxes work' }),
-      el('p', { class: 'rv-sub', text: 'A mission you clear in review moves one box to the right and comes back later. One you cannot recall returns to the first box, with no penalty.' }),
+      el('p', { class: 'rv-sub', text: 'Solve it and it moves one box to the right and comes back later. If you can\'t, it goes back to the first box.' }),
       el('ol', { class: 'rv-boxes' }, INTERVALS.map((days, i) => el('li', { class: counts[i] ? 'has' : '' },
         total ? el('span', { class: 'rv-box-n', html: UI.dm(String(counts[i]), { p: 3 }) }) : null,
         el('span', { class: 'rv-box-l', text: days === 1 ? 'Back in 1 day' : 'Back in ' + days + ' days' })))));
@@ -70,7 +70,7 @@
     const crowded = days.some((d) => byDay.get(d).length > 5);
     return el('section', { class: 'rv-coming', 'aria-labelledby': 'rv-coming-h' },
       el('h2', { id: 'rv-coming-h', text: 'Coming up' }),
-      crowded ? el('p', { class: 'rv-sub', text: 'You never get more than five in a day. Anything over that rolls to the next day.' }) : null,
+      crowded ? el('p', { class: 'rv-sub', text: 'Five a day at most. The rest waits until tomorrow.' }) : null,
       el('ul', { class: 'rv-lines' }, days.map((day) => {
         const list = byDay.get(day);
         const names = list.slice(0, 3).map((l) => l.id + ' ' + l.title).join(', ') + (list.length > 3 ? ', and ' + (list.length - 3) + ' more' : '');
@@ -116,7 +116,7 @@
         wrap.append(
           el('header', { class: 'tl-head' },
             el('h1', { class: 'page-title', text: 'Nothing to review yet' }),
-            el('p', { class: 'page-lead', text: 'A mission you clear comes back here the next day, right as it starts to fade, and then at longer and longer gaps. Quizzes stay cleared and do not come back.' })),
+            el('p', { class: 'page-lead', text: 'Missions come back here the next day, then after longer and longer gaps. Quizzes don\'t.' })),
           cur ? el('a', { class: 'key canary big rv-go', href: '#/m/' + cur.id }, State.doneCount() ? 'Continue: Mission ' + cur.id + ' ' + cur.title : 'Start Mission ' + cur.id, el('span', { html: UI.icons.arrow })) : null,
           shelf(State, true));
       } else {
@@ -277,10 +277,10 @@
       const cur = State.current();
 
       const lead = back === 0
-        ? (held === 1 ? 'You still had it. It moves up a box and comes back later.' : 'You still had all ' + held + '. They move up a box and come back later.')
+        ? (held === 1 ? 'Still there. It comes back later.' : 'You still had all ' + held + '. They move up a box and come back later.')
         : held === 0
-          ? 'These were hard today, and that is what this is for. They come back tomorrow.'
-          : held + ' of ' + done.length + ' came straight back to you. The ' + (back === 1 ? 'other one returns' : 'other ' + back + ' return') + ' tomorrow, and that is what this is for.';
+          ? 'These come back tomorrow.'
+          : held + ' of ' + done.length + ' came straight back to you. The ' + (back === 1 ? 'other one returns' : 'other ' + back + ' return') + ' tomorrow.';
 
       const slip = el('div', { class: 'paper rv-slip' },
         el('div', { class: 'rv-slip-h' },
@@ -297,7 +297,7 @@
       if (held === done.length) slip.classList.add('has-stamp');
 
       const nextLine = waiting
-        ? (waiting === 1 ? 'One more mission is' : waiting + ' more missions are') + ' waiting. Five a day is plenty, so they will be here tomorrow.'
+        ? (waiting === 1 ? 'One more mission is' : waiting + ' more missions are') + ' waiting for tomorrow.'
         : next ? 'Your next review is ' + (dayWord(next, State) === longDate(next) ? 'on ' : '') + dayWord(next, State) + '.' : '';
 
       const wrap = el('div', { class: 'wrap wrap-narrow rv-sum' },

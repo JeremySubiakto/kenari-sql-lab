@@ -14,7 +14,7 @@ const plain = (s) => String(s || '').replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$
 const total = levels.reduce((n, L) => n + L.lessons.length, 0);
 console.log(`# Curriculum\n\nGenerated from the lesson files by \`scripts/curriculum.mjs\`. ${levels.length} levels, ${total} missions, from never having seen SQL to professional collection analytics.\n`);
 for (const L of levels) {
-  console.log(`## Level ${L.n}: ${L.title} (rank: ${L.rank})\n\n${L.goal}\n\n| Mission | Type | Title | New idea |\n| --- | --- | --- | --- |`);
-  for (const m of L.lessons) console.log(`| ${m.id} | ${m.exam ? 'exam' : m.checkpoint ? 'checkpoint' : (m.type || 'write')} | ${plain(m.title)} | ${plain(m.newIdea)} |`);
+  console.log(`## Level ${L.n}: ${L.title} (rank: ${L.rank})\n\n${L.goal}\n\n| Mission | Type | Title |\n| --- | --- | --- |`);
+  for (const m of L.lessons) console.log(`| ${m.id} | ${m.exam ? 'exam' : m.checkpoint ? 'checkpoint' : (m.type || 'write')} | ${plain(m.title)} |`);
   console.log('');
 }

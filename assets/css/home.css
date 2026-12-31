@@ -16,8 +16,6 @@
   .hm-hero-in{height:max(500px,var(--hero-full))}
 }
 
-.hm-eyebrow{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.3;color:var(--text-2);margin-bottom:clamp(10px,2.6vh,26px)}
-.hm-eyebrow svg{width:18px;height:18px;flex:none;color:var(--verd)}
 .hm-h1{font:500 clamp(34px,min(5vw,10.3vh),86px)/1.03 var(--f-display);font-stretch:125%;letter-spacing:-.028em;color:var(--text);text-wrap:initial}
 .hm-h1 span{display:block;white-space:nowrap}
 .hm-h1 .soft{color:var(--text-2)}
@@ -283,7 +281,6 @@ a.mr:hover .mr-here{text-decoration:underline}
 .hm-sum td{text-align:right;padding:7px 0;border-bottom:1px solid var(--paper-rule);white-space:nowrap}
 .hm-sum tr.final th{font-weight:600;color:var(--paper-ink);border-bottom:3px double var(--paper-ink)}
 .hm-sum tr.final td{border-bottom:3px double var(--paper-ink);padding:9px 0}
-.hm-closing-line{position:relative;margin-top:14px;font:600 clamp(17px,1.5vw,20px)/1.25 var(--f-display);font-stretch:104%}
 .hm-closing-act{position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
 
 /* ---------- Foot ---------- */
@@ -339,8 +336,6 @@ dialog.rk::backdrop{background:var(--overlay)}
   .hm-l,.hm-r{display:contents}
   .hm-weave,.hm-mr-host{display:none}
   .hm-gl{--cx:96%;--cy:30%;opacity:.3;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 60%,transparent 100%)}
-  .hm-eyebrow{order:1;gap:8px;font-size:15px;line-height:1.3;margin-bottom:8px;align-items:flex-start}
-  .hm-eyebrow svg{width:17px;height:17px;margin-top:1px}
   .hm-h1,[data-mode="back"] .hm-h1,[data-mode="done"] .hm-h1{order:2;font-size:min(8.3vw,44px);line-height:1.08;font-stretch:112%;letter-spacing:-.024em;margin-bottom:12px}
   .hm-hero[data-mode="new"] .hm-h1 span:nth-child(-n+2){display:inline}
   .hm-hero[data-mode="new"] .hm-who{order:2}
@@ -350,7 +345,6 @@ dialog.rk::backdrop{background:var(--overlay)}
   .hm-hero[data-mode="new"] .hm-cta{order:5;margin:14px 0 2px}
   .hm-hero[data-mode="new"] .hm-acct-host{display:none}
   /* Returning: Continue comes first, then where you stand. */
-  .hm-hero:not([data-mode="new"]) .hm-eyebrow{display:none}
   .hm-hero:not([data-mode="new"]) .hm-h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
   .hm-hero:not([data-mode="new"]) .hm-cta{order:1;margin:2px 0 12px}
   .hm-hero:not([data-mode="new"]) .hm-acct-host{order:2;margin:0 0 14px}

@@ -35,7 +35,7 @@
         el('div', { class: 'cs-empty-ros', html: UI.rosette(0, 76) }),
         el('div', { class: 'cs-empty-t' },
           el('h3', { text: 'Your first pattern is one mission away' }),
-          el('p', { text: 'Each mission you clear leaves a query shape here, ready to copy and reuse at work. Nothing is on this list yet because nothing is cleared yet, and that is where everyone starts.' }),
+          el('p', { text: 'Each mission you finish leaves its query pattern here, ready to copy.' }),
           next ? el('a', { class: 'key canary cs-cta', href: '#/m/' + next.id }, State.doneCount() ? 'Continue: Mission ' + next.id + ' ' + next.title : 'Start Mission ' + next.id, el('span', { html: UI.icons.arrow })) : null)));
     }
     const levelGroups = [];
@@ -81,7 +81,7 @@
     const excelCount = el('span', { class: 'cs-n' });
     const excel = el('section', { class: 'cs-sec', id: 'cs-excel', 'aria-labelledby': 'cs-h-excel' },
       el('h2', { id: 'cs-h-excel', tabindex: '-1' }, 'Excel to SQL', excelCount),
-      el('p', { class: 'cs-lead', text: 'What you already do in a workbook, and what the same move is called here.' }),
+      el('p', { class: 'cs-lead', text: 'What you do in Excel, and what it is called here.' }),
       excelList);
 
     /* ---------- Glossary ---------- */
@@ -101,7 +101,7 @@
     const glossCount = el('span', { class: 'cs-n' });
     const glossary = el('section', { class: 'cs-sec', id: 'cs-glossary', 'aria-labelledby': 'cs-h-glossary' },
       el('h2', { id: 'cs-h-glossary', tabindex: '-1' }, 'Collection and SQL glossary', glossCount),
-      el('p', { class: 'cs-lead', text: 'The words people use on the floor and in queries, in plain English.' }),
+      el('p', { class: 'cs-lead', text: 'The words, in plain English.' }),
       dl);
 
     /* ---------- Dialects ---------- */
@@ -128,7 +128,7 @@
     const dialectCount = el('span', { class: 'cs-n' });
     const dialects = el('section', { class: 'cs-sec', id: 'cs-dialects', 'aria-labelledby': 'cs-h-dialects' },
       el('h2', { id: 'cs-h-dialects', tabindex: '-1' }, 'Other databases at work', dialectCount),
-      el('p', { class: 'cs-lead', text: 'This lab runs SQLite, and most of what you learn here carries over. These are the places where other products write the same thing differently.' }),
+      el('p', { class: 'cs-lead', text: 'This site runs SQLite. Here is how other databases write the same thing.' }),
       el('div', { class: 'cs-dialect' }, seg, dt));
     /* On a phone the code keeps its exact shape on one line, and the table scrolls inside its own box. */
     if (!UI.isWide()) UI.scrollTable(dt);
@@ -165,8 +165,8 @@
     const none = el('div', { class: 'cs-none', hidden: true });
 
     const lead = !earned.length
-      ? 'Your own SQL phrasebook. The reference sections are here from day one, and the patterns fill in as you clear missions.'
-      : 'You have earned ' + earned.length.toLocaleString('en-US') + ' of ' + plural(withPattern.length, 'pattern') + ' so far. Copy one, change the names, and it works at the office too.';
+      ? 'The patterns fill in as you finish missions.'
+      : 'You have earned ' + earned.length.toLocaleString('en-US') + ' of ' + plural(withPattern.length, 'pattern') + ' so far. Copy one and change the names.';
 
     const main = el('div', { class: 'cs-main' },
       el('div', { class: 'cs-find' }, el('span', { class: 'cs-find-i', html: FIND_ICON }), input),
@@ -263,7 +263,7 @@
         none.hidden = false;
         none.replaceChildren(
           el('h3', {}, 'Nothing here matches "' + input.value.trim() + '"'),
-          el('p', { text: 'The search looks through your earned patterns, the Excel list, the glossary and the dialect table. Try a shorter word, or the Excel name for what you want to do.' }),
+          el('p', { text: 'Try a shorter word, or the Excel name for it.' }),
           el('button', { type: 'button', class: 'ghost', text: 'Clear the search', onClick: () => { input.value = ''; apply(); input.focus(); } }));
         const anyStill = stillNote.isConnected && !stillNote.hidden;
         for (const s of SECTIONS) s.node.hidden = !(s.key === 'patterns' && anyStill);

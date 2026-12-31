@@ -222,20 +222,18 @@
   K.About = {
     render(host) {
       const rows = [
-        ['What this is', 'A free course that takes you from your first query to professional SQL: ' + K.lessons.length + ' missions, with real SQLite running in your browser.'],
-        ['Bank Kenari', 'Bank Kenari is made up. Every bank, branch, customer and colleague here is invented, and none of it stands for a real bank or person.'],
-        ['Your privacy', 'Your progress stays in this browser. There is no account, no analytics and no tracking. Your queries stay on your device unless you copy them somewhere yourself.'],
-        ['Other services', 'The page loads its fonts from Google Fonts and the SQL engine from cdnjs or jsDelivr. Those hosts see a normal web request, as with any website.'],
+        ['What this is', 'A free SQL course: ' + K.lessons.length + ' missions, from your first query to an exam. It runs on SQLite in your browser.'],
+        ['The data', 'The people and numbers in the tables are invented.'],
+        ['Your privacy', 'Your progress and your queries stay in this browser. No account, no tracking.'],
+        ['Other services', 'Fonts come from Google Fonts, the database engine from cdnjs or jsDelivr.'],
         ['Who made it', ['Made by ', UI.el('a', { href: LINKS_URL, target: '_blank', rel: 'noopener', text: 'Jeremy Subiakto' }), '.']],
         ['License', 'Code: MIT. Lessons: CC BY-NC 4.0, so share them with credit, but not for sale.'],
         ['Found a problem?', [UI.el('a', { href: REPORT_URL, target: '_blank', rel: 'noopener', text: 'Report it on GitHub' }), '. You need a free GitHub account.']]
       ];
       host.append(UI.el('div', { class: 'paper ab-book' },
         UI.el('div', { class: 'ab-book-in' },
-          UI.el('h1', { lang: 'id', text: 'Syarat dan ketentuan' }),
-          UI.el('small', { text: 'Terms, on the back of your passbook' }),
-          UI.el('dl', {}, rows.map(([term, def]) => UI.el('div', {}, UI.el('dt', { text: term }), UI.el('dd', {}, def)))),
-          UI.el('p', { class: 'eoe', text: 'E. & O.E.' }))));
+          UI.el('h1', { text: 'About' }),
+          UI.el('dl', {}, rows.map(([term, def]) => UI.el('div', {}, UI.el('dt', { text: term }), UI.el('dd', {}, def)))))));
     }
   };
   /* Already on About, the link changes nothing, so the computer's menu closes by hand. */
@@ -255,7 +253,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    UI.toast('Progress downloaded. Keep the file somewhere safe, and restore it from this menu on any browser.');
+    UI.toast('Progress downloaded. You can restore it from this menu on any browser.');
   }
   function restoreProgress() {
     const input = UI.el('input', { type: 'file', accept: '.json,application/json', class: 'vh', 'aria-hidden': 'true', tabindex: '-1' });

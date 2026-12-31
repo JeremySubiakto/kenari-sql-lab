@@ -116,7 +116,7 @@
 
   /* ---------- anatomy: Mission 0.1. The same branches the learner is about to print. ---------- */
   function anatomy(host) {
-    const root = shell('anatomy', 'A database is a workbook', 'If you know Excel, you already know the shape. Choose a pair below to see it on the table.');
+    const root = shell('anatomy', 'A database is a workbook', 'Choose a pair to see it in the table.');
     const cols = ['branch_id', 'branch_name', 'city', 'region'];
     const data = [
       [1, 'KC Jakarta Sudirman', 'Jakarta', 'Jabodetabek'],
