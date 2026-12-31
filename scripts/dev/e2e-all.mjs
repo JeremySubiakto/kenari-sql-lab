@@ -72,7 +72,8 @@ const phoneState = () => p.ev(`(()=>{
   const rowCount=box?box.querySelectorAll('tbody tr').length:null;
   const tabs=[...document.querySelectorAll('.ms-seg')].filter(t=>t.offsetParent!==null).map(t=>t.textContent.trim());
   /* .lg-morecols is left out: it is 24px to look at, with a 44px hit area from its ::after on touch. */
-  const small=[...document.querySelectorAll('.ms-seg,.ms-keys button,.ms-keys a,.ms-chip,.ms-cmp button,.ms-copy,.ms-band-more,.ms-req-more,.ms-toast .tlink,.sp-libseg button')].filter(b=>b.offsetParent!==null&&(b.getBoundingClientRect().height<44||b.getBoundingClientRect().width<40)).map(b=>b.textContent.trim());
+  /* half a pixel of room: the stamp shakes the paper for a moment */
+  const small=[...document.querySelectorAll('.ms-seg,.ms-keys button,.ms-keys a,.ms-chip,.ms-cmp button,.ms-copy,.ms-band-more,.ms-req-more,.ms-toast .tlink,.sp-libseg button')].filter(b=>b.offsetParent!==null&&(b.getBoundingClientRect().height<43.5||b.getBoundingClientRect().width<39.5)).map(b=>b.textContent.trim());
   return {step:ms&&ms.dataset.step,locked:de.scrollHeight<=innerHeight+1&&scrollY===0,tabs,rowsShown,rowCount,small,notYet:!!document.querySelector('.ms-sheet[data-state="pass"] .not-yet')};
 })()`);
 const clickByText = (text) => p.ev(`(()=>{const el=[...document.querySelectorAll('button')].find(x=>x.offsetParent!==null&&x.textContent.trim().startsWith(${JSON.stringify(text)})); if(!el) return false; el.click(); return true;})()`);
