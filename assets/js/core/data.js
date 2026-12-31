@@ -1,5 +1,5 @@
 /*
- * Bank Kenari: the made-up collection database behind the lab.
+ * The collection database behind the lab.
  *
  * The generator is seeded, so the browser, the
  * Web Worker and the Node test harness all build exactly the same rows.

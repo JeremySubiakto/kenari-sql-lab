@@ -219,7 +219,17 @@ for (let i = 0; i < ids.length; i++) {
       if (xl.end && (xl.href !== EXCEL_URL || xl.target !== '_blank' || xl.rel !== 'noopener')) await problem(id, 'last rank-up without the Excel Lab link', xl);
       if (!xl.end && xl.href) await problem(id, 'Excel Lab link before the end of the course', xl);
       await p.ev(`document.querySelector('.rk-go').click()`);
-      await sleep(500);
+      /* The story: the room changes, then the next caller. Every scene needs words and a button in view, and the page comes back afterwards. */
+      let scenes = 0;
+      for (let w = 0; w < 25 && !(await p.ev(`!!document.querySelector('.st')`)); w++) await sleep(100);
+      for (; scenes < 6 && (await p.ev(`!!document.querySelector('.st-next') && document.documentElement.classList.contains('st-open')`)); scenes++) {
+        const s = await p.ev(`(()=>{const b=document.querySelector('.st-next').getBoundingClientRect(), t=document.querySelector('.st-text'), r=t.getBoundingClientRect(); return {text:t.textContent, ok:b.top>=0&&b.bottom<=innerHeight&&b.height>=44&&r.top>=0, over:document.documentElement.scrollWidth-document.documentElement.clientWidth}})()`);
+        if (!s.text || !s.ok || s.over > 0) await problem(id, 'a story scene without words or with its button out of view', s);
+        await p.ev(`document.querySelector('.st-next').click()`);
+        await sleep(420);
+      }
+      if (scenes !== 2) await problem(id, 'the story after a level showed ' + scenes + ' scenes, not 2');
+      if (await p.ev(`!!document.querySelector('.st,[inert]')`)) { await sleep(500); if (await p.ev(`!!document.querySelector('.st,[inert]')`)) await problem(id, 'the story did not close'); }
     }
   }
   if ((i + 1) % 25 === 0) console.log(`${view}: ${i + 1}/${ids.length}, problems so far ${problems.length}`);

@@ -673,8 +673,8 @@
       + '<g filter="url(#' + (o.small ? 'ink-s' : 'ink') + ')">'
       + '<circle cx="150" cy="150" r="144" fill="none" stroke="currentColor" stroke-width="5.5"/>'
       + '<circle cx="150" cy="150" r="134" fill="none" stroke="currentColor" stroke-width="1.7"/>'
-      + arcText(o.top || 'BANK KENARI', 25, 3.8, 150, 150, 109, false)
-      + arcText(o.bottom || 'BANK FIKTIF', 25, 3.8, 150, 150, 129, true)
+      + arcText(o.top || 'KENARI SQL LAB', 25, 3.8, 150, 150, 109, false)
+      + arcText(o.bottom || 'ROOM B1', 25, 3.8, 150, 150, 129, true)
       + upper + lower
       + '<rect x="-8" y="' + bandY + '" width="316" height="' + bandH + '" mask="url(#' + id + ')"/>'
       + '<rect x="-13" y="' + (bandY - 6) + '" width="326" height="' + (bandH + 12) + '" fill="none" stroke="currentColor" stroke-width="2"/>'
@@ -801,7 +801,7 @@
     if (!glyphCache[ch]) glyphCache[ch] = new Path2D(GL().g[ch][1]);
     return glyphCache[ch];
   }
-  /** The hidden security print: rosette plus microprinted SESUAI and BANK FIKTIF. */
+  /** The hidden security print: rosette plus microprinted SESUAI and the room number. */
   function drawUV(cv, size, opts) {
     const o = opts || {};
     const rgb = o.rgb || cssv('--uv-rgb');
@@ -834,7 +834,7 @@
       }
     };
     ring('SESUAI ', R * 0.505, 24, 2.4);
-    ring('BANK KENARI BANK FIKTIF ', R * 0.74, 16, 2);
+    ring('KENARI SQL LAB ROOM B1 ', R * 0.74, 16, 2);
     ring('SESUAI ', R * 0.3, 20, 2);
     if (o.noWord) return c;
     const word = 'SESUAI';

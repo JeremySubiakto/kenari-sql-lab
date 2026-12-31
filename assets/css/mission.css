@@ -408,6 +408,7 @@ button.col:hover code{text-decoration:underline;text-underline-offset:3px}
   .ms-learn-in{max-width:680px;padding:20px var(--g) 28px}
   .ms-head:has(.ms-tag){display:block;margin:0 0 10px}
   .ms-head:has(.ms-tag) .ms-plate,.ms-head:has(.ms-tag) h1{display:none}
+  .ms-pbline,.ms-meta:not(:has(.tlink)){display:none}
   .ms-teach{margin-top:20px;font-size:18.5px;line-height:1.52}
   .ms-teach .rich>p+p{margin-top:14px}
   .ms-ex{margin-top:26px}
