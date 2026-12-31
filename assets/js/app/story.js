@@ -12,6 +12,8 @@
   const KEY = 'kenari.story.v1';
   const DIR = 'assets/story/';
   const TALL = '(max-aspect-ratio: 4/5)';
+  /* A phone cuts off the sides of a tall picture. Where that hides somebody, another part of it stays. */
+  const TALL_AT = { s8: '8% 46%' };
 
   const OPENING = [
     { pic: 's1', alt: 'A flooded basement office with shelves full of files, a broken ceiling, and one old computer under a yellow umbrella.', text: 'Your first day. The data room is in the basement.' },
@@ -69,7 +71,9 @@
   const isTall = () => matchMedia(TALL).matches;
   /** The wide picture, or in a scene on an upright screen the tall one. */
   function picture(name, alt, tall) {
-    return K.UI.el('img', { src: file(name, tall), alt: alt || '', draggable: 'false' });
+    const img = K.UI.el('img', { src: file(name, tall), alt: alt || '', draggable: 'false' });
+    if (tall && TALL_AT[name]) img.style.objectPosition = TALL_AT[name];
+    return img;
   }
   function warm(name) {
     if (name) new Image().src = file(name, isTall());
