@@ -15,7 +15,7 @@
 
   const OPENING = [
     { pic: 's1', alt: 'A flooded basement office with shelves full of files, a broken ceiling, and one old computer under a yellow umbrella.', text: 'Your first day. The data room is in the basement.' },
-    { pic: 's2', alt: 'The computer from near. A note on it says: do not turn off, it won’t come back on.', text: 'This is the only computer that reaches the data. Don’t turn it off.' },
+    { pic: 's2', alt: 'The computer from near. A note on it says: do not turn off, it won’t come back on.', right: true, text: 'This is the only computer that reaches the data. Don’t turn it off.' },
     { pic: 's3', alt: 'A red phone on the desk is ringing. The computer waits behind it.', right: true, who: 'Citra, upstairs', text: 'Are you the new one? I need the list of customers who haven’t paid. Before five.' },
     { pic: 's4', alt: 'You at the computer, hands up. It answers: near give, syntax error. Near please, syntax error.', right: true, text: 'It doesn’t understand you. It only understands SQL.' },
     { pic: 's5', alt: 'A note under the keyboard: They will call. They always call. I learned it here: kenari-sql-lab. Start at level 0. Tono.', text: 'Under the keyboard is a note from the last one who sat here.' },
