@@ -1,6 +1,6 @@
 {
   "name": "kenari-sql-lab",
   "private": true,
-  "description": "Learn SQL from zero to pro on a made-up bank collection database.",
+  "description": "A free SQL course told as a story in a damp basement office.",
   "scripts": { "verify": "node scripts/verify.mjs" }
 }

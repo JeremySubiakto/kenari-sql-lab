@@ -4,43 +4,39 @@
     n: 3,
     title: 'Combine Tables',
     rank: 'Table Connector',
-    tagline: 'One answer, pulled from several tables.',
-    goal: 'Join tables on their keys, keep or find the rows with no match, and stack lists into one.',
+    tagline: 'The names are in one table, the money is in another.',
+    goal: 'Join tables, find what has no match, stack two lists.',
     terms: {
-      'JOIN': 'Puts two tables side by side, pairing the rows that ON says belong together. Rows with no match are dropped.',
-      'LEFT JOIN': 'A JOIN that keeps every row of the left-side table, showing NULL where the right-side table has no match.',
-      'alias': 'A temporary short name for a column or a table. Columns use AS. For tables, AS is optional.',
-      'UNION ALL': 'Stacks the rows of one query under the rows of another, keeping every row.',
-      'cross join': 'Pairing every row of one table with every row of another. It is what a JOIN does when it has no ON.',
-      'snapshot': 'A saved copy of how a record looked at one point in time, such as each loan at month end.'
+      'JOIN': 'Puts two tables side by side, paired by the ON rule. Rows with no match drop out.',
+      'LEFT JOIN': 'A JOIN that keeps every row of the first table, with NULL where the second has no match.',
+      'alias': 'A short name for a column or a table, valid inside one query.',
+      'UNION ALL': 'Puts the rows of one query under the rows of another and keeps them all.',
+      'cross join': 'Every row of one table paired with every row of another.',
+      'snapshot': 'A saved copy of a loan at the end of a month.'
     },
     lessons: [
       {
         id: '3.1',
         type: 'quiz',
         title: 'Why the bank splits its data',
-        newIdea: 'Tables are linked by a key, a column that points to a row in another table.',
-        teach: `<p>One customer can hold several loans. In the rows below, loans 1 and 2 belong to the same customer. Imagine the name and phone on every loan row. A customer changes phone, and you must edit many rows. You may miss some.</p><p>So the bank stores each customer once, in <code>customers</code>, and each loan points to its customer. That pointer is a [[key]]. A [[primary key]] identifies each row of its own table, like <code>branch_id</code> in <code>branches</code>. A [[foreign key]] points to that row from another table, like <code>branch_id</code> in <code>loans</code>.</p>`,
-        bridge: 'Like a loan sheet holding a customer ID that you look up on a customer master sheet.',
-        question: `Here are three rows of <code>loans</code>. Which column links a loan to its row in <code>customers</code>?`,
+        teach: '<p>A customer can have several loans, so the name is stored once, in <code>customers</code>. A loan only carries an ID, a [[key]].</p><p><code>branch_id</code> is the [[primary key]] of <code>branches</code>, one row per branch. In <code>loans</code> it is a [[foreign key]] that points there.</p>',
+        question: 'Three rows of <code>loans</code>. Which column leads to the customer?',
         code: `SELECT loan_id, customer_id, branch_id, product, outstanding\nFROM loans\nLIMIT 3;`,
         showCodeResult: true,
         check: { sql: `SELECT COUNT(*) FROM loans WHERE customer_id IN (SELECT customer_id FROM customers)`, equals: 502 },
         choices: [
-          { t: '<code>customer_id</code>', correct: true, why: 'Yes. The same ID sits in both tables, so each loan points to exactly one customer. In <code>loans</code> it is a foreign key, and in <code>customers</code> it is the primary key.' },
-          { t: '<code>loan_id</code>', why: '<code>loan_id</code> identifies the loan itself. It is the primary key of <code>loans</code>, and <code>customers</code> has no such column.' },
-          { t: '<code>branch_id</code>', why: 'This one is a foreign key too, and it points to <code>branches</code>. It tells you which branch the loan belongs to, and nothing about who holds it.' },
-          { t: '<code>full_name</code>', why: 'That column lives in <code>customers</code>, and <code>loans</code> does not have it. Names also make poor links, because two people can share a name and spellings change.' }
+          { t: '<code>customer_id</code>', correct: true, why: `The same ID is in both tables. It's the primary key of <code>customers</code> and a foreign key in <code>loans</code>.` },
+          { t: '<code>loan_id</code>', why: `That's the loan's own ID. <code>customers</code> has no such column.` },
+          { t: '<code>branch_id</code>', why: 'That one leads to <code>branches</code>. It says where the loan is, not whose it is.' },
+          { t: '<code>full_name</code>', why: '<code>loans</code> has no names. And two people can have the same one.' }
         ],
-        win: `On any new system, finding the keys is your first job. Once you know them, you can reach almost any fact from any table.`
+        win: 'Loans 1 and 2 have the same <code>customer_id</code>. One person, two loans.'
       },
       {
         id: '3.2',
         title: 'Your first JOIN',
-        newIdea: 'JOIN brings in a second table, and ON says which rows belong together.',
         from: 'Citra, Head of Collection',
-        teach: `<p>[[JOIN]] brings a second table in. <code>ON</code> says which rows belong together, usually the ones where two [[key]] columns hold the same value. Each loan finds its customer, and columns from both tables sit on one row.</p><p>In <code>ON</code>, write the table name, a dot, then the column, like <code>loans.customer_id</code>, because both tables have that column.</p><p>A row that finds no match drops out of the result. Mission 3.7 shows how to keep it.</p>[[demo:join]]`,
-        bridge: 'Like XLOOKUP pulling a customer\'s name and phone onto every loan row.',
+        teach: '<p>[[JOIN]] adds a second table. <code>ON</code> says which rows belong together, usually the ones with the same key. Both tables have that column, so put the table name in front, like <code>loans.customer_id</code>.</p><p><code>INNER JOIN</code> does the same.</p>[[demo:join]]',
         ex: [
           ['SELECT collector_name, city', 'Show each collector\'s name and their branch\'s city,'],
           ['FROM collectors', 'starting from the collectors table,'],
@@ -48,7 +44,7 @@
           ['  ON collectors.branch_id = branches.branch_id', 'pairing rows where the two branch IDs are equal,'],
           [`WHERE team = 'Agency';`, 'and keeping only the Agency team.']
         ],
-        task: `I need the Kol 5 list with names on it. Fill in the blanks so each loan finds its customer. Show <code>loan_id</code>, <code>full_name</code>, <code>phone</code> and <code>outstanding</code> for every loan with <code>collectibility = 5</code>.`,
+        task: 'I have the Kol 5 loans, but no names and no phone numbers. <code>loan_id</code>, <code>full_name</code>, <code>phone</code> and <code>outstanding</code>, for every loan with <code>collectibility = 5</code>.',
         starter: `SELECT loan_id, full_name, phone, outstanding\nFROM loans\nJOIN customers\n  ON ____ = ____\nWHERE collectibility = 5;`,
         fill: [`loans.customer_id`, `customers.customer_id`],
         solution: `SELECT loan_id, full_name, phone, outstanding\nFROM loans\nJOIN customers\n  ON loans.customer_id = customers.customer_id\nWHERE collectibility = 5;`,
@@ -62,25 +58,19 @@
           `SELECT loan_id, full_name, phone, outstanding\nFROM loans\nJOIN customers\n  ON loans.customer_id = customers.customer_id;`
         ],
         traps: [
-          { re: /loans\.loan_id\s*=\s*customers\.customer_id|customers\.customer_id\s*=\s*loans\.loan_id/i, msg: 'Loan 5 and customer 5 share a number by chance, and they have nothing to do with each other. Match <code>customer_id</code> to <code>customer_id</code>.' }
+          { re: /loans\.loan_id\s*=\s*customers\.customer_id|customers\.customer_id\s*=\s*loans\.loan_id/i, msg: `This gives loan 5 to customer 5, and it isn't theirs. Match <code>customer_id</code> to <code>customer_id</code>.` }
         ],
-        hints: [
-          `Ask which column appears in both tables and means the same thing. You found it in the last mission.`,
-          `Both blanks hold the same column name, <code>customer_id</code>, each with a different table in front.`,
-          `The line should read <code>ON loans.customer_id = customers.customer_id</code>`
-        ],
-        atWork: `<code>JOIN</code> on its own means <code>INNER JOIN</code> on every major database. Many companies write <code>INNER JOIN</code> in full. They do the same thing.`,
-        win: `Six of these borrowers have no phone on file, so a list like this also tells you who needs [[skip tracing]]. Most real requests need a JOIN, because the money and the names live in different tables.`,
+        hints: ['Which column is in both tables? It was the answer in 3.1.', 'Both blanks are <code>customer_id</code>, each with a different table name in front.', '<code>ON loans.customer_id = customers.customer_id</code>'],
+        win: 'Six of them have no phone number. Wonderful.',
         pattern: { sql: `SELECT col_a, col_b\nFROM table_a\nJOIN table_b\n  ON table_a.key = table_b.key;`, note: 'Join two tables on a shared key' }
       },
       {
         id: '3.3',
         type: 'fix',
         title: 'Short names for tables',
-        newIdea: 'A table can have a short name, and you put that name in front of each column.',
         from: 'Yusuf, Field team lead',
-        teach: `<p>If a column exists in both tables, the database reports an <b>ambiguous column</b>. Ambiguous means it could be either one, and the database will not guess.</p><p>The fix is an [[alias]], a short name for each table, written after it in <code>FROM</code> and <code>JOIN</code>. Then put it in front of each column, like <code>l.branch_id</code>. <code>AS</code> is optional here. Any short name works, and this course uses the first letter when it can.</p><p>Once a table has a short name, the long name stops working in that query. The error then says <code>no such column: loans.branch_id</code>, even though the column is still there. Use <code>l.branch_id</code>.</p>`,
-        bridge: 'Like Sheet1!B2 and Sheet2!B2 in Excel, where the prefix says which sheet you mean.',
+        teach: `<p>When both tables have a column, the database doesn't know which one you mean. That's the <b>ambiguous column</b> error. Give each table a short name, an [[alias]], and write it in front: <code>l.branch_id</code>. After that, <code>loans.branch_id</code> no longer works.</p>`,
+        other: `Oracle doesn't accept <code>AS</code> before a table's short name. Write <code>FROM loans l</code>, that works everywhere.`,
         ex: [
           ['SELECT l.loan_id, l.customer_id, c.full_name', 'Show the loan ID and customer ID from loans, and the name from customers,'],
           ['FROM loans l', 'starting from loans, which we call l,'],
@@ -88,7 +78,7 @@
           ['  ON l.customer_id = c.customer_id', 'pairing rows where the customer IDs are equal,'],
           ['WHERE l.collectibility = 3;', 'and keeping only Kol 3 loans.']
         ],
-        task: `My list of [[Kol 4]] loans fails. Run it and read the error. Give <code>loans</code> the short name <code>l</code> and <code>branches</code> the short name <code>b</code>, then put the matching one in front of every column. Keep the same four columns. For <code>branch_id</code>, either <code>l</code> or <code>b</code> works, because the two values are equal after this JOIN.`,
+        task: 'My [[Kol 4]] list gives an error, run it and see. Call <code>loans</code> <code>l</code> and <code>branches</code> <code>b</code>, and put the short name in front of every column. Same four columns.',
         starter: `SELECT loan_id, branch_id, branch_name, outstanding\nFROM loans\nJOIN branches\n  ON loans.branch_id = branches.branch_id\nWHERE collectibility = 4;`,
         starterErrors: true,
         solution: `SELECT l.loan_id, l.branch_id, b.branch_name, l.outstanding\nFROM loans l\nJOIN branches b\n  ON l.branch_id = b.branch_id\nWHERE l.collectibility = 4;`,
@@ -101,32 +91,24 @@
           `SELECT loans.loan_id, loans.branch_id, branches.branch_name, loans.outstanding\nFROM loans\nJOIN branches\n  ON loans.branch_id = branches.branch_id\nWHERE collectibility = 4;`
         ],
         requires: [
-          { re: /\bloans\s+(AS\s+)?(?!JOIN\b|LEFT\b|RIGHT\b|INNER\b|CROSS\b|ON\b|USING\b|WHERE\b|GROUP\b|ORDER\b|LIMIT\b)[a-z_]\w*/i, msg: 'That works. Long table names get tiring in bigger queries, though, so now give the tables short names, like <code>FROM loans l</code> and <code>JOIN branches b</code>.' },
-          { re: /\bbranches\s+(AS\s+)?(?!JOIN\b|LEFT\b|RIGHT\b|INNER\b|CROSS\b|ON\b|USING\b|WHERE\b|GROUP\b|ORDER\b|LIMIT\b)[a-z_]\w*/i, msg: 'The result is right, and <code>loans</code> has its short name. Now give <code>branches</code> one too, like <code>JOIN branches b</code>.' },
-          { re: /\bSELECT\s+(?:\w+\.\w+(?:\s+(?:AS\s+)?\w+)?\s*,\s*){3}\w+\.\w+/i, msg: 'The result is right. Now put a short name in front of all four columns in <code>SELECT</code>, so anyone can see where each one comes from.' },
-          { re: /\b\w+\.collectibility\b/i, msg: 'The result is right. One column is left, in <code>WHERE</code>. Write <code>l.collectibility</code> so every column has its short name.' }
+          { re: /\bloans\s+(AS\s+)?(?!JOIN\b|LEFT\b|RIGHT\b|INNER\b|CROSS\b|ON\b|USING\b|WHERE\b|GROUP\b|ORDER\b|LIMIT\b)[a-z_]\w*/i, msg: 'The result is right. Now give the tables short names, like <code>FROM loans l</code> and <code>JOIN branches b</code>.' },
+          { re: /\bbranches\s+(AS\s+)?(?!JOIN\b|LEFT\b|RIGHT\b|INNER\b|CROSS\b|ON\b|USING\b|WHERE\b|GROUP\b|ORDER\b|LIMIT\b)[a-z_]\w*/i, msg: 'The result is right, and <code>loans</code> has its short name. <code>branches</code> needs one too: <code>JOIN branches b</code>.' },
+          { re: /\bSELECT\s+(?:\w+\.\w+(?:\s+(?:AS\s+)?\w+)?\s*,\s*){3}\w+\.\w+/i, msg: 'The result is right. Put a short name in front of all four columns in <code>SELECT</code>.' },
+          { re: /\b\w+\.collectibility\b/i, msg: 'The result is right. One column is left, in <code>WHERE</code>. Write <code>l.collectibility</code>.' }
         ],
         traps: [
-          { re: /(?=[\s\S]*\bloans\s+(AS\s+)?l\b)(?=[\s\S]*\bloans\.)/i, msg: 'Once <code>loans</code> is called <code>l</code>, the long name stops working in this query. Write <code>l.branch_id</code> everywhere.' },
-          { re: /(?=[\s\S]*\bbranches\s+(AS\s+)?b\b)(?=[\s\S]*\bbranches\.)/i, msg: 'Once <code>branches</code> is called <code>b</code>, the long name stops working in this query. Write <code>b.branch_name</code> everywhere.' }
+          { re: /(?=[\s\S]*\bloans\s+(AS\s+)?l\b)(?=[\s\S]*\bloans\.)/i, msg: '<code>loans</code> is called <code>l</code> now, so the long name stops working. Write <code>l.branch_id</code>.' },
+          { re: /(?=[\s\S]*\bbranches\s+(AS\s+)?b\b)(?=[\s\S]*\bbranches\.)/i, msg: '<code>branches</code> is called <code>b</code> now, so the long name stops working. Write <code>b.branch_name</code>.' }
         ],
-        hints: [
-          `The error names the column that lives in both tables. Which one is it?`,
-          `Add the short names first: <code>FROM loans l</code> and <code>JOIN branches b</code>. Then fix the <code>ON</code> line to use them.`,
-          `If the error now says <code>no such column: loans.branch_id</code>, the column is still there. The long name stopped working, so write <code>l.branch_id</code>.`,
-          `The first line becomes <code>SELECT l.loan_id, l.branch_id, b.branch_name, l.outstanding</code>`
-        ],
-        atWork: `Oracle rejects <code>AS</code> before a table alias, so <code>FROM loans l</code> is the form that works everywhere.`,
-        win: `The fix makes the query easier to read too, because anyone can see where each column comes from. Pros put a short name in front of every column once a query has two tables.`,
+        hints: ['The error names the column that is in both tables.', '<code>FROM loans l</code> and <code>JOIN branches b</code>. Then use <code>l</code> and <code>b</code> in <code>ON</code>, <code>WHERE</code> and the columns.', '<code>SELECT l.loan_id, l.branch_id, b.branch_name, l.outstanding</code>. For the branch ID, <code>b.branch_id</code> is fine too.'],
+        win: `It runs. I'm printing it before somebody touches it again.`,
         pattern: { sql: `SELECT l.col_a, b.col_b\nFROM loans l\nJOIN branches b\n  ON l.branch_id = b.branch_id;`, note: 'Short table names, in front of every column' }
       },
       {
         id: '3.4',
         title: 'Join first, then group',
-        newIdea: 'After a JOIN you can group by a column from one table and add up a column from the other.',
         from: 'Bu Ratna, Portfolio Manager',
-        teach: `<p>Think of a joined result as one wide table. <code>WHERE</code>, <code>GROUP BY</code>, <code>SUM</code> and <code>ORDER BY</code> all work on it the way you already know.</p><p>The database joins first, then filters, then groups. So you can group by a name from one table and add up money from another.</p>`,
-        bridge: 'Like adding a looked-up column to your data, then pivoting on it.',
+        teach: '<p>A join gives you one wide table. <code>WHERE</code>, <code>GROUP BY</code> and <code>SUM</code> work on it as usual, so you can group by a name from one table and add up money from the other.</p>',
         ex: [
           ['SELECT b.branch_name, COUNT(*) AS collector_count', 'For each branch name, count the collectors,'],
           ['FROM collectors k', 'starting from collectors, which we call k because c is taken by customers,'],
@@ -135,7 +117,7 @@
           ['GROUP BY b.branch_name', 'with one row per branch name,'],
           ['ORDER BY collector_count DESC;', 'and the biggest team first.']
         ],
-        task: `For the regional review, show <code>branch_name</code> and <code>total_outstanding</code> (the sum of <code>outstanding</code>) for each branch. Leave out loans with status <code>'Written Off'</code>, because they have left the balance sheet. Largest total first.`,
+        task: `How much does each branch still have out? <code>branch_name</code> and <code>total_outstanding</code>, the sum of <code>outstanding</code>, biggest first. Leave out loans with status <code>'Written Off'</code>.`,
         starter: `-- Add the total, then WHERE, GROUP BY and ORDER BY.\nSELECT b.branch_name\nFROM loans l\nJOIN branches b\n  ON l.branch_id = b.branch_id`,
         solution: `SELECT b.branch_name, SUM(l.outstanding) AS total_outstanding\nFROM loans l\nJOIN branches b\n  ON l.branch_id = b.branch_id\nWHERE l.status <> 'Written Off'\nGROUP BY b.branch_name\nORDER BY total_outstanding DESC;`,
         ordered: 'total_outstanding',
@@ -150,25 +132,19 @@
           `SELECT b.branch_name, SUM(l.outstanding) AS total_outstanding\nFROM loans l\nJOIN branches b\n  ON l.branch_id = b.branch_id\nWHERE l.status = 'Active'\nGROUP BY b.branch_name\nORDER BY total_outstanding DESC;`
         ],
         traps: [
-          { re: /^(?![\s\S]*\b(status|write_off_date)\b)[\s\S]*$/i, msg: 'Written-off loans are still in your total. Add <code>WHERE l.status &lt;&gt; \'Written Off\'</code>.' },
-          { re: /\bstatus\s*(=\s*'Active'|IN\s*\(\s*'Active'\s*\))/i, msg: 'This also removes Restructured loans, and they are still on the book. Leave out only Written Off, with <code>l.status &lt;&gt; \'Written Off\'</code>.' },
-          { re: /GROUP\s+BY\s+(b\.)?city/i, msg: 'Jakarta has two branches, so grouping by city merges them. The request is per branch.' }
+          { re: /^(?![\s\S]*\b(status|write_off_date)\b)[\s\S]*$/i, msg: `Written-off loans are still in your total. Add <code>WHERE l.status &lt;&gt; 'Written Off'</code>.` },
+          { re: /\bstatus\s*(=\s*'Active'|IN\s*\(\s*'Active'\s*\))/i, msg: `This drops the restructured loans too, and those still count. Leave out only Written Off: <code>l.status &lt;&gt; 'Written Off'</code>.` },
+          { re: /GROUP\s+BY\s+(b\.)?city/i, msg: 'Jakarta has two branches, and grouping by city adds them together. Group by <code>branch_name</code>.' }
         ],
-        hints: [
-          `The clause order stays the same. <code>WHERE</code> and <code>GROUP BY</code> come after the <code>ON</code> line.`,
-          `Add <code>SUM(l.outstanding) AS total_outstanding</code> to the <code>SELECT</code>, then <code>WHERE</code>, <code>GROUP BY b.branch_name</code> and <code>ORDER BY</code>.`,
-          `The last three lines are <code>WHERE l.status &lt;&gt; 'Written Off'</code>, <code>GROUP BY b.branch_name</code> and <code>ORDER BY total_outstanding DESC;</code>`
-        ],
-        win: `KCP Bekasi Timur carries the largest balance. Keep the control-total habit here, because every loan has a branch and the 12 totals should add up to Rp 32.3 billion, the on-book total from Level 2.`,
+        hints: ['<code>WHERE</code>, <code>GROUP BY</code> and <code>ORDER BY</code> come after the <code>ON</code> line, in that order.', 'Add <code>SUM(l.outstanding) AS total_outstanding</code> to the <code>SELECT</code> and group by <code>b.branch_name</code>.', `<code>WHERE l.status &lt;&gt; 'Written Off'</code>, then <code>GROUP BY b.branch_name</code>, then <code>ORDER BY total_outstanding DESC;</code>`],
+        win: `Bekasi Timur, as always. It adds up to Rp 32.3 billion, so it's right.`,
         pattern: { sql: `SELECT b.branch_name, SUM(l.outstanding) AS total\nFROM loans l\nJOIN branches b\n  ON l.branch_id = b.branch_id\nGROUP BY b.branch_name;`, note: 'Join, then group by a name from the other table' }
       },
       {
         id: '3.5',
         title: 'Walk through three tables',
-        newIdea: 'Each extra JOIN adds one more table with its own ON, so you can walk from link to link.',
         from: 'Dian, Finance',
-        teach: `<p>A payment knows its loan. A loan knows its branch. A branch knows its region. No single table holds both the cash and the region, so you walk the links, one <code>JOIN</code> at a time.</p><p>Each <code>JOIN</code> gets its own <code>ON</code>, and that <code>ON</code> connects the new table to one you already have.</p>`,
-        bridge: 'Like two XLOOKUPs in a row, from payment to loan and then from loan to branch.',
+        teach: '<p>A payment knows its loan. A loan knows its branch. So you go from table to table, one <code>JOIN</code> at a time. Each has its own <code>ON</code>, which ties the new table to one you already have.</p>',
         ex: [
           ['SELECT b.region, COUNT(*) AS activity_count', 'For each region, count the activities,'],
           ['FROM collection_activities a', 'starting from activities, which we call a,'],
@@ -178,8 +154,7 @@
           ['  ON k.branch_id = b.branch_id', 'matched on branch ID,'],
           ['GROUP BY b.region;', 'with one row per region.']
         ],
-        exNote: `This counts 2,045 of the 2,166 activities. The other 121 are Auto SMS rows with no collector, so they find no match and drop out. You will learn to keep rows like that in mission 3.7.`,
-        task: `I need cash received by region. Payments have no region, so walk from <code>payments</code> to <code>loans</code> to <code>branches</code>. Show <code>region</code> and <code>total_received</code> (the sum of payment <code>amount</code>), largest first. Fill in the blanks.`,
+        task: 'Cash received per region, please. <code>payments</code> has no region, so you have to go through <code>loans</code> and <code>branches</code>. <code>region</code> and <code>total_received</code>, the sum of <code>amount</code>, biggest first.',
         starter: `SELECT b.region, SUM(p.amount) AS total_received\nFROM payments p\nJOIN loans l\n  ON ____ = ____\nJOIN branches b\n  ON ____ = ____\nGROUP BY b.region\nORDER BY total_received DESC;`,
         fill: [`p.loan_id`, `l.loan_id`, `l.branch_id`, `b.branch_id`],
         solution: `SELECT b.region, SUM(p.amount) AS total_received\nFROM payments p\nJOIN loans l\n  ON p.loan_id = l.loan_id\nJOIN branches b\n  ON l.branch_id = b.branch_id\nGROUP BY b.region\nORDER BY total_received DESC;`,
@@ -195,24 +170,18 @@
           `SELECT b.region, SUM(p.amount) AS total_received\nFROM payments p\nJOIN loans l\n  ON p.loan_id = l.loan_id\nJOIN branches b\n  ON l.branch_id = b.branch_id\nWHERE p.amount > 0\nGROUP BY b.region\nORDER BY total_received DESC;`
         ],
         traps: [
-          { re: /p\.loan_id\s*=\s*(b\.branch_id|l\.branch_id)|(b\.branch_id|l\.branch_id)\s*=\s*p\.loan_id/i, msg: 'A loan ID and a branch ID are different kinds of number, so this pairs rows at random. Payments connect to <code>loans</code> through <code>loan_id</code>, and loans connect to <code>branches</code> through <code>branch_id</code>.' },
-          { re: /\bamount\s*(>|>=|<>|!=)|[<>]=?\s*(p\.)?amount\b/i, msg: 'This request adds up every payment row, including the few with an amount of zero or below. Remove the filter on <code>amount</code>.' }
+          { re: /p\.loan_id\s*=\s*(b\.branch_id|l\.branch_id)|(b\.branch_id|l\.branch_id)\s*=\s*p\.loan_id/i, msg: `That's a loan ID against a branch ID. Use <code>loan_id</code> for <code>payments</code> and <code>loans</code>, <code>branch_id</code> for <code>loans</code> and <code>branches</code>.` },
+          { re: /\bamount\s*(>|>=|<>|!=)|[<>]=?\s*(p\.)?amount\b/i, msg: 'Dian wants every payment. Take out the filter on <code>amount</code>.' }
         ],
-        hints: [
-          `Each <code>ON</code> connects the new table to one you already have, using a column they share.`,
-          `The first <code>ON</code> uses <code>loan_id</code>. The second uses <code>branch_id</code>.`,
-          `The two lines are <code>ON p.loan_id = l.loan_id</code> and <code>ON l.branch_id = b.branch_id</code>.`
-        ],
-        win: `Jabodetabek brought in the most cash. Walking links is the core skill of this level, because a large share of real questions need three or four tables.`,
+        hints: ['Each <code>ON</code> needs a column that both tables have.', 'The first <code>ON</code> uses <code>loan_id</code>, the second <code>branch_id</code>.', '<code>ON p.loan_id = l.loan_id</code> and <code>ON l.branch_id = b.branch_id</code>'],
+        win: 'Jabodetabek 1.6 billion, Bali Nusra 455 million. Got it, thanks.',
         pattern: { sql: `SELECT b.region, SUM(p.amount) AS total\nFROM payments p\nJOIN loans l\n  ON p.loan_id = l.loan_id\nJOIN branches b\n  ON l.branch_id = b.branch_id\nGROUP BY b.region;`, note: 'Walk through three tables, one JOIN per link' }
       },
       {
         id: '3.6',
         type: 'quiz',
         title: 'How many rows will this return?',
-        newIdea: 'A JOIN returns one row per match, so one loan with many activities becomes many rows.',
-        teach: `<p>A JOIN returns one row for every match. Below, loan 18 has 4 activities, so it comes back as 4 rows, and its <code>outstanding</code> repeats on each one.</p><p>Adding up that repeated balance would count the same money 4 times. That problem is called [[fan-out]], and Level 6 returns to it. Your payment total in mission 3.5 was safe, because each payment appears once and only the loan details repeat. For now, get used to asking how many rows to expect.</p>`,
-        bridge: 'XLOOKUP returns only the first match, and JOIN returns every match, like a ledger that shows every posting.',
+        teach: '<p>A JOIN gives one row per match. Loan 18 has 4 activities, so it comes back 4 times with the same balance. Add that up and the money counts 4 times. This is called [[fan-out]].</p>',
         ex: [
           ['SELECT l.loan_id, l.outstanding, a.activity_date', 'Show the loan, its balance and each activity date,'],
           ['FROM loans l', 'starting from loans,'],
@@ -220,24 +189,22 @@
           ['  ON a.loan_id = l.loan_id', 'matched on loan ID,'],
           ['WHERE l.loan_id = 18;', 'for loan 18 only.']
         ],
-        question: `Loan 2 has 1 row in <code>loans</code> and 24 rows in <code>collection_activities</code>. How many rows does this query return?`,
+        question: 'Loan 2 has 1 row in <code>loans</code> and 24 rows in <code>collection_activities</code>. How many rows come back?',
         code: `SELECT l.loan_id, l.outstanding, a.activity_date\nFROM loans l\nJOIN collection_activities a\n  ON a.loan_id = l.loan_id\nWHERE l.loan_id = 2;`,
         check: { sql: `SELECT COUNT(*) FROM loans l JOIN collection_activities a ON a.loan_id = l.loan_id WHERE l.loan_id = 2`, equals: 24 },
         choices: [
-          { t: '1', why: 'A JOIN does not squeeze rows together. Every match gets its own row. You would need <code>GROUP BY</code> to get back to one row.' },
-          { t: '24', correct: true, why: 'Yes. Each of the 24 activities finds loan 2, so there are 24 rows, with the loan\'s balance repeated on every one.' },
-          { t: '25', why: 'That would be stacking the rows, 1 on top of 24. A JOIN pairs rows side by side. Stacking comes later, in mission 3.12.' },
-          { t: '48', why: 'There is only one loan row to pair with, so nothing doubles here. 24 matches give 24 rows.' }
+          { t: '1', why: `For one row you'd need <code>GROUP BY</code>. A JOIN gives every match its own row.` },
+          { t: '24', correct: true, why: 'Each of the 24 activities finds loan 2, and the balance is repeated on all of them.' },
+          { t: '25', why: 'That would be stacking, 1 on top of 24. A JOIN puts rows side by side.' },
+          { t: '48', why: `There's only one loan row to pair with, so nothing doubles.` }
         ],
-        win: `Before trusting a joined result, ask what one row now means. Here one row means one activity, so counting rows counts activities.`
+        win: 'One row is now one activity, not one loan.'
       },
       {
         id: '3.7',
         title: 'Keep the rows with no match',
-        newIdea: 'LEFT JOIN keeps every row of the left-side table and shows NULL where nothing matches.',
         from: 'Dimas, Portfolio Analyst',
-        teach: `<p>A plain JOIN drops rows with no match. That hurts when the rows with no match are the ones you care about.</p><p>[[LEFT JOIN]] keeps every row of the left-side table, the one named in <code>FROM</code>. The table after <code>LEFT JOIN</code> is the right-side table. Where nothing matches, its columns show [[NULL]].</p>[[demo:join-left]]`,
-        bridge: 'XLOOKUP keeps the row and shows #N/A. LEFT JOIN also keeps the row, and shows NULL.',
+        teach: '<p>A plain <code>JOIN</code> drops rows with no match. [[LEFT JOIN]] keeps every row of the table after <code>FROM</code>. Where nothing matches, the columns of the other table are [[NULL]].</p>[[demo:join-left]]',
         ex: [
           ['SELECT b.branch_name, k.collector_name', 'Show each branch and its collectors,'],
           ['FROM branches b', 'keeping every row of branches,'],
@@ -245,8 +212,7 @@
           ['  ON k.branch_id = b.branch_id', 'matched on branch ID,'],
           [`WHERE b.region = 'Jawa Barat';`, 'for the Jawa Barat region only.']
         ],
-        exNote: `KCP Cimahi has no collector based there, so it shows NULL. A plain JOIN would hide that branch completely.`,
-        task: `I am spot-checking customer records. To keep the list short, use <code>customer_id</code> 400 or higher. Show <code>customer_id</code>, <code>full_name</code> and <code>loan_id</code>. A customer with two loans gets two rows. A customer with no loan must still appear, with NULL. Fill in the blanks.`,
+        task: 'I want to see customers next to their loans, also the ones who have none. Only <code>customer_id</code> 400 and up. <code>customer_id</code>, <code>full_name</code>, <code>loan_id</code>. Two loans, two rows. No loan, NULL.',
         starter: `SELECT c.customer_id, c.full_name, l.loan_id\nFROM ____ c\n____ loans l\n  ON l.customer_id = c.customer_id\nWHERE c.customer_id >= 400;`,
         fill: [`customers`, `LEFT JOIN`],
         solution: `SELECT c.customer_id, c.full_name, l.loan_id\nFROM customers c\nLEFT JOIN loans l\n  ON l.customer_id = c.customer_id\nWHERE c.customer_id >= 400;`,
@@ -260,25 +226,18 @@
           `SELECT c.customer_id, c.full_name, l.loan_id\nFROM customers c\nLEFT JOIN loans l\n  ON l.customer_id = c.customer_id;`
         ],
         traps: [
-          { re: /\bFROM\s+loans\b[\s\S]*\bLEFT\s+(OUTER\s+)?JOIN\s+customers\b/i, msg: 'The table in <code>FROM</code> is the one that keeps all its rows. You want to keep every customer, so <code>customers</code> goes in <code>FROM</code>.' },
-          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> drops the customers with no loan. Those are the rows this request wants to see, so use <code>LEFT JOIN</code>.' }
+          { re: /\bFROM\s+loans\b[\s\S]*\bLEFT\s+(OUTER\s+)?JOIN\s+customers\b/i, msg: 'The table after <code>FROM</code> keeps all its rows, and that has to be <code>customers</code>.' },
+          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> drops the customers with no loan, and Dimas asked for them. Use <code>LEFT JOIN</code>.' }
         ],
-        hints: [
-          `Which table must keep all its rows? That table goes in <code>FROM</code>.`,
-          `You want every customer, so <code>customers</code> goes in the first blank. The second blank is the kind of join.`,
-          `The two lines are <code>FROM customers c</code> and <code>LEFT JOIN loans l</code>.`
-        ],
-        atWork: `<code>LEFT OUTER JOIN</code> means the same as <code>LEFT JOIN</code> on every major database.`,
-        win: `Fifteen of these customers hold no loan. That can be perfectly normal, for example someone who only holds savings, so check before calling it a data problem.`,
+        hints: ['The table that keeps all its rows goes after <code>FROM</code>.', 'He wants every customer, so <code>customers</code> is the first blank. The second is the kind of join.', '<code>FROM customers c</code> and <code>LEFT JOIN loans l</code>'],
+        win: '15 of them have no loan. Savings customers, maybe.',
         pattern: { sql: `SELECT a.col_a, b.col_a\nFROM keep_all_of_this a\nLEFT JOIN maybe_match b\n  ON b.key = a.key;`, note: 'Keep every left row, with NULL if no match' }
       },
       {
         id: '3.8',
         title: 'Find what is missing',
-        newIdea: 'LEFT JOIN plus IS NULL on the right-side table finds the rows that have no match.',
         from: 'Budi, Field Collection lead',
-        teach: `<p>You have seen that a row with no match gets NULL on the right side. Filter on that NULL, and only the unmatched rows remain. This is called an [[anti-join]].</p><p>Test the ID of the right-side table, such as <code>activity_id</code>. Every real row has one, so NULL there means no match. Do not test <code>collector_id</code>. Auto SMS rows are real activities with no collector, so NULL there does not mean no match.</p>`,
-        bridge: 'Like filtering a lookup column to #N/A to see what did not reconcile.',
+        teach: '<p>After a <code>LEFT JOIN</code>, rows with no match have NULL on the right. Keep only those and you have an [[anti-join]].</p><p>Test the ID of the right table, here <code>activity_id</code>. <code>collector_id</code> is no good, an Auto SMS has no collector either.</p>',
         ex: [
           ['SELECT b.branch_name, b.region', 'Show each branch and its region,'],
           ['FROM branches b', 'starting from every branch,'],
@@ -286,7 +245,7 @@
           ['  ON k.branch_id = b.branch_id', 'matched on branch ID,'],
           ['WHERE k.collector_id IS NULL;', 'and keeping only branches where no collector was found.']
         ],
-        task: `Which overdue loans have had no contact at all? Show <code>loan_id</code>, <code>product</code>, <code>dpd</code> and <code>outstanding</code> for loans with <code>dpd &gt; 0</code> that have no row at all in <code>collection_activities</code>. Longest overdue first.`,
+        task: 'Who did we forget? Every loan with <code>dpd</code> above 0 that has no row at all in <code>collection_activities</code>. <code>loan_id</code>, <code>product</code>, <code>dpd</code> and <code>outstanding</code>, longest overdue first.',
         starter: `SELECT l.loan_id, l.product, l.dpd, l.outstanding\nFROM loans l\nLEFT JOIN collection_activities a\n  ON a.loan_id = l.loan_id\n-- Add WHERE and ORDER BY here`,
         solution: `SELECT l.loan_id, l.product, l.dpd, l.outstanding\nFROM loans l\nLEFT JOIN collection_activities a\n  ON a.loan_id = l.loan_id\nWHERE l.dpd > 0\n  AND a.activity_id IS NULL\nORDER BY l.dpd DESC;`,
         ordered: 'dpd',
@@ -302,27 +261,21 @@
           `SELECT l.loan_id, l.product, l.dpd, l.outstanding\nFROM loans l\nLEFT JOIN collection_activities a\n  ON a.loan_id = l.loan_id\nWHERE l.dpd > 0\n  AND a.activity_id IS NULL\nORDER BY l.dpd;`
         ],
         traps: [
-          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> keeps only loans that found an activity, so no row can show NULL here. Use <code>LEFT JOIN</code>.' },
-          { re: /a\.collector_id\s+IS\s+NULL/i, msg: '<code>collector_id</code> is also NULL on real Auto SMS rows, so this catches loans that do have activity. Test <code>a.activity_id</code>, which is never empty on a real row.' },
-          { re: /IS\s+NOT\s+NULL/i, msg: '<code>IS NOT NULL</code> keeps the loans that found a match. You want the ones that did not.' },
-          { re: /^(?![\s\S]*(dpd\s*(>|>=|<>|!=|BETWEEN)|[<>]=?\s*(l\.)?dpd\b|collectibility))[\s\S]*$/i, msg: 'Healthy loans have no activity either. Add <code>l.dpd &gt; 0</code> so only overdue loans remain.' }
+          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> keeps only loans that have an activity, so nothing is NULL. Use <code>LEFT JOIN</code>.' },
+          { re: /a\.collector_id\s+IS\s+NULL/i, msg: '<code>collector_id</code> is also NULL on every Auto SMS, so you get loans that were contacted. Test <code>a.activity_id</code>.' },
+          { re: /IS\s+NOT\s+NULL/i, msg: '<code>IS NOT NULL</code> keeps the loans that have an activity. You want the others.' },
+          { re: /^(?![\s\S]*(dpd\s*(>|>=|<>|!=|BETWEEN)|[<>]=?\s*(l\.)?dpd\b|collectibility))[\s\S]*$/i, msg: 'Many loans that are paid on time have no activity either. Add <code>l.dpd &gt; 0</code>.' }
         ],
-        hints: [
-          `Two tests go in <code>WHERE</code>: the loan is overdue, and no activity was found.`,
-          `The second test looks at a column from <code>a</code> that is never empty on a real row, such as <code>activity_id</code>.`,
-          `Write <code>WHERE l.dpd &gt; 0 AND a.activity_id IS NULL</code>, then <code>ORDER BY l.dpd DESC;</code>`
-        ],
-        win: `Two of these 15 loans are more than 300 days overdue with no contact on record. No total on any report would show you this, because the problem is rows that are absent.`,
+        hints: ['Two tests in <code>WHERE</code>: the loan is late, and no activity was found.', 'No activity means <code>a.activity_id</code> is NULL.', '<code>WHERE l.dpd &gt; 0 AND a.activity_id IS NULL</code>, then <code>ORDER BY l.dpd DESC;</code>'],
+        win: `Nobody went to loan 140 in 579 days. I'll go myself.`,
         pattern: { sql: `SELECT a.col_a, a.col_b\nFROM table_a a
 \nLEFT JOIN table_b b\n  ON b.key = a.key\nWHERE b.id IS NULL;`, note: 'Anti-join: rows in A with no match in B' }
       },
       {
         id: '3.9',
         title: 'Counting zeros',
-        newIdea: 'After a LEFT JOIN, COUNT of a right-side column gives a true zero for rows with no match.',
         from: 'Fitri, Desk Call lead',
-        teach: `<p>You already know <code>COUNT(column)</code> skips NULL, and <code>COUNT(*)</code> counts every row. After a [[LEFT JOIN]], that difference matters.</p><p>Hendra Pangestu, a new collector, has no activities, but his row still exists, with NULL on the right side. <code>COUNT(*)</code> gives him 1. <code>COUNT(a.activity_id)</code> gives him 0, which is true.</p>`,
-        bridge: 'Like a COUNTIF beside each name on a staff list, where a person with no activities shows 0 and stays on the list.',
+        teach: '<p>Hendra is new and has done nothing yet. After a <code>LEFT JOIN</code> he still has one row, with NULL on the right. <code>COUNT(*)</code> counts that row and says 1. <code>COUNT(a.activity_id)</code> skips NULL and says 0.</p>',
         ex: [
           ['SELECT b.branch_name, COUNT(k.collector_id) AS collector_count', 'For each branch, count the collectors found,'],
           ['FROM branches b', 'keeping every branch,'],
@@ -331,8 +284,7 @@
           ['GROUP BY b.branch_name', 'with one row per branch,'],
           ['ORDER BY collector_count;', 'and the fewest first.']
         ],
-        exNote: `Here collectors is on the right side, so we count a collector column. In your task, check which table is on the right side.`,
-        task: `I want activity counts for all 33 people, zeros included. Show <code>collector_name</code>, <code>team</code> and <code>activity_count</code>, fewest first. Fill in the <code>COUNT</code>, and write the <code>LEFT JOIN</code> and its <code>ON</code> yourself.`,
+        task: 'How many activities did each of us log? All 33 people, also the zeros. <code>collector_name</code>, <code>team</code> and <code>activity_count</code>, lowest first.',
         starter: `SELECT k.collector_name, k.team, COUNT(____) AS activity_count\nFROM collectors k\n-- Write the LEFT JOIN and its ON in place of the blank below.\n____\nGROUP BY k.collector_name, k.team\nORDER BY activity_count;`,
         fill: [`a.activity_id`, `LEFT JOIN collection_activities a\n  ON a.collector_id = k.collector_id`],
         solution: `SELECT k.collector_name, k.team, COUNT(a.activity_id) AS activity_count\nFROM collectors k\nLEFT JOIN collection_activities a\n  ON a.collector_id = k.collector_id\nGROUP BY k.collector_name, k.team\nORDER BY activity_count;`,
@@ -347,24 +299,18 @@
           `SELECT k.collector_name, k.team, COUNT(a.activity_id) AS activity_count\nFROM collectors k\nLEFT JOIN collection_activities a\n  ON a.collector_id = k.collector_id\nGROUP BY k.collector_name, k.team\nORDER BY activity_count DESC;`
         ],
         traps: [
-          { re: /COUNT\s*\(\s*k\./i, msg: '<code>k</code> is the left-side table, so its columns are never NULL here, and an unmatched collector still counts 1. Count a column from <code>a</code>.' },
-          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> drops everyone with no activity, so the zeros vanish. Use <code>LEFT JOIN</code>.' }
+          { re: /COUNT\s*\(\s*k\./i, msg: 'Columns from <code>k</code> are never NULL here, so everybody counts at least 1. Count a column from <code>a</code>.' },
+          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> loses the zeros. Use <code>LEFT JOIN</code>.' }
         ],
-        hints: [
-          `One blank needs a column that is NULL when no activity was found. The other needs a join that keeps everyone, with its own <code>ON</code>.`,
-          `Count a column from <code>a</code>. Then bring in <code>collection_activities a</code> with <code>LEFT JOIN</code>, matching on <code>collector_id</code>.`,
-          `The first blank is <code>a.activity_id</code>. The second takes two lines, <code>LEFT JOIN collection_activities a</code> and <code>ON a.collector_id = k.collector_id</code>.`
-        ],
-        win: `Eight people show zero. Six are supervisors and two joined in late October, so a zero is a reason to ask a question before anyone calls it poor performance.`,
+        hints: ['Count a column that is NULL when there is no activity.', 'Then bring in <code>collection_activities a</code> with a join that keeps everybody, on <code>collector_id</code>.', '<code>COUNT(a.activity_id)</code>, and below it <code>LEFT JOIN collection_activities a ON a.collector_id = k.collector_id</code>'],
+        win: 'I have a zero. So do the other leads.',
         pattern: { sql: `SELECT a.name, COUNT(b.id) AS n\nFROM table_a a\nLEFT JOIN table_b b\n  ON b.a_id = a.id\nGROUP BY a.name;`, note: 'Count matches, keeping the zeros' }
       },
       {
         id: '3.10',
         title: 'ON with two conditions',
-        newIdea: 'ON can hold more than one condition, joined with AND.',
         from: 'Pak Wayan, Branch Manager Denpasar',
-        teach: `<p>A loan has one [[snapshot]] per month, so matching on <code>loan_id</code> alone returns up to ten rows per loan. To get one month, add a second condition to <code>ON</code> with <code>AND</code>.</p><p>With a [[LEFT JOIN]], put the month test in <code>ON</code>. Then a loan with no row for that month stays, with NULL. In <code>WHERE</code>, that loan disappears.</p>`,
-        bridge: 'Like SUMIFS with two criteria, loan ID and month, instead of one.',
+        teach: '<p>A loan has one [[snapshot]] per month, so <code>loan_id</code> alone finds up to ten rows. Add the month to <code>ON</code> with <code>AND</code>.</p><p>Not to <code>WHERE</code>. There it throws out the loans that have no snapshot for that month.</p>',
         ex: [
           ['SELECT l.loan_id, l.dpd AS dpd_now, s.dpd AS dpd_sep', 'Show each loan\'s DPD today and at September month end,'],
           ['FROM loans l', 'starting from loans,'],
@@ -373,7 +319,7 @@
           [`  AND s.snapshot_month = '2026-09'`, 'and for the 2026-09 month only,'],
           ['WHERE l.collectibility = 3;', 'for today\'s Kol 3 loans.']
         ],
-        task: `How has DPD changed at my branch since July? For loans with <code>branch_id = 9</code>, show <code>loan_id</code>, <code>dpd_now</code> (from <code>loans</code>) and <code>dpd_jul</code> (from the <code>2026-07</code> snapshot). Every loan at the branch must appear, with NULL if it has no July snapshot.`,
+        task: 'Did my branch get better since July? For loans with <code>branch_id = 9</code>: <code>loan_id</code>, <code>dpd_now</code> from <code>loans</code>, and <code>dpd_jul</code> from the <code>2026-07</code> snapshot. Every loan, with NULL where July is missing.',
         starter: `SELECT l.loan_id, l.dpd AS dpd_now, s.dpd AS dpd_jul\nFROM loans l\nLEFT JOIN loan_snapshots s\n  ON s.loan_id = ____\n  AND s.snapshot_month = ____\nWHERE l.branch_id = 9;`,
         fill: [`l.loan_id`, `'2026-07'`],
         solution: `SELECT l.loan_id, l.dpd AS dpd_now, s.dpd AS dpd_jul\nFROM loans l\nLEFT JOIN loan_snapshots s\n  ON s.loan_id = l.loan_id\n  AND s.snapshot_month = '2026-07'\nWHERE l.branch_id = 9;`,
@@ -388,28 +334,22 @@
           `SELECT l.loan_id, s.dpd AS dpd_now, l.dpd AS dpd_jul\nFROM loans l\nLEFT JOIN loan_snapshots s\n  ON s.loan_id = l.loan_id\n  AND s.snapshot_month = '2026-07'\nWHERE l.branch_id = 9;`
         ],
         requires: [
-          { re: /^(?![\s\S]*\b(l|loans)\.dpd\s+(AS\s+)?dpd_jul\b)(?![\s\S]*\b(s|loan_snapshots)\.dpd\s+(AS\s+)?dpd_now\b)[\s\S]*$/i, msg: 'The numbers are right, but the labels are swapped. <code>dpd_now</code> comes from <code>loans</code>, and <code>dpd_jul</code> comes from the July snapshot. Swapped labels reverse the story in a report.' }
+          { re: /^(?![\s\S]*\b(l|loans)\.dpd\s+(AS\s+)?dpd_jul\b)(?![\s\S]*\b(s|loan_snapshots)\.dpd\s+(AS\s+)?dpd_now\b)[\s\S]*$/i, msg: 'The numbers are right, the names are swapped. <code>dpd_now</code> comes from <code>loans</code>, <code>dpd_jul</code> from the snapshot.' }
         ],
         traps: [
-          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> drops the loans with no July snapshot, and the request wants them kept. Use <code>LEFT JOIN</code>.' },
-          { re: /\bWHERE\b[\s\S]*snapshot_month/i, msg: 'In <code>WHERE</code>, the month test removes the loans with no July snapshot, because their month is NULL. Move it up into <code>ON</code>.' },
-          { re: /^(?![\s\S]*snapshot_month)[\s\S]*$/, msg: 'With no month in the query, each loan brings back all its monthly snapshots. Add the month to <code>ON</code> with <code>AND</code>.' }
+          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> drops the loans with no July snapshot. Use <code>LEFT JOIN</code>.' },
+          { re: /\bWHERE\b[\s\S]*snapshot_month/i, msg: 'In <code>WHERE</code>, the month test throws out loans with no July snapshot. Put it in <code>ON</code>.' },
+          { re: /^(?![\s\S]*snapshot_month)[\s\S]*$/, msg: 'Without a month you get every snapshot of every loan. Add the month to <code>ON</code> with <code>AND</code>.' }
         ],
-        hints: [
-          `The first blank completes the loan match. The second says which month.`,
-          `A month is text, so it needs single quotes.`,
-          `The blanks are <code>l.loan_id</code> and <code>'2026-07'</code>.`
-        ],
-        win: `Loans 121 and 221 have no July snapshot, a gap that quietly breaks month-on-month reports. Move the month test down to <code>WHERE</code> and you get 31 rows instead of 33, because those two loans disappear.`,
+        hints: ['The first blank finishes the loan match. The second says which month.', 'The month is text, so it needs single quotes.', `<code>l.loan_id</code> and <code>'2026-07'</code>`],
+        win: 'Loans 121 and 221 have no July. Who do I call about that?',
         pattern: { sql: `SELECT l.loan_id, s.dpd\nFROM loans l\nLEFT JOIN loan_snapshots s\n  ON s.loan_id = l.loan_id\n  AND s.snapshot_month = '2026-09';`, note: 'Match one month: a second condition in ON' }
       },
       {
         id: '3.11',
         title: 'A table joined to itself',
-        newIdea: 'A table can join to itself, using two aliases to tell the copies apart.',
         from: 'Eko, Agency lead',
-        teach: `<p>In <code>collectors</code>, <code>supervisor_id</code> points to another row's <code>collector_id</code> in the same table. To read the boss's name, you join the table to itself. This is a [[self-join]].</p><p>Picture two copies of the table. The [[alias]] names them, so here <code>k</code> is the staff member and <code>boss</code> is the copy where you look up their supervisor. Each copy needs its own name, or the database cannot tell them apart. Two aliases make this clearest.</p>`,
-        bridge: 'Like looking up a supervisor ID on the same staff sheet to get the supervisor\'s name.',
+        teach: '<p><code>supervisor_id</code> is the <code>collector_id</code> of somebody else in the same table. So you join the table to itself, a [[self-join]], and name both copies: <code>k</code> is the person, <code>boss</code> is the supervisor.</p>',
         ex: [
           ['SELECT boss.collector_name AS boss_name, COUNT(*) AS team_size', 'For each boss, count the people under them,'],
           ['FROM collectors k', 'starting from the staff copy,'],
@@ -418,7 +358,7 @@
           ['GROUP BY boss.collector_name', 'with one row per boss,'],
           ['ORDER BY team_size DESC;', 'and the biggest team first.']
         ],
-        task: `I am drawing the org chart. Show <code>collector_name</code> and <code>boss_name</code> for all 33 people. Anyone with no boss must still appear, with NULL. Fill in the blanks.`,
+        task: `I'm drawing the org chart. Who reports to whom? <code>collector_name</code> and <code>boss_name</code> for all 33 people. If somebody has no boss, leave it NULL.`,
         starter: `SELECT k.collector_name, boss.collector_name AS boss_name\nFROM collectors k\nLEFT JOIN collectors boss\n  ON ____ = ____;`,
         fill: [`k.supervisor_id`, `boss.collector_id`],
         solution: `SELECT k.collector_name, boss.collector_name AS boss_name\nFROM collectors k\nLEFT JOIN collectors boss\n  ON k.supervisor_id = boss.collector_id;`,
@@ -433,28 +373,22 @@
           `SELECT boss.collector_name AS collector_name, k.collector_name AS boss_name\nFROM collectors k\nLEFT JOIN collectors boss\n  ON k.supervisor_id = boss.collector_id;`
         ],
         requires: [
-          { re: /^(?![\s\S]*\bk\.collector_name\s+(AS\s+)?boss_name\b)(?![\s\S]*\bboss\.collector_name\s+(AS\s+)?collector_name\b)[\s\S]*$/i, msg: 'The names are right, but the labels are swapped. <code>collector_name</code> holds the staff member, from <code>k</code>, and <code>boss_name</code> holds the boss, from <code>boss</code>. Swapped labels turn the org chart upside down.' }
+          { re: /^(?![\s\S]*\bk\.collector_name\s+(AS\s+)?boss_name\b)(?![\s\S]*\bboss\.collector_name\s+(AS\s+)?collector_name\b)[\s\S]*$/i, msg: 'The names are right, the columns are swapped. <code>collector_name</code> comes from <code>k</code>, <code>boss_name</code> comes from <code>boss</code>.' }
         ],
         traps: [
           { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> drops the person with no boss, because NULL matches nothing. Use <code>LEFT JOIN</code>.' },
-          { re: /k\.collector_id\s*=\s*boss\.supervisor_id|boss\.supervisor_id\s*=\s*k\.collector_id/i, msg: 'This direction is reversed, so it finds the people each person manages. The staff member holds the pointer, so <code>k.supervisor_id</code> points to <code>boss.collector_id</code>.' },
-          { re: /k\.collector_id\s*=\s*boss\.collector_id|boss\.collector_id\s*=\s*k\.collector_id/i, msg: 'This matches every person to their own row, so everyone becomes their own boss. Start from <code>k.supervisor_id</code>.' }
+          { re: /k\.collector_id\s*=\s*boss\.supervisor_id|boss\.supervisor_id\s*=\s*k\.collector_id/i, msg: 'The other way round. Match <code>k.supervisor_id</code> to <code>boss.collector_id</code>.' },
+          { re: /k\.collector_id\s*=\s*boss\.collector_id|boss\.collector_id\s*=\s*k\.collector_id/i, msg: 'This matches everybody to their own row, so they are all their own boss. Start from <code>k.supervisor_id</code>.' }
         ],
-        hints: [
-          `Which copy holds the pointer? The staff member, <code>k</code>, holds their supervisor's ID.`,
-          `That pointer has to equal the ID of the boss row, in the <code>boss</code> copy.`,
-          `Write <code>ON k.supervisor_id = boss.collector_id;</code>`
-        ],
-        win: `Citra Ramadhan, who runs the unit, is the only NULL. Once you can read this link, you can add up any collector's numbers under their supervisor.`,
+        hints: ['The person, <code>k</code>, carries the ID of the supervisor.', 'That ID has to be equal to the <code>collector_id</code> of the <code>boss</code> copy.', '<code>ON k.supervisor_id = boss.collector_id;</code>'],
+        win: `Citra has nobody above her. She'll like that.`,
         pattern: { sql: `SELECT k.collector_name, boss.collector_name AS boss_name\nFROM collectors k\nLEFT JOIN collectors boss\n  ON k.supervisor_id = boss.collector_id;`, note: 'Self-join: two aliases on one table' }
       },
       {
         id: '3.12',
         title: 'Stack two lists',
-        newIdea: 'UNION ALL stacks the rows of one query under the rows of another.',
         from: 'Fitri, Desk Call lead',
-        teach: `<p>JOIN puts tables side by side. [[UNION ALL]] puts one list under another.</p><ul><li>Each <code>SELECT</code> needs the same number of columns, in the same order.</li><li>Column names come from the first <code>SELECT</code>.</li><li>One <code>ORDER BY</code> goes at the very end.</li></ul><p>Text in quotes, like <code>'Payment'</code>, fills a whole column with that word. It shows which list a row came from.</p>`,
-        bridge: 'Like pasting one list under another on a single sheet, then sorting by date.',
+        teach: `<p>[[UNION ALL]] puts one list under another. Same number of columns, same order. The column names come from the first <code>SELECT</code>, and <code>ORDER BY</code> goes once, at the end.</p><p><code>'Payment'</code> in quotes puts that word on every row. Plain <code>UNION</code> drops repeated rows.</p>`,
         ex: [
           [`SELECT a.activity_date AS event_date, 'Activity' AS event_kind`, 'Show each activity date with the label Activity,'],
           ['FROM collection_activities a', 'from the activities table,'],
@@ -465,7 +399,7 @@
           ['WHERE p.loan_id = 18', 'also for loan 18 only,'],
           ['ORDER BY event_date;', 'and sort the whole stack by date.']
         ],
-        task: `Before I call this customer, give me loan 214's history as one list. Show <code>event_date</code>, <code>event_kind</code> (exactly <code>Activity</code> or <code>Payment</code>) and <code>detail</code> (<code>activity_type</code> or <code>channel</code>). Keep repeated rows. Oldest first. Fill in the blanks.`,
+        task: `I'm about to call the customer of loan 214. Activities and payments in one list, oldest first, repeats included: <code>event_date</code>, <code>event_kind</code> (<code>Activity</code> or <code>Payment</code>) and <code>detail</code> (<code>activity_type</code> or <code>channel</code>).`,
         starter: `SELECT a.activity_date AS event_date, 'Activity' AS event_kind, a.activity_type AS detail\nFROM collection_activities a\nWHERE a.loan_id = 214\n____\nSELECT ____, 'Payment', p.channel\nFROM payments p\nWHERE p.loan_id = 214\nORDER BY ____;`,
         fill: [`UNION ALL`, `p.payment_date`, `event_date`],
         solution: `SELECT a.activity_date AS event_date, 'Activity' AS event_kind, a.activity_type AS detail\nFROM collection_activities a\nWHERE a.loan_id = 214\nUNION ALL\nSELECT p.payment_date, 'Payment', p.channel\nFROM payments p\nWHERE p.loan_id = 214\nORDER BY event_date;`,
@@ -480,32 +414,26 @@
           `SELECT a.activity_date AS event_date, 'Activity' AS event_kind, a.activity_type AS detail\nFROM collection_activities a\nWHERE a.loan_id = 214\nUNION ALL\nSELECT p.payment_date, 'Payment', p.channel\nFROM payments p\nWHERE p.loan_id = 214\nORDER BY event_date DESC;`
         ],
         traps: [
-          { re: /\bUNION\b(?!\s+ALL\b)/i, msg: 'Plain <code>UNION</code> removes rows that look the same. Here it drops 2 of 15 rows, including a real call on 3 May by a different collector. Use <code>UNION ALL</code>.' },
-          { re: /^(?:(?!WHERE)[\s\S])*WHERE[^;]*UNION\s+ALL(?:(?!WHERE)[\s\S])*$/i, msg: 'Each <code>SELECT</code> needs its own <code>WHERE</code>. The second one here brings in payments for every loan.' }
+          { re: /\bUNION\b(?!\s+ALL\b)/i, msg: '<code>UNION</code> drops rows that look the same, and here that costs you 2 real ones. Use <code>UNION ALL</code>.' },
+          { re: /^(?:(?!WHERE)[\s\S])*WHERE[^;]*UNION\s+ALL(?:(?!WHERE)[\s\S])*$/i, msg: 'Each <code>SELECT</code> needs its own <code>WHERE</code>. The second one brings in the payments of every loan.' }
         ],
-        hints: [
-          `The first blank goes between the two queries and stacks them.`,
-          `The second blank is the payment table's date column. The last blank is the name the first <code>SELECT</code> gave the date.`,
-          `The blanks are <code>UNION ALL</code>, <code>p.payment_date</code> and <code>event_date</code>.`
-        ],
-        atWork: `Plain <code>UNION</code> removes repeated rows, so it can hide real ones. Reach for <code>UNION ALL</code> first. Most other databases also require matching data types in each column of the stack. SQLite does not check, so a list that runs here could raise an error at work. Sort the stack by the output name, such as <code>event_date</code>, because many databases reject a table-prefixed column here.`,
-        win: `The story now reads in order, with two WhatsApp rows on 8 April and a Collector payment on 9 April. Add the <code>result</code> column and you would see the promise to pay too, and a good collector reads a history like this before picking up the phone.`,
+        hints: ['The first blank sits between the two queries.', 'The second is the date in <code>payments</code>. The last is what the first <code>SELECT</code> calls the date.', '<code>UNION ALL</code>, <code>p.payment_date</code> and <code>event_date</code>'],
+        win: `Two WhatsApps, and the next day they paid. No call then, I'll text.`,
         pattern: { sql: `SELECT date_a AS event_date, 'A' AS kind\nFROM table_a\nUNION ALL\nSELECT date_b, 'B'\nFROM table_b\nORDER BY event_date;`, note: 'Stack two lists into one dated list' }
       },
       {
         id: '3.13',
         type: 'fix',
         title: 'The JOIN with no ON',
-        newIdea: 'A JOIN with no ON pairs every row with every row, so the row count explodes.',
         from: 'Tasya, fellow trainee',
-        teach: `<p>Without <code>ON</code>, a JOIN has no rule for which rows belong together, so it pairs every row with every row. That is a [[cross join]].</p><p>The example below pairs 502 loans with 12 branches, giving 6,024 rows. SQLite raises no error, so the row count is your only warning. Check it after every join, and ask whether it makes sense.</p>`,
-        bridge: 'Like a multiplication table in Excel, with 4 rows down and 12 columns across, giving 48 cells.',
+        teach: '<p>Without <code>ON</code> there is no rule, so every row pairs with every row. 502 loans times 12 branches is 6,024 rows, a [[cross join]]. SQLite gives no error, so look at the row count.</p>',
+        other: `SQL Server, Oracle, PostgreSQL and BigQuery stop with an error when <code>ON</code> is missing. MySQL doesn't.`,
         ex: [
           ['SELECT COUNT(*) AS row_count', 'Count the rows,'],
           ['FROM loans l', 'starting from loans,'],
           ['JOIN branches b;', 'paired with branches with no ON, so every loan meets every branch.']
         ],
-        task: `There are only 4 Kol 3 loans, and my list shows 48 rows. Run it and see. Fix it so each loan appears once, with its own branch. Keep <code>loan_id</code>, <code>branch_name</code> and <code>dpd</code>.`,
+        task: 'Help. We have 4 Kol 3 loans and my list has 48 rows. Each loan once please, with its own branch: <code>loan_id</code>, <code>branch_name</code>, <code>dpd</code>.',
         starter: `SELECT l.loan_id, b.branch_name, l.dpd\nFROM loans l\nJOIN branches b\nWHERE l.collectibility = 3;`,
         solution: `SELECT l.loan_id, b.branch_name, l.dpd\nFROM loans l\nJOIN branches b\n  ON l.branch_id = b.branch_id\nWHERE l.collectibility = 3;`,
         altSolutions: [
@@ -518,26 +446,19 @@
           `SELECT l.loan_id, b.branch_name, l.dpd\nFROM loans l\nJOIN branches b\nWHERE l.collectibility = 3\nGROUP BY l.loan_id;`
         ],
         traps: [
-          { re: /\bDISTINCT\b/i, msg: '<code>DISTINCT</code> cannot help, because each pairing of a loan and a branch is a different row. The JOIN needs an <code>ON</code>.' },
-          { re: /\bLIMIT\b/i, msg: '<code>LIMIT</code> hides rows and leaves the wrong branch on them. The JOIN needs an <code>ON</code>.' },
-          { re: /\bGROUP\s+BY\b/i, msg: 'Grouping gives 4 rows, but the database picks one of the 12 branches for each loan with no rule behind it. The JOIN needs an <code>ON</code>.' }
+          { re: /\bDISTINCT\b/i, msg: `<code>DISTINCT</code> doesn't help, every pair of loan and branch is a different row. The JOIN needs an <code>ON</code>.` },
+          { re: /\bLIMIT\b/i, msg: '<code>LIMIT</code> hides rows, and the ones that stay have the wrong branch. The JOIN needs an <code>ON</code>.' },
+          { re: /\bGROUP\s+BY\b/i, msg: 'Now you have 4 rows, but each with a random branch out of 12. The JOIN needs an <code>ON</code>.' }
         ],
-        hints: [
-          `Look at the <code>JOIN</code> line. What is missing right under it?`,
-          `Both tables have a <code>branch_id</code>. Add an <code>ON</code> line that matches them.`,
-          `Add <code>ON l.branch_id = b.branch_id</code> right after <code>JOIN branches b</code>.`
-        ],
-        atWork: `Oracle, SQL Server, PostgreSQL and BigQuery all reject a plain <code>JOIN</code> with no <code>ON</code>. The old comma style, <code>FROM loans, branches</code>, is accepted everywhere, so the same accident can still happen.`,
-        win: `Row counts are the fastest bug detector you have. If you know there are 4 Kol 3 loans and the list shows 48, you can catch the mistake before the list reaches anyone.`,
+        hints: ['Look at the <code>JOIN</code> line. What should come after it?', 'Both tables have a <code>branch_id</code>. Match them.', '<code>ON l.branch_id = b.branch_id</code>, right after <code>JOIN branches b</code>'],
+        win: 'Four rows. I almost sent the other one to everybody.',
         pattern: { sql: `-- Row count far too big after a JOIN?\n-- Check that every JOIN has an ON.`, note: 'A JOIN with no ON multiplies rows' }
       },
       {
         id: '3.14',
         title: 'Write the JOINs yourself',
-        newIdea: 'You can write a whole JOIN query from an empty editor, one table at a time.',
         from: 'Dian, Finance',
-        teach: `<p>There is no new SQL here. Until now, part of each JOIN was already written for you. This time the editor is empty.</p><p>Work in the same order every time. Start from the table whose rows you want. Add one table with its <code>ON</code>. Run it and check the row count. Then add the next table.</p>`,
-        bridge: 'Like building a working file yourself, adding one lookup column at a time and checking it before the next.',
+        teach: '<p>Nothing new, but the editor is empty. Start with the table whose rows you want. Add one table with its <code>ON</code>, run it, look at the row count, then add the next.</p>',
         ex: [
           ['SELECT a.activity_date, c.full_name, k.collector_name', 'Show the visit date, the customer and the collector,'],
           ['FROM collection_activities a', 'starting from activities, because we want one row per visit,'],
@@ -550,7 +471,7 @@
           [`WHERE a.activity_type = 'Visit'`, 'keeping only visits,'],
           [`  AND a.activity_date >= '2026-10-27';`, 'from 27 October onward.']
         ],
-        task: `I am matching field cash to the ledger. List every payment through the <code>Collector</code> channel in October 2026. Show <code>payment_date</code>, <code>full_name</code>, <code>branch_name</code> and <code>amount</code>, oldest first. Write it from an empty editor, one JOIN at a time.`,
+        task: `I'm checking the cash our collectors brought in. Every payment through channel <code>'Collector'</code> in October 2026: <code>payment_date</code>, <code>full_name</code>, <code>branch_name</code> and <code>amount</code>, oldest first.`,
         solution: `SELECT p.payment_date, c.full_name, b.branch_name, p.amount\nFROM payments p\nJOIN loans l\n  ON l.loan_id = p.loan_id\nJOIN customers c\n  ON c.customer_id = l.customer_id\nJOIN branches b\n  ON b.branch_id = l.branch_id\nWHERE p.payment_date BETWEEN '2026-10-01' AND '2026-10-31'\n  AND p.channel = 'Collector'\nORDER BY p.payment_date;`,
         ordered: 'payment_date',
         altSolutions: [
@@ -564,26 +485,19 @@
           `SELECT p.payment_date, c.full_name, b.branch_name, p.amount\nFROM payments p\nJOIN loans l\n  ON l.loan_id = p.loan_id\nJOIN customers c\n  ON c.customer_id = l.customer_id\nJOIN branches b\n  ON b.branch_id = l.branch_id\nWHERE p.payment_date BETWEEN '2026-10-01' AND '2026-10-31'\n  AND p.channel = 'Collector'\nORDER BY p.payment_date DESC;`
         ],
         traps: [
-          { re: /\b(p\.loan_id\s*=\s*c\.customer_id|c\.customer_id\s*=\s*p\.loan_id|p\.loan_id\s*=\s*b\.branch_id|b\.branch_id\s*=\s*p\.loan_id)\b/i, msg: 'These two IDs are different kinds of number, so this pairs rows at random. Payments connect to <code>loans</code> through <code>loan_id</code>, and <code>loans</code> holds the keys for customers and branches.' },
-          { re: /^(?![\s\S]*'Collector')[\s\S]*$/i, msg: 'Payments from every channel are in your list. Keep only <code>p.channel = \'Collector\'</code>.' },
-          { re: /^(?![\s\S]*2026-10)[\s\S]*$/i, msg: 'Payments from every month are in your list. Keep only October 2026.' }
+          { re: /\b(p\.loan_id\s*=\s*c\.customer_id|c\.customer_id\s*=\s*p\.loan_id|p\.loan_id\s*=\s*b\.branch_id|b\.branch_id\s*=\s*p\.loan_id)\b/i, msg: 'Those are different IDs. Join <code>payments</code> to <code>loans</code> first, and <code>loans</code> has the IDs for the other two.' },
+          { re: /^(?![\s\S]*'Collector')[\s\S]*$/i, msg: `You have payments from every channel. Keep only <code>p.channel = 'Collector'</code>.` },
+          { re: /^(?![\s\S]*2026-10)[\s\S]*$/i, msg: 'You have payments from every month. Keep only October 2026.' }
         ],
-        hints: [
-          `Start with <code>FROM payments p</code>. A payment knows its loan, so <code>loans</code> comes next.`,
-          `<code>loans</code> holds both keys you need next, <code>customer_id</code> for customers and <code>branch_id</code> for branches.`,
-          `The three joins are <code>JOIN loans l ON l.loan_id = p.loan_id</code>, <code>JOIN customers c ON c.customer_id = l.customer_id</code> and <code>JOIN branches b ON b.branch_id = l.branch_id</code>.`,
-          `Finish with <code>WHERE p.payment_date BETWEEN '2026-10-01' AND '2026-10-31' AND p.channel = 'Collector'</code>, then <code>ORDER BY p.payment_date;</code>`
-        ],
-        win: `Siti Tampubolon appears twice on 7 October with the same amount, and those are payments on two different loans, 382 and 383. Two rows that look the same are not always a mistake, so check the IDs before you call them duplicates.`,
+        hints: ['Start with <code>FROM payments p</code>. A payment has a <code>loan_id</code>, so <code>loans</code> comes next.', '<code>JOIN loans l ON l.loan_id = p.loan_id</code>. Then <code>customers</code> on <code>l.customer_id</code> for the name, and <code>branches</code> on <code>l.branch_id</code>.', `After the joins: <code>WHERE p.channel = 'Collector' AND p.payment_date BETWEEN '2026-10-01' AND '2026-10-31' ORDER BY p.payment_date;</code>`],
+        win: 'Siti Tampubolon twice on the same day? Ah, two loans. Fine.',
         pattern: { sql: `SELECT p.col_a, c.col_a, b.col_a\nFROM payments p\nJOIN loans l\n  ON l.loan_id = p.loan_id\nJOIN customers c\n  ON c.customer_id = l.customer_id\nJOIN branches b\n  ON b.branch_id = l.branch_id;`, note: 'Reach two tables through one middle table' }
       },
       {
         id: '3.15',
         title: 'Keep going after a LEFT JOIN',
-        newIdea: 'After a LEFT JOIN, the next join must also be a LEFT JOIN, or the NULL rows drop.',
         from: 'Yusuf, Field team lead',
-        teach: `<p>Loans have no collector column. <code>loan_assignments</code> says which collector holds which loan, so you walk from loans to assignments, then to collectors. An assignment is active while its <code>unassigned_date</code> is NULL. This course calls the table <code>g</code>, because <code>a</code> is taken by activities.</p><p>A loan with no active assignment has NULL in <code>g.collector_id</code>. NULL matches nothing, so a plain JOIN to <code>collectors</code> would drop that loan. Use [[LEFT JOIN]] again.</p>`,
-        bridge: 'Like a second XLOOKUP reading the #N/A from the first, where you still want the row to stay.',
+        teach: '<p><code>loan_assignments</code> says who has which loan. An assignment is active while its <code>unassigned_date</code> is NULL.</p><p>If nobody has the loan, <code>collector_id</code> is NULL, and NULL matches nothing. A plain <code>JOIN</code> to <code>collectors</code> would drop the loan, so use <code>LEFT JOIN</code> again.</p>',
         ex: [
           ['SELECT c.customer_id, l.loan_id, b.branch_name', 'Show each customer, their loan and its branch,'],
           ['FROM customers c', 'keeping every customer,'],
@@ -593,8 +507,7 @@
           ['  ON b.branch_id = l.branch_id', 'matched on branch ID,'],
           ['WHERE c.customer_id >= 400;', 'for customer_id 400 or higher.']
         ],
-        exNote: `This is the customer list from mission 3.7, with 27 rows. Make the last join a plain JOIN and the 15 customers with no loan vanish, leaving 12 rows.`,
-        task: `I am reviewing who holds my Kol 4 loans. Show <code>loan_id</code>, <code>dpd</code> and <code>collector_name</code> from the active assignment (<code>unassigned_date</code> is NULL). A loan with no active collector stays, with NULL. Fill in the blanks.`,
+        task: 'Who has the Kol 4 loans right now? <code>loan_id</code>, <code>dpd</code> and <code>collector_name</code>. Only active assignments, where <code>unassigned_date</code> is NULL. If nobody has the loan, keep it with a NULL.',
         starter: `SELECT l.loan_id, l.dpd, k.collector_name\nFROM loans l\nLEFT JOIN loan_assignments g\n  ON g.loan_id = ____\n  AND g.unassigned_date IS NULL\n____ collectors k\n  ON k.collector_id = ____\nWHERE l.collectibility = 4;`,
         fill: [`l.loan_id`, `LEFT JOIN`, `g.collector_id`],
         solution: `SELECT l.loan_id, l.dpd, k.collector_name\nFROM loans l\nLEFT JOIN loan_assignments g\n  ON g.loan_id = l.loan_id\n  AND g.unassigned_date IS NULL\nLEFT JOIN collectors k\n  ON k.collector_id = g.collector_id\nWHERE l.collectibility = 4;`,
@@ -607,27 +520,21 @@
           `SELECT l.loan_id, l.dpd, k.collector_name\nFROM loans l\nLEFT JOIN loan_assignments g\n  ON g.loan_id = l.loan_id\nLEFT JOIN collectors k\n  ON k.collector_id = g.collector_id\nWHERE l.collectibility = 4;`
         ],
         traps: [
-          { re: /LEFT\s+(?:OUTER\s+)?JOIN\s+loan_assignments\b(?:(?!\b(?:LEFT\s+|OUTER\s+|RIGHT\s+)?JOIN\b)[\s\S])*\bJOIN\s+collectors\b/i, msg: 'A plain <code>JOIN</code> to <code>collectors</code> throws away the NULL rows the LEFT JOIN kept, because NULL matches nothing. Make this one a <code>LEFT JOIN</code> too.' },
-          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> drops the loan with no active collector, and the request wants it kept. Use <code>LEFT JOIN</code> for both joins.' },
-          { re: /^(?![\s\S]*unassigned_date)[\s\S]*$/i, msg: 'Ended assignments are coming through too. Only rows where <code>unassigned_date</code> is NULL are active.' }
+          { re: /LEFT\s+(?:OUTER\s+)?JOIN\s+loan_assignments\b(?:(?!\b(?:LEFT\s+|OUTER\s+|RIGHT\s+)?JOIN\b)[\s\S])*\bJOIN\s+collectors\b/i, msg: 'The plain <code>JOIN</code> to <code>collectors</code> drops the NULL row again. Make it a <code>LEFT JOIN</code> too.' },
+          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> drops the loan nobody has. Use <code>LEFT JOIN</code> both times.' },
+          { re: /^(?![\s\S]*unassigned_date)[\s\S]*$/i, msg: 'You also have assignments that ended. Keep only those where <code>unassigned_date</code> is NULL.' }
         ],
-        hints: [
-          `Loans connect to <code>loan_assignments</code> through <code>loan_id</code>, and assignments connect to <code>collectors</code> through <code>collector_id</code>.`,
-          `<code>g.collector_id</code> is NULL for a loan with no active assignment. Which kind of join keeps that loan?`,
-          `The blanks are <code>l.loan_id</code>, <code>LEFT JOIN</code> and <code>g.collector_id</code>.`
-        ],
-        win: `Loan 272 is 178 days overdue with no collector. It was also on your no-activity list in mission 3.8, so two separate checks now point at the same loan.`,
+        hints: ['<code>loans</code> and <code>loan_assignments</code> share <code>loan_id</code>. <code>loan_assignments</code> and <code>collectors</code> share <code>collector_id</code>.', 'The second join has to keep a loan with no collector too.', '<code>l.loan_id</code>, <code>LEFT JOIN</code> and <code>g.collector_id</code>'],
+        win: `Nobody has loan 272, and it's 178 days late. It goes to somebody today.`,
         pattern: { sql: `SELECT a.col_a, c.col_a\nFROM table_a a\nLEFT JOIN middle_table b\n  ON b.a_id = a.id\n  AND b.end_date IS NULL\nLEFT JOIN table_c c\n  ON c.id = b.c_id;`, note: 'After a LEFT JOIN, keep joining with LEFT JOIN' }
       },
       {
         id: '3.16',
         checkpoint: true,
         title: 'Checkpoint: the daily call list',
-        newIdea: 'One real request that uses everything in this level.',
         from: 'Fitri, Desk Call lead',
-        teach: `<p>This is everything from this level, in one request, with no starter.</p><p>Take it one table at a time. Start from the loans you want, then bring in each table you need. For each join, decide whether a row with no match should drop or stay with NULL.</p>`,
-        bridge: 'Like building one working file from four master sheets, one lookup at a time.',
-        task: `Build today's call list, with every Kol 2 loan. Show <code>loan_id</code>, <code>full_name</code>, <code>phone</code>, <code>branch_name</code>, <code>dpd</code> and <code>collector_name</code>. The collector comes from <code>loan_assignments</code>, using only active rows (<code>unassigned_date</code> is NULL). A loan with no active collector stays, with NULL. A loan with two active collectors shows two rows. Longest overdue first.`,
+        teach: '<p>Everything from this level in one query, from an empty editor. For each join, decide what happens to a row with no match: out, or stay with NULL.</p>',
+        task: `Today's call list, every Kol 2 loan: <code>loan_id</code>, <code>full_name</code>, <code>phone</code>, <code>branch_name</code>, <code>dpd</code>, <code>collector_name</code>. Active assignments only (<code>unassigned_date</code> is NULL). No collector, NULL. Two collectors, two rows. Longest overdue first.`,
         solution: `SELECT l.loan_id, c.full_name, c.phone, b.branch_name, l.dpd, k.collector_name\nFROM loans l\nJOIN customers c\n  ON c.customer_id = l.customer_id\nJOIN branches b\n  ON b.branch_id = l.branch_id\nLEFT JOIN loan_assignments g\n  ON g.loan_id = l.loan_id\n  AND g.unassigned_date IS NULL\nLEFT JOIN collectors k\n  ON k.collector_id = g.collector_id\nWHERE l.collectibility = 2\nORDER BY l.dpd DESC;`,
         ordered: 'dpd',
         altSolutions: [
@@ -641,18 +548,13 @@
           `SELECT l.loan_id, c.full_name, c.phone, b.branch_name, l.dpd, k.collector_name\nFROM loans l\nJOIN customers c\n  ON c.customer_id = l.customer_id\nJOIN branches b\n  ON b.branch_id = l.branch_id\nLEFT JOIN loan_assignments g\n  ON g.loan_id = l.loan_id\n  AND g.unassigned_date IS NULL\nLEFT JOIN collectors k\n  ON k.collector_id = g.collector_id\nWHERE l.collectibility = 2\nORDER BY l.dpd;`
         ],
         traps: [
-          { re: /\bWHERE\b[\s\S]*unassigned_date/i, msg: 'In <code>WHERE</code>, this test drops loans whose only assignments have ended. Move it into the <code>ON</code> of <code>loan_assignments</code>, as you did with the snapshot month.' },
-          { re: /^(?![\s\S]*unassigned_date)[\s\S]*$/i, msg: 'Ended assignments are coming through too. Only rows where <code>unassigned_date</code> is NULL are active.' },
-          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> to the assignments drops every loan with no active collector. Those loans still need calling, so use <code>LEFT JOIN</code>.' },
-          { re: /LEFT\s+(?:OUTER\s+)?JOIN\s+loan_assignments\b(?:(?!\b(?:LEFT\s+|OUTER\s+|RIGHT\s+)?JOIN\b)[\s\S])*\bJOIN\s+collectors\b/i, msg: 'A plain <code>JOIN</code> to <code>collectors</code> throws away the NULL rows the LEFT JOIN kept, because NULL matches nothing. Make this one a <code>LEFT JOIN</code> too.' }
+          { re: /\bWHERE\b[\s\S]*unassigned_date/i, msg: 'In <code>WHERE</code> this drops loans whose assignments have all ended. Put it in the <code>ON</code> of <code>loan_assignments</code>.' },
+          { re: /^(?![\s\S]*unassigned_date)[\s\S]*$/i, msg: 'You also have assignments that ended. Keep only those where <code>unassigned_date</code> is NULL.' },
+          { re: /^(?![\s\S]*\b(LEFT|RIGHT)\s+(OUTER\s+)?JOIN\b)[\s\S]*\bJOIN\b/i, msg: 'A plain <code>JOIN</code> to the assignments drops loans with no collector. Use <code>LEFT JOIN</code>.' },
+          { re: /LEFT\s+(?:OUTER\s+)?JOIN\s+loan_assignments\b(?:(?!\b(?:LEFT\s+|OUTER\s+|RIGHT\s+)?JOIN\b)[\s\S])*\bJOIN\s+collectors\b/i, msg: 'The plain <code>JOIN</code> to <code>collectors</code> drops the NULL rows again. Make it a <code>LEFT JOIN</code> too.' }
         ],
-        hints: [
-          `Start with <code>FROM loans l</code>. Add customers and branches next. Each one has a key in <code>loans</code>, and a plain <code>JOIN</code> is fine because they always match.`,
-          `Loans have no collector column. Go through <code>loan_assignments</code>, then to <code>collectors</code>, using <code>LEFT JOIN</code> for both.`,
-          `Call <code>loan_assignments</code> <code>g</code>. Its <code>ON</code> has two conditions, <code>g.loan_id = l.loan_id AND g.unassigned_date IS NULL</code>.`,
-          `Then write <code>LEFT JOIN collectors k ON k.collector_id = g.collector_id</code>. Finish with <code>WHERE l.collectibility = 2</code> and <code>ORDER BY l.dpd DESC;</code>`
-        ],
-        win: `Level 3 done. This list also shows that 22 Kol 2 loans have no active collector and that loans 3, 249 and 331 have two, and a good analyst raises both with the person who assigns loans to collectors.`,
+        hints: ['<code>FROM loans l</code>, then a plain <code>JOIN</code> to <code>customers</code> and to <code>branches</code>. Those always match.', 'Then <code>LEFT JOIN</code> to <code>loan_assignments g</code>, on <code>loan_id</code> and <code>g.unassigned_date IS NULL</code>. <code>collectors</code> comes after that.', '<code>LEFT JOIN collectors k ON k.collector_id = g.collector_id</code>, then <code>WHERE l.collectibility = 2</code> and <code>ORDER BY l.dpd DESC;</code>'],
+        win: `22 have no collector, and three have two. I'll sort that out first.`,
         pattern: { sql: `SELECT l.loan_id, c.full_name, k.collector_name\nFROM loans l\nJOIN customers c\n  ON c.customer_id = l.customer_id\nLEFT JOIN loan_assignments g\n  ON g.loan_id = l.loan_id\n  AND g.unassigned_date IS NULL\nLEFT JOIN collectors k\n  ON k.collector_id = g.collector_id;`, note: 'Loans with their current collector, keeping the unassigned' }
       }
     ]

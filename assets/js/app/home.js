@@ -294,7 +294,7 @@
         callBox.replaceChildren(el('h1', { id: 'hmPromise', text: 'All ' + total + ' done.' }), el('p', { class: 'hm-call-p', text: 'The phone still rings. You know what to do.' }), slipHost, again);
       } else {
         const says = firstSentence(cur.task || cur.question);
-        const caller = says && !cur.id.startsWith('0.') ? cur.from : '';
+        const caller = !says ? '' : cur.id.startsWith('0.') ? 'Tono’s note' : cur.from;
         callBox.replaceChildren(...[caller ? el('p', { class: 'hm-call-who', text: caller }) : null, el('h1', { id: 'hmPromise', class: 'is-call', text: says || 'Level ' + cur.level.n + ', ' + cur.level.title }), slipHost].filter(Boolean));
       }
     }
