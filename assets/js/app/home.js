@@ -1,5 +1,5 @@
 /*
- * Kenari.Home: the hero with its live query, the Journey, the Passbook and the rank-up sheet.
+ * Kenari.Home: the room with your next mission, the Journey, the Passbook and the rank-up sheet.
  * Routes #/, #/journey and #/passbook.
  * Every count and title comes from the lesson files through Kenari.levels and Kenari.lessons.
  *
