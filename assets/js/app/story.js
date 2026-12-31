@@ -108,7 +108,7 @@
         };
         /* A picture that is late never blocks the story: the last one stays, the words go on, and it comes in when it arrives. */
         const ready = new Promise((r) => { if (img.complete && img.naturalWidth) r(); else { img.onload = r; img.onerror = r; } })
-          .then(() => (img.decode ? img.decode().catch(() => {}) : null)).then(() => { if (img.naturalWidth) show(); });
+          .then(() => (img.decode ? Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 400))]) : null)).then(() => { if (img.naturalWidth) show(); });
         return Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]);
       }
 
