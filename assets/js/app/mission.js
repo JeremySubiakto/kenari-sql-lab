@@ -1285,9 +1285,13 @@
         }
       }, label, icon);
       band.append(btn);
+      let later = 0;
       const check = () => {
         const t = band.querySelector('.ms-band-t');
         if (!t) return;
+        /* While the stamp and the words are still moving, the text reads as taller than it is: look again when they rest. */
+        clearTimeout(later);
+        if (band.getAnimations && band.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) { later = setTimeout(check, 60); return; }
         const open = sheet.classList.contains('band-open');
         const left = t.scrollHeight - t.clientHeight - t.scrollTop;
         const over = t.scrollHeight - t.clientHeight > 2;
