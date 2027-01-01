@@ -11,7 +11,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  /* ---------- SQL text helpers ---------- */
+  /* ---------- SQL text functions ---------- */
 
   function stripComments(sql) {
     let out = '', i = 0, inStr = false;
@@ -341,13 +341,13 @@
     rate: 'interest_rate', bunga: 'interest_rate',
     customer_name: 'full_name', nama: 'full_name', nasabah: 'full_name',
     phone_number: 'phone', telepon: 'phone', hp: 'phone',
-    produk: 'product', cabang: 'branch_name', branch: 'branch_name'
+    produk: 'product', cabang: ['branch_name', 'branch_id'], branch: ['branch_name', 'branch_id']
   };
   const NAME_NOTE = 'Nothing broke. This is the SQL version of #NAME? in Excel, and every Run starts from a clean copy of the data.';
 
   /**
    * @param {string} msg raw database error
-   * @param {{columns?:string[], tables?:string[], values?:string[]}} vocab
+   * @param {{columns?:string[], tables?:string[], values?:string[], byTable?:Object<string,string[]>}} vocab
    * @param {string} [sql] the query that failed, used to tell similar errors apart
    * @returns {{title:string, plain:string, token:(string|null), fix:(null|{from:string,to:string}), useColumn:(string|null), note:(string|null)}}
    *   plain is HTML-safe. token is the word to mark in the editor. fix is a one-click replacement, offered only when
@@ -382,7 +382,17 @@
         return out('That name is not here', `The database cannot find ${code(raw)}.${close ? ` Did you mean ${code(close)}?` : ''}`, raw, { useColumn: close, note: NAME_NOTE });
       }
 
-      const alias = COLUMN_ALIASES[name.toLowerCase()];
+      /* SELECT a; b FROM t: the query ends at the first semicolon, so the table is never reached. */
+      const end = clean.indexOf(';');
+      if (end > 0 && /^\s*SELECT\b/i.test(clean) && !/\bFROM\b/i.test(clean.slice(0, end)) && /\bFROM\b/i.test(clean.slice(end))) {
+        return out('The query stops too early', `The database stops reading at ${code(';')}, before it gets to the table. Put a comma between columns. The ${code(';')} belongs at the very end.`, ';');
+      }
+
+      /* Only the columns of the tables in this query can be the right one. */
+      const used = (clean.match(/\b(?:FROM|JOIN|UPDATE|INTO)\s+[A-Za-z_]\w*/gi) || []).map((x) => x.split(/\s+/)[1].toLowerCase());
+      const here = v.byTable ? used.flatMap((t) => v.byTable[t] || []) : [];
+      const names = [].concat(COLUMN_ALIASES[name.toLowerCase()] || []);
+      const alias = names.find((c) => here.includes(c)) || (here.length ? null : names[0]);
       if (alias && columns.includes(alias)) {
         return out('Right idea, different name', `People may say ${code(name)} at work. In this database the column is called ${code(alias)}.`, name, { fix: { from: name, to: alias }, useColumn: alias, note: NAME_NOTE });
       }

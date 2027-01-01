@@ -44,8 +44,8 @@
         id: '0.3',
         title: 'Ask for a different table',
         from: 'Tono, who had this chair before you',
-        teach: '<p>The word after <code>FROM</code> picks the [[table]]. There are nine of them. The one you need is open next to the editor.</p>',
-        phone: [[`The one you need is open next to the editor.`, `The one you need is behind the Tables button above the editor.`]],
+        teach: '<p>The word after <code>FROM</code> picks the [[table]]. There are nine of them. The one you need is on the card under the editor.</p>',
+        phone: [[`The one you need is on the card under the editor.`, `The one you need is behind the Tables button above the editor.`]],
         ex: [['SELECT *', 'Show every column'], ['FROM collectors', 'from the collectors table'], ['LIMIT 3;', 'and stop after 3 rows, to keep this preview short.']],
         task: 'Who works in [[collection]]? Change <code>branches</code> to <code>collectors</code> and run it.',
         starter: `SELECT *\nFROM branches;`,
@@ -64,6 +64,7 @@
         task: 'Now only the branch names. Replace the <code>*</code> with <code>branch_name</code>.',
         starter: `SELECT *\nFROM branches;`,
         solution: `SELECT branch_name FROM branches;`,
+        traps: [{ re: /\*\s*,?\s*branch_name|branch_name\s*,?\s*\*/i, msg: 'The <code>*</code> is still there. The column name takes its place.' }],
         hints: ['Take out the <code>*</code> and type the column name in its place.', 'The query is <code>SELECT branch_name FROM branches;</code>'],
         win: 'One column instead of four.',
         pattern: { sql: `SELECT col_a\nFROM table_name;`, note: 'Pick one column' }
@@ -77,6 +78,10 @@
         task: 'And which city is each one in? Show <code>branch_name</code> and <code>city</code>.',
         starter: `SELECT branch_name\nFROM branches;`,
         solution: `SELECT branch_name, city FROM branches;`,
+        traps: [
+          { re: /branch_name\s+city\b/i, msg: 'A comma is missing. Without it, <code>city</code> becomes a new name for the first column, and you get only one column.' },
+          { re: /branch_name\s+and\s+city\b/i, msg: 'Between two columns goes a comma, not the word <code>and</code>.' }
+        ],
         hints: ['Add a comma after <code>branch_name</code>, then the second column.', 'The first line is <code>SELECT branch_name, city</code>'],
         win: 'Two of them are in Jakarta.',
         pattern: { sql: `SELECT col_a, col_b\nFROM table_name;`, note: 'Pick several columns' }
@@ -87,7 +92,7 @@
         title: 'Put the query in order',
         from: 'Tono, who had this chair before you',
         teach: `<p>The order is fixed: first what you want, then the table it's in.</p>`,
-        task: 'The name of every collector. Tap the lines in the right order.',
+        task: 'The name of every collector.',
         lines: [`SELECT collector_name`, `FROM collectors;`],
         win: `33 names. That's everybody.`,
         hints: ['What you want comes first. The table comes second.', '<code>SELECT</code> goes first.']
@@ -111,8 +116,8 @@
         type: 'fix',
         title: 'The column that does not exist',
         from: 'Tono, who had this chair before you',
-        teach: `<p>Names must match exactly. One wrong letter and the database says the column doesn't exist. The right names are next to the editor. Click one and it goes into your query.</p>`,
-        phone: [[`The right names are next to the editor. Click one and it goes into your query.`, `The right names are behind the Tables button above the editor. Tap one and it goes into your query.`]],
+        teach: `<p>Names must match exactly. One wrong letter and the database says the column doesn't exist. The right names are on the card under the editor. Click one and it goes into your query.</p>`,
+        phone: [[`The right names are on the card under the editor. Click one and it goes into your query.`, `The right names are behind the Tables button above the editor. Tap one and it goes into your query.`]],
         task: 'A column name is misspelled this time. Run it, read the error, fix the name.',
         starter: `SELECT branch_nama, city\nFROM branches;`,
         starterErrors: true,

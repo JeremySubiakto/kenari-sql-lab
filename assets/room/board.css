@@ -1,0 +1,259 @@
+/* Review: the cork board of the room. The picture shows it empty, the page pins its own papers on it.
+   About: the sign on the upper wall, the text on a sheet over the painted line. Page not found: an open drawer with nothing in it.
+   The board in the pictures (place-review-*) is seen straight from the front, so its cork is a rectangle:
+     wide  2400x940    left 45.13%  right 96.37%  top  5.73%  bottom 76.91%
+     tall  1080x1700   left  4.85%  right 95.15%  top 32.99%  bottom 84.83% */
+
+/* where the titles of all pages begin. On a very wide screen not further in, or the words would have no room beside the board. */
+:root[data-look="room"]{--rv-left:max(var(--gutter),min(calc((100vw - var(--page-w))/2 + var(--gutter)),19vw))}
+
+/* ---------- 1. Review: words on the wall, things on the cork ---------- */
+:root[data-look="room"] .rv>.wrap{--rv-pic:url(img/place-review-damp.webp);--rv-tall:url(img/place-review-damp-tall.webp);--rv-frame:url(img/corkframe.webp);--rv-wall:var(--rm-cream);--rv-night:#0B1C1B;--k:1px;--l:26px;position:relative;z-index:1;isolation:isolate;display:grid;align-content:start;max-width:none;padding:0 0 44px;overflow:hidden;overflow:clip}
+:root[data-look="room"][data-rm-dry] .rv>.wrap{--rv-pic:url(img/place-review-dry.webp);--rv-tall:url(img/place-review-dry-tall.webp);--rv-frame:url(img/corkframe-dry.webp);--rv-wall:var(--rm-cream-dry);--rv-night:#141A15}
+:root[data-look="room"] .rv>.wrap::before,:root[data-look="room"] .rv-cork{content:"";z-index:-1;pointer-events:none}
+/* the front edge of the desk ends the picture, its shadow lies on the wall below */
+:root[data-look="room"] .rv>.wrap::after{content:"";z-index:-1;height:20px;margin-bottom:-20px;align-self:start;pointer-events:none;background:linear-gradient(rgb(0 10 8/.5),rgb(0 10 8/0))}
+:root[data-look="room"] .rv-sun{display:none}
+:root[data-look="room"] .rv-calm .rv-shelf{display:contents}
+:root[data-look="room"] .rv .tl-head,:root[data-look="room"] .rv :is(.rv-calm-act,.rv-start-act,.rv-next,.rv-shelf,.rv-coming,.rv-sub){margin:0}
+:root[data-look="room"] .rv .page-title{margin:0 0 10px}
+:root[data-look="room"] .rv .page-lead{font-size:17px;line-height:1.5;text-wrap:pretty}
+:root[data-look="room"] .rv .rv-sub{font-size:16px;line-height:1.5;text-wrap:pretty}
+/* what stands in the picture is light in both themes: that side of the room is dark by day too */
+:root[data-look="room"] .rv :is(.tl-head,.rv-calm-act,.rv-next,.rv-start-act),:root[data-look="room"] .rv-calm>.rv-go,:root[data-look="room"] .rv-calm .rv-shelf>:is(h2,.rv-sub){--text:#F4EBD6;--text-2:#E9E0C8;--text-3:#DDD5BB;--focus:#FFF6DF}
+:root[data-look="room"] .rv :is(.page-title,.page-lead,.rv-next,h2,.rv-sub){color:var(--text)}
+
+/* ---------- 2. Papers. Small ones hang a little crooked, so their picture is stretched as a whole: slices would show their seams.
+   Below the picture lies the colour of the paper, so the words can be read before it is there. ---------- */
+:root[data-look="room"] :is(.rv-box-l,.rv-box-n){position:relative;isolation:isolate}
+:root[data-look="room"] .rv-due li{position:relative;isolation:isolate}
+:root[data-look="room"] :is(.rv-box-l,.rv-box-n,.rv-under)::before,:root[data-look="room"] .rv-due li::before{content:"";position:absolute;z-index:-1;inset:-10.2% -5.9%;background:url(img/card.webp) 0 0/100% 100% no-repeat,linear-gradient(#EDE6CD,#EDE6CD) 50%/86% 78% no-repeat;pointer-events:none}
+:root[data-look="room"] :is(.rv-box-l,.rv-box-n)::after,:root[data-look="room"] .rv-due li::after{content:"";position:absolute;left:50%;top:-15px;width:30px;height:35px;margin-left:-14px;background:url(img/pin-white.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+
+/* the five steps: a strip of paper with the days in marker */
+:root[data-look="room"] .rv-boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;margin:0;border:0;border-radius:0;overflow:visible}
+:root[data-look="room"] .rv-boxes li,:root[data-look="room"] .rv-boxes li.has{display:flex;flex-direction:column;align-items:center;gap:calc(28*var(--k));min-height:0;padding:0;border:0;background:none;color:var(--rm-ink)}
+:root[data-look="room"] .rv-boxes li .rv-box-l,:root[data-look="room"] .rv-boxes li:not(.has) .rv-box-l{display:block;width:max-content;padding:calc(19*var(--k)) calc(15*var(--k)) calc(9*var(--k));text-align:center;font:500 max(14px,calc(14*var(--k)))/1.1 var(--f-body);color:#42463B}
+:root[data-look="room"] .rv-box-l b{display:block;font:700 calc(26*var(--k))/1.1 var(--f-hand);color:var(--rm-ink)}
+/* how many hang there: an index card, with more of them behind it when there are more. Nothing there: plain cork. */
+:root[data-look="room"] .rv-box-n{display:grid;place-items:center;width:calc(114*var(--k));height:calc(90*var(--k));min-height:0;padding-top:calc(9*var(--k));opacity:1}
+:root[data-look="room"] .rv-box-n .rm-num{font:700 calc(50*var(--k))/1 var(--f-hand);letter-spacing:0;color:var(--rm-pen)}
+:root[data-look="room"] .rv-box-n::after{background-image:url(img/pin-green.webp)}
+:root[data-look="room"] .rv-boxes li:not(.has) .rv-box-n{position:absolute;width:1px;height:1px;min-width:0;overflow:hidden;clip-path:inset(50%)}
+:root[data-look="room"] .rv-pile{position:relative}
+:root[data-look="room"] .rv-under{position:absolute;inset:0;rotate:-4deg;translate:calc(-4*var(--k)) calc(6*var(--k))}
+:root[data-look="room"] .rv-under+.rv-under{rotate:3.2deg;translate:calc(5*var(--k)) calc(9*var(--k))}
+/* nobody pins straight */
+:root[data-look="room"] .rv-boxes li:nth-child(1) .rv-box-l{rotate:-1.6deg}
+:root[data-look="room"] .rv-boxes li:nth-child(2) .rv-box-l{rotate:.9deg}
+:root[data-look="room"] .rv-boxes li:nth-child(3) .rv-box-l{rotate:-.6deg}
+:root[data-look="room"] .rv-boxes li:nth-child(4) .rv-box-l{rotate:1.8deg}
+:root[data-look="room"] .rv-boxes li:nth-child(5) .rv-box-l{rotate:-1deg}
+:root[data-look="room"] .rv-boxes li:nth-child(odd) .rv-pile{rotate:1.4deg}
+:root[data-look="room"] .rv-boxes li:nth-child(even) .rv-pile{rotate:-1.8deg}
+
+/* today's missions: ruled index cards, the name by hand */
+:root[data-look="room"] .rv-due{margin:0;border:0}
+:root[data-look="room"] .rv-due li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;align-content:start;padding:14px 16px 8px;border:0;color:var(--rm-ink)}
+:root[data-look="room"] .rv-due-id{font:600 15px/22px var(--f-mono);color:#42463B}
+:root[data-look="room"] .rv-due-h{display:flex;grid-area:1/2}
+:root[data-look="room"] .rv-marks i{width:10px;height:10px;border-radius:1px;box-shadow:inset 0 0 0 1.25px #6A6A52}
+:root[data-look="room"] .rv-marks i.on{background:#1F6B4C}
+:root[data-look="room"] .rv-due-t{grid-column:1/-1;gap:0;margin:4px -8px 0;padding:0 8px;border-top:1px solid #C58B77;background:repeating-linear-gradient(#0000 0 calc(var(--l) - 1px),rgb(92 128 140/.34) calc(var(--l) - 1px) var(--l))}
+:root[data-look="room"] .rv-due-t b{font:400 max(18px,calc(20*var(--k)))/var(--l) var(--f-hand);color:var(--rm-pen);text-wrap:balance}
+:root[data-look="room"] .rv-due-t small{font-size:14px;line-height:var(--l);color:#4A4E42}
+@media (max-width:430px),(min-width:1100px) and (max-width:1279px){:root[data-look="room"] .rv-due-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* the first one is next: its pin has the colour of the key */
+:root[data-look="room"] .rv-due li:first-child::after{background-image:url(img/pin-yellow.webp)}
+:root[data-look="room"] .rv-due li:nth-child(2n+3)::after{background-image:url(img/pin-green.webp)}
+:root[data-look="room"] .rv-due li:nth-child(1){rotate:-1.2deg}
+:root[data-look="room"] .rv-due li:nth-child(2){rotate:1.5deg}
+:root[data-look="room"] .rv-due li:nth-child(3){rotate:-.8deg}
+:root[data-look="room"] .rv-due li:nth-child(4){rotate:1.1deg}
+:root[data-look="room"] .rv-due li:nth-child(5){rotate:-1.7deg}
+
+/* the slip at the end, two pins */
+:root[data-look="room"] .rv-slip{overflow:visible;padding:20px 26px 16px;--paper-ink-2:#42463B}
+:root[data-look="room"] .rv-slip.rv-slip::after{content:"";position:absolute;inset:-14px 18px auto;height:35px;opacity:1;mix-blend-mode:normal;pointer-events:none;background:url(img/pin-white.webp) 0 0/30px 35px no-repeat,url(img/pin-green.webp) 100% 0/30px 35px no-repeat}
+:root[data-look="room"] .rv-slip-t th{font-size:14px}
+:root[data-look="room"] .rv-slip-t td{font-size:16px}
+:root[data-look="room"] .rv-slip-t td.back{color:#7A2E0A}
+:root[data-look="room"] .rv-slip-t td.r,:root[data-look="room"] :is(.rv-slip-date,.rv-slip-foot,.rv-slip-id){font-size:14.5px}
+
+/* what comes on the next days: one sheet, a line per day */
+:root[data-look="room"] .rv-lines{position:relative;isolation:isolate;margin:0;padding:18px 28px 18px;border:0;--text:#23231F;--text-2:#42463B;--hair:rgba(50,42,20,.22);color:var(--text)}
+:root[data-look="room"] .rv-lines::before{content:"";position:absolute;z-index:-1;inset:-20px;border:0 solid transparent;border-image:url(img/sheet.webp) 140 216 216 140 fill/70px 108px 108px 70px stretch;background:linear-gradient(#EFE6C9,#EFE6C9) 50%/calc(100% - 48px) calc(100% - 48px) no-repeat;filter:var(--rm-paper-dim);pointer-events:none}
+:root[data-look="room"] .rv-lines::after{content:"";position:absolute;left:50%;top:-24px;width:120px;height:45px;margin-left:-66px;rotate:-3deg;background:url(img/tape-b.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+:root[data-look="room"] .rv-lines li{grid-template-columns:104px 104px minmax(0,1fr);padding:11px 0;font-size:16px;line-height:1.4}
+:root[data-look="room"] .rv-lines li:last-child{border-bottom:0}
+:root[data-look="room"] .rv-line-d{font:600 15px/1.4 var(--f-mono)}
+:root[data-look="room"] .rv-line-n{font:400 15px/1.4 var(--f-mono)}
+:root[data-look="room"] .rv-line-t{text-wrap:pretty}
+
+/* the five steps away from the picture: a low board. Damp: its cork is a piece of the picture above. Dry: the same cork without the sun, or the window would stand there twice.
+   That picture is darker and redder than the board in the sun: --rv-lit makes it lighter (color-dodge, so the grain stays), --rv-veil gives it its hue. */
+:root[data-look="room"] .rv{--rv-veil:rgb(8 16 10/.24);--rv-mix:normal;--rv-lit:#000;--rv-wood:calc(.5 + var(--rm-dim)*.5);--rv-rim:55px}
+:root[data-look="room"][data-theme="light"] .rv{--rv-veil:rgb(255 200 126/.2)}
+:root[data-look="room"][data-rm-dry] .rv{--rv-veil:rgb(198 128 44/.75);--rv-mix:color;--rv-lit:#5A5A5A;--rv-wood:1.05}
+:root[data-look="room"][data-rm-dry][data-theme="light"] .rv{--rv-lit:#636363;--rv-wood:1.15}
+:root[data-look="room"] :is(.rv-start,.rv-sum) .rv-boxes{position:relative;isolation:isolate;border:calc(var(--rv-rim)*.145) solid transparent;background:linear-gradient(var(--rv-veil),var(--rv-veil)) padding-box,linear-gradient(var(--rv-lit),var(--rv-lit)) padding-box,var(--rv-piece) padding-box,#8C6E2B padding-box;background-blend-mode:var(--rv-mix),color-dodge,normal,normal}
+:root[data-look="room"] :is(.rv-start,.rv-sum) .rv-boxes::before{content:"";position:absolute;z-index:-1;inset:calc(var(--rv-rim)*-.509);border:0 solid transparent;border-image:var(--rv-frame) 17.19% 9.17%/var(--rv-rim) stretch;filter:brightness(var(--rv-wood));pointer-events:none}
+:root[data-look="room"][data-rm-dry] :is(.rv-start,.rv-sum) .rv-shelf .rv-boxes{--rv-piece:url(img/place-cork-dry.webp) 50% 40%/cover}
+
+/* a review that runs */
+:root[data-look="room"] .rv-pips i{height:8px}
+
+/* ---------- 3. Review on the laptop: words left, board right, both in one picture ---------- */
+@media (min-width:1100px){
+  :root[data-look="room"] .rv{--rv-cols:[full-start] var(--rv-left) [words-start] minmax(0,1fr) [words-end] 8.6% [cork-start] 51.24% [cork-end] 3.63% [full-end]}
+  :root[data-look="room"] .rv>.wrap{--k:clamp(.84px,100vw/1440,1.36px);--l:max(24px,calc(26*var(--k)));grid-template-columns:var(--rv-cols);grid-template-rows:[hero-start] minmax(34px,1fr) auto auto auto auto minmax(5.6vw,1.6fr) [hero-end]}
+  :root[data-look="room"] .rv>.wrap::before{grid-area:hero-start/full-start/hero-end/full-end;width:100%;aspect-ratio:2400/940;background:var(--rv-night) var(--rv-pic) 100% 0/100% auto no-repeat}
+  :root[data-look="room"] .rv>.wrap::after{grid-area:hero-end/full-start/auto/full-end}
+  :root[data-look="room"] .rv-cork{display:none}
+  /* Dry room: the sun throws the bars of the window on the board. This lays the same shadow on the papers. darken touches only what is
+     lighter than the band, so the cork stays as it is. The box reaches from the top of the cork to the edge of the desk, a long slip hangs that low. */
+  :root[data-look="room"][data-rm-dry] .rv-sun{display:block;z-index:2;grid-area:hero-start/cork-start/hero-end/cork-end;align-self:start;height:36.92vw;margin-top:2.244vw;pointer-events:none;mix-blend-mode:darken;background:linear-gradient(82.5deg,#D5C8A400 55.9%,#D5C8A4 57.7% 58.7%,#D5C8A400 60.5%),linear-gradient(184.9deg,#D5C8A400 32.9%,#D5C8A4 34.9% 35.8%,#D5C8A400 37.8%);-webkit-mask:linear-gradient(#000 72%,#0000 96%);mask:linear-gradient(#000 72%,#0000 96%)}
+  :root[data-look="room"] .rv .tl-head{grid-area:2/words-start}
+  :root[data-look="room"] .rv-calm>:is(.rv-calm-act,.rv-go){grid-area:3/words-start;justify-self:start;align-self:start;margin-top:22px}
+  :root[data-look="room"] .rv-calm .rv-shelf>h2{grid-area:4/words-start;margin-top:32px}
+  :root[data-look="room"] .rv-calm .rv-shelf>.rv-sub{grid-area:5/words-start;margin-top:4px}
+  :root[data-look="room"] .rv-start>.rv-start-act{grid-area:3/words-start;margin-top:22px;background:none}
+  :root[data-look="room"] .rv-sum>.rv-next{grid-area:3/words-start;margin-top:10px;font-size:17px}
+  :root[data-look="room"] .rv-sum>.rv-start-act{grid-area:4/words-start;margin-top:22px;background:none}
+  /* the cork */
+  :root[data-look="room"] .rv-calm .rv-boxes,:root[data-look="room"] .rv-due{grid-area:hero-start/cork-start/hero-end/cork-end;align-self:start;height:27.88vw;margin-top:2.244vw}
+  :root[data-look="room"] .rv-calm .rv-boxes{padding:3vw .9vw 0}
+  :root[data-look="room"] .rv-due{display:flex;flex-flow:row wrap;align-content:flex-start;gap:28px 2.6%;padding:2.2vw 2.6% 0}
+  :root[data-look="room"] .rv-due li{width:31.6%}
+  :root[data-look="room"] .rv-due li:nth-child(2){margin-top:12px}
+  :root[data-look="room"] .rv-due li:nth-child(4){margin-left:7%}
+  :root[data-look="room"] .rv-due li:nth-child(5){margin-top:10px}
+  :root[data-look="room"] .rv-slip{grid-area:hero-start/cork-start/hero-end/cork-end;align-self:start;width:80%;margin:4vw 0 -90px 3.4%}   /* a long slip hangs over the edge of the desk, it does not push the picture apart */
+  /* below the picture, on the same two lines */
+  :root[data-look="room"] :is(.rv-start .rv-shelf,.rv-sum .rv-shelf,.rv-coming){grid-row:hero-end;grid-column:1/-1;display:grid;grid-template-columns:var(--rv-cols);grid-template-rows:auto 1fr;padding-top:64px}
+  :root[data-look="room"] :is(.rv-start .rv-shelf,.rv-sum .rv-shelf,.rv-coming)>h2{grid-area:1/words-start}
+  :root[data-look="room"] :is(.rv-start .rv-shelf,.rv-sum .rv-shelf,.rv-coming)>.rv-sub{grid-area:2/words-start;margin-top:4px}
+  :root[data-look="room"] :is(.rv-start .rv-shelf,.rv-sum .rv-shelf)>.rv-boxes,:root[data-look="room"] .rv-coming>.rv-lines{grid-area:1/cork-start/3/cork-end;align-self:start}
+  :root[data-look="room"] :is(.rv-start,.rv-sum) .rv-boxes{--k:clamp(.76px,100vw/1600,1.2px);--rv-piece:var(--rv-pic) -53.6vw -3vw/115vw auto;margin:0 -14px 24px;padding:32px 10px 34px}
+}
+
+/* ---------- 4. Review on phone and tablet: words on top in the dark, the board below them ---------- */
+@media (max-width:1099px){
+  :root[data-look="room"] .rv>.wrap{--pad:max(var(--gutter),env(safe-area-inset-right,0px));grid-template-columns:[full-start] var(--pad) [main-start] minmax(0,1fr) [main-end] var(--pad) [full-end];grid-template-rows:[hero-start] auto auto auto auto [cork] auto [hero-end];padding-bottom:28px}
+  :root[data-look="room"] .rv>.wrap::before{grid-area:hero-start/full-start/hero-end/full-end;background:linear-gradient(rgb(1 17 18/.9),rgb(1 17 18/.8) 200px),var(--rv-wall) 50% -40px/1400px,var(--rv-night)}
+  :root[data-look="room"] .rv>.wrap::after{grid-area:hero-end/full-start/auto/full-end}
+  :root[data-look="room"] .rv .tl-head{grid-area:1/main-start;padding-top:28px}
+  :root[data-look="room"] .rv-calm>:is(.rv-calm-act,.rv-go){grid-area:2/main-start;margin-top:18px}
+  :root[data-look="room"] .rv-calm .rv-shelf>h2{grid-area:3/main-start;margin-top:26px}
+  :root[data-look="room"] .rv-calm .rv-shelf>.rv-sub{grid-area:4/main-start;margin-top:4px}
+  :root[data-look="room"] .rv-sum>.rv-next{grid-area:2/main-start;margin-top:4px}
+  :root[data-look="room"] .rv .rv-start-act{grid-area:3/main-start;justify-self:start;margin-top:18px;background:none}
+  /* .rv-cork is the cork itself. The picture reaches up from it behind the words and down to the desk; its middle, plain cork, stretches.
+     The same middle lies below it once more, as the background: at 2.625 and 2.75 pixels to one a hair would show at the two joints. Its height is
+     the middle piece divided by its share of the picture (.394), which puts the same rows under the joints. */
+  :root[data-look="room"] .rv-cork,:root[data-look="room"] .rv-calm .rv-boxes,:root[data-look="room"] .rv-due,:root[data-look="room"] .rv-slip{grid-area:cork/full-start/hero-end/full-end;margin:calc(25px + 2.8vw) 4.85% 23.89vw}
+  :root[data-look="room"] .rv-cork{position:relative;min-height:62vw}
+  :root[data-look="room"] .rv-cork::before{content:"";position:absolute;inset:-51.94vw -5.37% -23.89vw;border:0 solid transparent;border-image:var(--rv-tall) 35.3% 0 25.3% 0 fill/55.56vw 0 39.81vw 0 stretch;background:var(--rv-tall) 0 58.25%/100% calc((100% - 95.37vw)/.394) no-repeat;-webkit-mask:linear-gradient(#0000 8vw,#000 30vw);mask:linear-gradient(#0000 8vw,#000 30vw)}
+  :root[data-look="room"] .rv-cork::after{content:"";position:absolute;inset:-52vw -5.37% auto;height:calc(52vw - 2.6vw - 12px);background:linear-gradient(rgb(1 17 18/0) 40%,rgb(1 17 18/.42) 72%,rgb(1 17 18/.42) 86%,rgb(1 17 18/0))}   /* just above the board the wall is bright: the last words need some shade */
+  :root[data-look="room"] .rv-calm .rv-boxes{padding:30px 6px 66px}
+  :root[data-look="room"] .rv-due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:24px 14px;padding:24px 12px 24px}
+  :root[data-look="room"] .rv-due li:nth-child(even){margin-top:9px}
+  :root[data-look="room"] .rv-slip{align-self:start;margin-inline:8%;margin-top:calc(51px + 2.8vw);margin-bottom:calc(23.89vw + 62px)}
+  /* below the picture */
+  :root[data-look="room"] :is(.rv-start .rv-shelf,.rv-sum .rv-shelf,.rv-coming){grid-row:hero-end;grid-column:main-start/main-end;padding-top:44px}
+  :root[data-look="room"] :is(.rv-start,.rv-sum) .rv-shelf .rv-boxes,:root[data-look="room"] .rv-coming .rv-lines{margin-top:28px}
+  :root[data-look="room"] :is(.rv-start,.rv-sum) .rv-boxes{--rv-piece:var(--rv-tall) 50% 52%/112vw auto;padding:26px 6px 24px}
+}
+@media (min-width:800px) and (max-width:1099px){:root[data-look="room"] .rv-due{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  /* five narrow columns: the text says that a mission moves to the right */
+  :root[data-look="room"] .rv{--rv-rim:38px}
+  :root[data-look="room"] .rv-boxes li,:root[data-look="room"] .rv-boxes li.has{gap:24px}
+  :root[data-look="room"] .rv-boxes li .rv-box-l,:root[data-look="room"] .rv-boxes li:not(.has) .rv-box-l{width:58px;padding:16px 0 7px}
+  :root[data-look="room"] .rv-box-l b{font:500 14px/1.1 var(--f-body);color:#42463B}
+  :root[data-look="room"] .rv-box-l b span{display:block;margin:5px 0 -5px;font:700 29px/1.02 var(--f-hand);color:var(--rm-ink)}
+  :root[data-look="room"] .rv-box-n{width:56px;min-width:0;height:52px;padding-top:8px}
+  :root[data-look="room"] .rv-box-n .rm-num{font-size:29px}
+  :root[data-look="room"] .rv-under{translate:-2px 3px}
+  :root[data-look="room"] .rv-under+.rv-under{translate:2px 5px}
+  :root[data-look="room"] .rv-boxes :is(.rv-box-l,.rv-box-n)::after{top:-12px;width:24px;height:28px;margin-left:-11px}
+  :root[data-look="room"] .rv-lines{padding:10px 20px 14px}
+  :root[data-look="room"] .rv-lines li{grid-template-columns:minmax(0,1fr) auto}
+  :root[data-look="room"] .rv-slip{padding:20px 16px 12px}
+}
+@media (max-width:374px){:root[data-look="room"] .rv-due{gap:24px 10px;padding-inline:8px}:root[data-look="room"] .rv-due li{padding-inline:12px}:root[data-look="room"] .rv-boxes li .rv-box-l,:root[data-look="room"] .rv-boxes li:not(.has) .rv-box-l{width:54px}:root[data-look="room"] .rv-box-n{width:52px}}
+/* The key that waits above the tab bar stands on the same keyboard. Its page lies over the floor of the room (z-index 1), or the key would go under it at the end. */
+@media (max-width:999px){
+  :root[data-look="room"] .rv .rv-start-act{justify-self:stretch;margin:0;padding-block:9px 7px;border:0;background:linear-gradient(#EBD7B7,#D6BE9D 3px,#CDB592);box-shadow:0 -2px 5px rgba(0,0,0,.35);--focus:#0B3F34}
+  :root[data-look="room"][data-theme="dark"] .rv .rv-start-act{background:linear-gradient(#B99161,#9D784E 3px,#8F6C46)}
+}
+
+/* ---------- 5. About: cream above with the sign, the painted line, green below. The sheet is taped over the line. ---------- */
+:root[data-look="room"] .ab-head{box-shadow:none}
+:root[data-look="room"] .ab-head h1{margin:0}
+/* the plant beside the sign recovers in room 7, not with the paint in room 5 */
+:root[data-look="room"]:is([data-room="5"],[data-room="6"]) .rm-place.ab-head{--rm-place:url(img/place-sign-withered.webp);--rm-place-tall:url(img/place-sign-withered-tall.webp)}
+:root[data-look="room"] .ab-wall{--ab-wall:url(img/wall-green-damp.webp);position:relative;isolation:isolate;flex:1 0 auto;padding-bottom:64px;background:linear-gradient(90deg,rgb(3 18 16/.66),rgb(3 18 16/.52) 36%,rgb(3 18 16/.26) 62%,rgb(3 18 16/.36)),var(--ab-wall) 50% 0/1400px,#11634C}
+:root[data-look="room"][data-rm-dry] .ab-wall{--ab-wall:url(img/wall-green-dry.webp)}
+:root[data-look="room"] .ab-wall::before{content:"";position:absolute;z-index:-1;inset:-20px 0 auto;height:40px;background:url(img/wall-line.webp) 50% 0/1600px 40px repeat-x}
+:root[data-look="room"][data-route="about"] .rm-floor{margin-top:0}
+:root[data-look="room"][data-route="about"] .rm-floor::before{display:none}
+:root[data-look="room"] .ab-book{width:auto;max-width:none}
+:root[data-look="room"] .ab-book-in{padding:30px 34px 26px}
+:root[data-look="room"] .ab-book dl{border-top:0}
+:root[data-look="room"] .ab-book dl>div{padding:12px 0;border-bottom-color:rgba(50,42,20,.22)}
+:root[data-look="room"] .ab-book dl>div:last-child{border-bottom:0}
+:root[data-look="room"] .ab-book dt{margin:0;font:600 16.5px/1.5 var(--f-body);letter-spacing:0;text-transform:none;color:var(--text)}
+:root[data-look="room"] .ab-book dd{font-size:16.5px;line-height:1.5;color:var(--text);text-wrap:pretty}
+:root[data-look="room"] .ab-book .rm-tape{top:-26px;left:6%;rotate:-5deg}
+:root[data-look="room"] .ab-book .rm-tape+.rm-tape{left:auto;right:7%;rotate:4deg}
+/* low enough that the tape keeps off the corner of the sign */
+@media (min-width:1000px){:root[data-look="room"] .ab-book{width:51.24%;margin:-32px 3.63% 0 auto}:root[data-look="room"] .ab-book .rm-tape{top:-18px}}
+@media (max-width:999px){:root[data-look="room"] .ab-head{padding-bottom:46px;padding-left:max(16px,env(safe-area-inset-left,0px))}:root[data-look="room"] .ab-book{margin:-22px max(16px,env(safe-area-inset-right,0px)) 0}:root[data-look="room"] .ab-book-in{padding:26px 22px 18px}:root[data-look="room"] .ab-wall{padding-bottom:40px;background:linear-gradient(rgb(3 18 16/.46),rgb(3 18 16/.46)),var(--ab-wall) 50% 0/1400px,#11634C}}
+
+/* a phone that lies: the title and the edge of the sheet are on the first screen too */
+@media (max-width:999px) and (max-height:500px){:root[data-look="room"] .ab-head{aspect-ratio:auto;min-height:max(150px,100dvh - var(--topbar-h) - var(--shell-bottom) - 30px);background:#0A1C1A var(--rm-place) 100% var(--rm-place-y)/cover no-repeat}}
+
+/* ---------- 6. Page not found: the drawer fills the screen ---------- */
+:root[data-look="room"]{--rv-empty:url(img/place-empty-damp.webp)}
+:root[data-look="room"][data-rm-dry]{--rv-empty:url(img/place-empty-dry.webp)}
+:root[data-look="room"] .notfound{--text:#F4EBD6;--text-2:#EDE4CC;--text-3:#E2DAC0;--focus:#FFF6DF;flex:1 0 auto;justify-content:center;gap:0;max-width:none;min-height:calc(100dvh - var(--topbar-h) - env(safe-area-inset-top,0px) - var(--shell-bottom,0px));padding:40px var(--rv-left) 7vh;color:var(--text);background:#04120F var(--rv-empty) 100% 34%/cover no-repeat}
+:root[data-look="room"] .notfound>*{max-width:min(36vw,560px)}
+:root[data-look="room"] .notfound .page-title{margin:0 0 12px;font-size:clamp(38px,4.2vw,64px)}
+:root[data-look="room"] .notfound .page-lead{font-size:18px;line-height:1.5;color:inherit;text-wrap:balance}
+:root[data-look="room"] .notfound .key{margin-top:26px}
+:root[data-look="room"] body:has(.notfound) .rm-floor{display:none}
+@media (max-width:999px) and (orientation:landscape){
+  :root[data-look="room"] .notfound{padding:14px 16px 16px max(16px,env(safe-area-inset-left,0px))}
+  :root[data-look="room"] .notfound>*{max-width:44vw}
+  :root[data-look="room"] .notfound .page-title{margin-bottom:6px;font-size:clamp(28px,4.2vw,38px)}
+  :root[data-look="room"] .notfound .page-lead{font-size:17px}
+  :root[data-look="room"] .notfound .key{margin-top:16px}
+}
+@media (max-width:999px) and (orientation:portrait){
+  :root[data-look="room"]{--rv-empty:url(img/place-empty-damp-tall.webp)}
+  :root[data-look="room"][data-rm-dry]{--rv-empty:url(img/place-empty-dry-tall.webp)}
+  :root[data-look="room"] .notfound{justify-content:flex-end;padding:55% max(16px,env(safe-area-inset-right,0px)) 26px;background:linear-gradient(rgb(2 12 13/0) 48%,rgb(2 12 13/.76) 72%),#04120F var(--rv-empty) 50% 0/cover no-repeat}
+  :root[data-look="room"] .notfound>*{max-width:none}
+  :root[data-look="room"] .notfound .page-title{font-size:38px}
+  :root[data-look="room"] .notfound .page-lead{font-size:17px}
+  :root[data-look="room"] .notfound .key{margin-top:20px}
+}
+
+/* ---------- 7. Print and forced colours: no pictures, everything readable. What stays in place over other things gets a ground. ---------- */
+@media print{
+  :root[data-look="room"] :is(.rv,.rv *,.notfound,.notfound *,.ab-head,.ab-head *,.ab-wall,.ab-wall *){color:#000!important;background-image:none!important}
+  :root[data-look="room"] :is(.rv-cork,.rv-under){display:none}
+  :root[data-look="room"] :is(.rv,.rv *,.ab-wall,.ab-wall *)::before,:root[data-look="room"] :is(.rv,.rv *,.ab-wall,.ab-wall *)::after{content:none!important}
+}
+@media (forced-colors:active){
+  :root[data-look="room"] :is(.rv-cork,.rv-under),:root[data-look="room"] .rv>.wrap::before,:root[data-look="room"] .rv>.wrap::after,:root[data-look="room"] .rv :is(li,span,div,ul,ol)::before,:root[data-look="room"] .rv :is(li,span,div,ul)::after{display:none}
+  :root[data-look="room"] .rv .rv-boxes{background:none}
+  :root[data-look="room"] .rv-due-t{border-top:0}
+  :root[data-look="room"] :is(.rv-due li,.rv-box-l,.rv-box-n,.rv-slip,.rv-lines,.ab-book,.rv-marks i,.rv-pips i){border:1px solid CanvasText}
+  :root[data-look="room"] :is(.rv-marks i.on,.rv-pips i:is(.ok,.back,.now)){background:CanvasText}
+  :root[data-look="room"] :is(.ab-book,.ab-wall)::before,:root[data-look="room"] .ab-book .rm-tape{display:none}
+  :root[data-look="room"] :is(.notfound,.ab-wall,.ab-head){background:none}
+  :root[data-look="room"] .ab-head{aspect-ratio:auto;min-height:0;padding-block:28px 46px}
+}
+@media (forced-colors:active) and (max-width:999px){:root[data-look="room"][data-theme] .rv .rv-start-act{border-top:1px solid CanvasText;background:Canvas}:root[data-look="room"] .rv>:is(.rv-start,.rv-sum){padding-bottom:112px}}

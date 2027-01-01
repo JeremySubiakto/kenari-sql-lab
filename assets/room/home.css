@@ -1,0 +1,230 @@
+/* Home: the room's picture with whoever calls, the strip with rank and numbers, the phone's shelf and printed lines, the last line,
+   the computer that starts, the story screens. Journey and The list on the same page have their own files.
+   Sections: 1 picture, 2 somebody new, 3 slip, note and red phone, 4 strip, 5 last line, 6 starting, 7 story,
+   8 below 1000px: slip, strip, shelf and paper, 9 forced colours */
+
+/* ---------- 1. The picture ---------- */
+:root[data-look="room"] .hm-room{--hm-x:max(var(--gutter),calc((100vw - var(--page-w))/2 + var(--gutter)));background:#0A1C1A;box-shadow:0 3px 6px rgba(2,12,8,.45)}
+:root[data-look="room"] .hm-call{--mc-text:var(--text);--mc-text-2:var(--text-2);left:var(--hm-x);bottom:clamp(26px,5.4vh,56px);background:none;box-shadow:none;color:var(--text)}
+/* the big way on: one legend on the key. The number stands in its words already. */
+:root[data-look="room"] .hm-slip{grid-template-columns:minmax(0,1fr) auto;min-height:76px}
+:root[data-look="room"] .hm-slip-t{gap:2px;padding:7px 20px 6px 18px}
+:root[data-look="room"] .hm-slip-t small{font-size:15px}
+:root[data-look="room"] .hm-room .hm-call .hm-slip-t b{font-size:clamp(21px,1.6vw,23px)}
+:root[data-look="room"] .hm-slip-a{padding-right:17px}
+@media (hover:hover){:root[data-look="room"] .hm-slip.canary:hover{filter:brightness(1.05)}}
+:root[data-look="room"] .hm-call .hm-cta{margin:20px 0 0}
+
+/* ---------- 2. Somebody new is not called: the title stands on the dark corner of the picture ---------- */
+@media (min-width:1000px){
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-room-pic::after{content:"";position:absolute;inset:0;background:radial-gradient(max(64%,920px) 104% at calc(var(--hm-x) - 44px) 100%,rgba(3,16,15,.86),rgba(3,16,15,.7) 34%,rgba(3,16,15,.34) 66%,rgba(3,16,15,0))}
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-call{--text:#F4EBD6;--text-2:#EDE4CC;--focus:#FFF6DF;width:auto;max-width:min(56vw,900px);padding:0}
+  :root[data-look="room"] .hm-room[data-mode="new"] h1{font-size:clamp(60px,min(6.6vw,13vh),112px);line-height:.98;letter-spacing:0;text-wrap:initial}
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-call-p{font-size:20px;margin-top:18px}
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-cta{margin-top:26px}
+}
+:root[data-look="room"] .hm-again{font-size:16px;margin-top:10px}
+
+/* ---------- 3. A caller: a slip from the message pad, the red phone stands on it. In level 0 it is Tono's note. ---------- */
+:root[data-look="room"] .hm-call.rm-slip,:root[data-look="room"] .hm-call.rm-note{position:absolute;--mc-text:var(--text);--mc-text-2:var(--text-2);background:none;box-shadow:none;color:var(--text)}
+:root[data-look="room"] .hm-call.rm-slip{--ph:clamp(206px,18.4vw,284px);width:fit-content;min-width:400px;max-width:clamp(440px,36vw,600px);padding:26px 30px 30px}
+:root[data-look="room"] .hm-call.rm-slip.is-calling{min-width:560px;max-width:clamp(600px,51vw,800px);padding-right:calc(var(--ph) + 4px)}
+:root[data-look="room"] .hm-phone{--w:var(--ph);position:absolute;right:-6px;bottom:-2px}
+:root[data-look="room"] .hm-call-who{font:400 17px/1.3 var(--f-body);color:var(--text-2);margin-bottom:8px}
+:root[data-look="room"] .hm-call-who b{font-weight:700;color:var(--text)}
+:root[data-look="room"] .hm-call.rm-slip h1{font-size:clamp(29px,2.45vw,38px);line-height:1.12;text-wrap:pretty}
+:root[data-look="room"] [data-mode="done"] .hm-call.rm-slip h1{font-size:clamp(42px,3.8vw,58px);line-height:1}
+:root[data-look="room"] .hm-call.rm-slip .hm-call-p{font-size:17.5px;margin-top:10px;text-wrap:pretty}
+:root[data-look="room"] .hm-call.rm-slip .hm-again{color:var(--term);margin-bottom:-12px}
+:root[data-look="room"] .hm-call.rm-note{width:fit-content;min-width:440px;max-width:560px;padding:34px 34px 32px;bottom:clamp(40px,7vh,68px)}
+:root[data-look="room"] .hm-call.rm-note h1{font:700 clamp(28px,2.3vw,34px)/1.24 var(--f-hand);letter-spacing:0;color:var(--rm-pen)}
+
+/* ---------- 4. Rank, streak, done, reviews: a strip cut from the front of the old computer's case, screwed to the wall ---------- */
+:root[data-look="room"] .hm-stats{max-width:var(--page-w);padding:56px var(--gutter) 34px}
+:root[data-look="room"] .hm-acct-host{--text:var(--rm-plastic-ink);--text-2:#3A2D1C;--focus:#0B3F34;position:relative;isolation:isolate;box-sizing:border-box;display:flex;gap:30px;min-height:152px;margin:0;padding:20px 50px 22px 54px;border-radius:15px;box-shadow:var(--shadow-mc);color:var(--text)}
+:root[data-look="room"] .hm-acct-host::before{content:"";position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:url(img/home-panel.webp) 92 fill/46px/1px stretch;border-radius:14px;background:linear-gradient(#D0BA95,#D0BA95) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat}
+:root[data-look="room"][data-theme="dark"] .hm-acct-host::before{border-image-source:url(img/home-panel-n.webp);background-image:linear-gradient(#D2A878,#D2A878)}
+/* what else sits in the case: slits for the air, where there is room for them. Nothing that looks like a control. */
+:root[data-look="room"] .hm-case{flex:1 1 0;min-width:0;container-type:inline-size;display:flex;justify-content:flex-end;align-items:center}
+:root[data-look="room"] .hm-case i{display:none;flex:none;width:96px;height:96px;background:url(img/home-vents.webp) center/contain no-repeat}
+:root[data-look="room"][data-theme="dark"] .hm-case i{filter:sepia(.33) saturate(1.54) hue-rotate(-7deg) brightness(.86)}   /* the step from the day picture of the case to the one by lamp light */
+@container (min-width:96px){:root[data-look="room"] .hm-case i{display:block}}
+:root[data-look="room"] .hm-acct{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:16px clamp(24px,2.4vw,60px);color:var(--text)}
+:root[data-look="room"] .hm-acct dt{font:600 18px/1 var(--f-display);letter-spacing:.035em;color:var(--text);margin-bottom:9px}
+:root[data-look="room"] .hm-acct dd{gap:10px;height:76px;font-size:16px;line-height:1.2;color:var(--text)}
+/* the rank: a card in a metal holder */
+:root[data-look="room"] .hm-acct dd.hm-rank{justify-content:center;gap:2px;height:auto;min-height:76px;min-width:236px;padding:13px 21px;border:0 solid transparent;border-image:url(img/label-2x.webp) 60 fill/19px/7px 8px stretch;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 28px) calc(100% - 28px) no-repeat,linear-gradient(#8E856D,#8E856D) 50%/calc(100% - 5px) calc(100% - 5px) no-repeat;color:var(--text)}
+:root[data-look="room"] .hm-stats .hm-acct .hm-rank b{font:600 26px/1.02 var(--f-display);letter-spacing:.012em;color:var(--text)}
+:root[data-look="room"] .hm-rank-next{font-size:15px;line-height:1.25;color:var(--text-2)}
+/* A window with digits of light. --q is the corner of its picture, which has an empty edge of a tenth of that: the box is as big as the rim, so the shadow follows it. Plastic and dark glass lie under the rim. */
+:root[data-look="room"] .hm-win{--p:4px;--q:20px;--o:calc(var(--q)*.1);flex:none;display:block;margin:var(--o);padding:7px 8px;border:calc(7px - var(--o)) solid transparent;border-image:url(img/home-window.webp) 40/var(--q)/var(--o) stretch;border-radius:calc(var(--q)*.48);background:linear-gradient(#1B1209,#1B1209) 50%/calc(100% - var(--q)*.66) calc(100% - var(--q)*.66) no-repeat border-box,linear-gradient(#CFB993,#CFB993) 50%/calc(100% - 2px) calc(100% - 2px) no-repeat border-box;box-shadow:1px 2px 3px rgba(42,26,8,.5);color:var(--led);line-height:0}
+@media (forced-colors:none){:root[data-look="room"][data-theme="dark"] .hm-win{border-image-source:url(img/home-window-n.webp);background-image:linear-gradient(#1B1209,#1B1209),linear-gradient(#D1A776,#D1A776)}}
+:root[data-look="room"] .hm-dots{display:flex;justify-content:flex-end;width:calc(var(--c)*var(--p));height:calc(7*var(--p));background:radial-gradient(circle,rgba(255,190,110,.13) 38%,rgba(255,190,110,0) 46%) 0 0/var(--p) var(--p)}
+:root[data-look="room"] .hm-dots svg{height:100%;width:auto;color:var(--led)}
+/* seven little lamps: green = learned that day. The last one is today, amber as long as nothing is learned. */
+:root[data-look="room"] .hm-week{gap:0 4px;margin-left:2px}
+:root[data-look="room"] .hm-week i{width:24px;height:24px;background:url(img/lamp-off.webp) center/contain no-repeat}
+:root[data-look="room"] .hm-week i.today{background-image:url(img/lamp-amber.webp)}
+:root[data-look="room"] .hm-week i.on{background-image:url(img/lamp-green.webp)}
+@media (min-width:1000px) and (max-width:1180px){
+  :root[data-look="room"] .hm-acct-host{gap:0;padding-inline:46px 40px}
+  :root[data-look="room"] .hm-win{--p:3px}
+  :root[data-look="room"] .hm-week{gap:0 1px}
+  :root[data-look="room"] .hm-week i{width:19px;height:19px}
+}
+/* reviews are due: a dark key beside the number */
+:root[data-look="room"] .hm-acct-due a.plain{--k:.8;display:inline-flex;align-items:center;min-height:44px;padding:1px 15px 9px;border:1px solid transparent;border-image:url(img/key-dark.webp) 40 52 70 52 fill/16px 21px 28px/6px 10px 13px stretch;border-radius:7px;background:var(--u-key-dark);color:#FFF3DA;font-size:16px;font-weight:600;text-decoration:none}
+:root[data-look="room"] .hm-acct-due a.plain:active{border-image-source:url(img/key-dark-down.webp);padding:5px 15px 5px}
+:root[data-look="room"] .hm-acct-due a.plain:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* ---------- 5. The last line of the page ---------- */
+:root[data-look="room"] .hm-foot{margin-top:56px;padding-bottom:12px;color:var(--text-2)}
+
+/* ---------- 6. The old computer starts: what shows while the page is still loading ---------- */
+/* --s is how wide the picture's corner is, --c how high the plastic with the lamp */
+:root[data-look="room"] .boot{--s:84px;--c:116px;--bw:min(760px,100% - 2*var(--gutter));--bh:min(572px,100dvh - var(--topbar-h) - 90px);position:relative;box-sizing:border-box;align-self:center;display:flex;flex-direction:column;justify-content:center;width:calc(var(--bw));height:calc(var(--bh));margin:44px auto;border:1px solid transparent;padding:calc(var(--s)*.619 - 1px) calc(var(--s)*.619 - 1px) calc(var(--c)*.724 - 1px);border-image:var(--rm-frame) 168 168 232/var(--s) var(--s) var(--c)/calc(var(--s)/84) stretch;border-radius:calc(var(--s)*.345);background:var(--rm-glass) center/cover content-box no-repeat,linear-gradient(var(--mc),var(--mc)) content-box no-repeat,linear-gradient(var(--rm-plastic-flat),var(--rm-plastic-flat)) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat border-box;box-shadow:var(--shadow-mc)}
+/* This is the first picture of a visit: its nine pieces meet on whole dots of the screen, also at 125 and 150 %. The picture is 1px bigger than the box on every side. */
+@supports (width:round(5px,4px)){@media (min-width:1000px){:root[data-look="room"] .boot{align-self:flex-start;width:calc(round(down,var(--bw),4px) - 2px);height:calc(round(down,var(--bh),4px) - 2px);margin:45px 0 45px calc(round((100% - var(--bw))/2,4px) + 1px)}}}
+/* the little lamp on the plastic below the glass: it is on */
+:root[data-look="room"] .boot::after{content:"";position:absolute;right:calc(var(--s)*.69);bottom:calc(var(--c)*.26);width:24px;height:24px;background:url(img/lamp-green.webp) center/contain no-repeat}
+:root[data-look="room"] .boot .boot-promise,:root[data-look="room"] .boot .boot-note{padding-inline:clamp(20px,5vw,56px);color:var(--mc-text)}
+:root[data-look="room"] .boot .boot-promise{font:500 clamp(26px,min(4.2vw,7vh),50px)/1.24 var(--f-mono);letter-spacing:-.02em}
+:root[data-look="room"] .boot .boot-note{margin-top:clamp(20px,4vh,40px);font:400 clamp(17px,1.6vw,20px)/1.3 var(--f-mono);color:var(--mc-text-2)}
+:root[data-look="room"] .boot-note::after{content:"";display:inline-block;width:.6em;height:1.1em;margin-left:.5em;vertical-align:-.2em;background:currentColor}
+
+/* ---------- 7. The story screens: their keys and words ---------- */
+:root[data-look="room"] .st-skip{min-height:48px;min-width:76px;padding:1px 19px 11px;border:1px solid transparent;border-image:url(img/key-dark.webp) 40 52 70 52 fill/20px 26px 35px/7px 12px 16px stretch;border-radius:9px;background:var(--u-key-dark);color:#FFF3DA;font-weight:600;font-size:16px}
+:root[data-look="room"] .st-skip:active{border-image-source:url(img/key-dark-down.webp);padding:5px 19px 7px}
+:root[data-look="room"] .st-next{min-height:54px;font-size:18px}
+:root[data-look="room"] .st{--focus:#FFF6DF}
+/* a phone on its side: smaller words, so that the box leaves more of the picture */
+@media (max-height:520px) and (min-aspect-ratio:4/5){
+  :root[data-look="room"] .st-text{font-size:21px}
+  :root[data-look="room"] .st-next{min-height:48px;font-size:17px}
+}
+
+/* ---------- 8. Below 1000px: the picture, the slip, the strip as a small panel, then a short shelf and a torn piece of the list ---------- */
+@media (max-width:999px){
+  :root[data-look="room"] .hm-room{background:none;box-shadow:none}
+  :root[data-look="room"] .hm-room-pic{background:#0A1C1A;box-shadow:0 3px 6px rgba(2,12,8,.45)}
+  :root[data-look="room"] .hm-call{left:auto;padding:22px 16px 4px;background:none}
+  :root[data-look="room"] .hm-room .hm-call{bottom:auto}
+  :root[data-look="room"] .hm-slip{min-height:80px}
+  /* new */
+  :root[data-look="room"] .hm-room[data-mode="new"] h1{font-size:clamp(46px,14.4vw,76px);line-height:.98;letter-spacing:0;text-wrap:initial}
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-call-p{font-size:18px;margin-top:12px}
+  /* a caller: the phone stands on the upper corner of the slip and reaches into the picture */
+  :root[data-look="room"] .hm-call.rm-slip,:root[data-look="room"] .hm-call.rm-slip.is-calling{--ph:158px;position:relative;width:auto;min-width:0;max-width:none;margin:-46px 16px 0;padding:18px 18px 20px}
+  :root[data-look="room"] .hm-phone{right:-8px;top:-46px;bottom:auto}
+  :root[data-look="room"] .is-calling .hm-call-who{min-height:56px;padding-right:118px}
+  :root[data-look="room"] .hm-call-who{font-size:16px;line-height:1.28;margin-bottom:8px}
+  :root[data-look="room"] .hm-call-who :is(b,span){display:block}
+  :root[data-look="room"] .hm-call-who .hm-comma{position:absolute;opacity:0}
+  :root[data-look="room"] .hm-call.rm-slip h1{font-size:28px;line-height:1.12}
+  :root[data-look="room"] .hm-call.rm-note{position:relative;width:auto;min-width:0;max-width:none;margin:-22px 20px 0;padding:30px 22px 24px}
+  :root[data-look="room"] .hm-call.rm-note h1{font-size:27px}
+  :root[data-look="room"] [data-mode="done"] .hm-call.rm-slip h1{font-size:clamp(36px,10.8vw,44px);padding-right:112px;min-height:44px}
+  :root[data-look="room"] .hm-call .hm-cta{margin-top:16px}
+
+  /* the strip: the card on top, below it one line for each number: word, window, what belongs to it */
+  :root[data-look="room"] .hm-stats{padding:32px 16px 0}
+  :root[data-look="room"] .hm-acct-host{display:block;min-height:0;padding:26px 22px 27px}
+  :root[data-look="room"] .hm-acct-host::before{border-image-width:39px}
+  :root[data-look="room"] .hm-acct{display:block}
+  :root[data-look="room"] .hm-case{display:none}
+  :root[data-look="room"] .hm-acct .hm-acct-rank{margin:0 12px 14px}
+  :root[data-look="room"] .hm-acct .hm-acct-rank dt{position:absolute;opacity:0;pointer-events:none}
+  :root[data-look="room"] .hm-acct dd.hm-rank{min-height:73px;min-width:0;gap:1px;padding-inline:20px}
+  :root[data-look="room"] .hm-stats .hm-acct .hm-rank b{font-size:25px}
+  :root[data-look="room"] .hm-acct>div:not(.hm-acct-rank){display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:0;min-height:55px}
+  :root[data-look="room"] .hm-acct>.hm-acct-due.is-zero{display:none}
+  :root[data-look="room"] .hm-acct dt{font-size:17px;margin:0}
+  :root[data-look="room"] .hm-acct dd{height:auto}
+  :root[data-look="room"] .hm-win{--p:3px;--q:16px;padding:6px 7px;border-width:calc(6px - var(--o))}
+  :root[data-look="room"] .hm-week{gap:0 1px;margin-left:0}
+  :root[data-look="room"] .hm-week i{width:18px;height:18px}
+
+  /* the journey: ten backs on a shelf. The list: its last two lines on a torn piece of printer paper. */
+  :root[data-look="room"] .hm-teasers{gap:34px;padding:34px 16px 8px}
+  :root[data-look="room"] .hm-tz-j:focus-visible{outline:0}
+  :root[data-look="room"] .hm-tz-j:focus-visible .hm-tz-h{outline:3px solid var(--focus);outline-offset:4px}
+  :root[data-look="room"] .hm-tz-p:focus-visible{outline:3px solid #0B3F34;outline-offset:-8px}
+  :root[data-look="room"] .hm-tz-h{min-height:32px}
+  :root[data-look="room"] .hm-teasers .hm-tz .hm-tz-h b{font-size:25px}
+  :root[data-look="room"] .hm-tz-go svg{width:20px;height:20px}
+
+  :root[data-look="room"] .hm-shelf{position:relative;display:block;margin:10px -16px 0}
+  :root[data-look="room"] .hm-backs{display:flex;justify-content:center;align-items:flex-end;padding:18px 4px 0;background:#192B23}
+  /* --label lies under the label of the picture, so the number can be read without it */
+  :root[data-look="room"] .hm-backs i{--label:linear-gradient(#DCD3B8,#DCD3B8) 50% 41.5%/58% 47% no-repeat;position:relative;flex:0 1 48px;aspect-ratio:84/328;margin:0 -.4%;background:var(--label)}
+  :root[data-look="room"] .hm-shelf.is-near .hm-backs{background:#192B23 url(img/shelf-back.webp) 0 0/900px 600px}
+  :root[data-look="room"] .hm-shelf.is-near i{background:url(img/home-backs-damp.webp) calc(var(--i)*100%/9) 0/1000% 100% no-repeat,var(--label)}
+  :root[data-look="room"] .hm-shelf.is-near i.is-done{background:url(img/home-backs.webp) calc(var(--i)*100%/9) 0/1000% 100% no-repeat,var(--label)}
+  :root[data-look="room"] .hm-backs b{position:absolute;left:21%;right:21%;top:22%;height:47%;display:grid;place-items:center;font:700 22px/1 var(--f-display);color:#1D2925}
+  /* the shade of the board above, and the one you are in is pulled out */
+  :root[data-look="room"] .hm-shelf::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:60px;background:linear-gradient(rgba(3,14,10,.72),rgba(3,14,10,0));pointer-events:none}
+  :root[data-look="room"] .hm-backs i.is-here{z-index:3;transform:translateY(7px) scale(1.16);transform-origin:50% 100%;filter:drop-shadow(5px 2px 5px rgba(2,10,7,.72))}
+  :root[data-look="room"] .hm-shelf .rm-board{display:block;position:relative;z-index:2;--h:24px;margin-top:-1px;background-position-x:-310px}
+  :root[data-look="room"] .hm-tz-j .hm-tz-s{margin-top:8px;font-size:16.5px}
+
+  :root[data-look="room"] .hm-tz-p{position:relative;padding:0 24px;color:var(--paper-ink);background:url(img/fan-left.webp) left top/24px 48px repeat-y,url(img/fan-right.webp) right top/24px 48px repeat-y,linear-gradient(var(--paper),var(--paper)) 24px 0/calc(100% - 48px) 100% no-repeat}
+  :root[data-look="room"] .hm-tz-p::before{inset:auto 4px auto;top:100%;height:18px;z-index:0;border:0;border-image:none;filter:none;background:url(img/fan-tear.webp) 0 0/600px 18px repeat-x}
+  :root[data-look="room"] .hm-tz-p>*{padding-inline:12px}
+  :root[data-look="room"] .hm-tz-p .hm-tz-h{min-height:52px}
+  :root[data-look="room"] .hm-tz-lines{padding:0}
+  :root[data-look="room"] .hm-tz-l{padding:9px 12px;font:400 15px/1.3 var(--f-mono)}
+  :root[data-look="room"] .hm-tz-l:nth-child(odd){background:var(--paper-band)}
+  :root[data-look="room"] .hm-tz-p>.hm-tz-s{padding-block:2px 12px}
+  :root[data-look="room"] .hm-tz-p .rm-tape{left:50%;top:-17px;width:92px;height:34px;margin-left:-46px;padding:0;rotate:-2deg}
+  :root[data-look="room"] .hm-foot{margin-top:44px;padding:0 16px 4px}
+
+  :root[data-look="room"] .boot{--s:48px;--c:64px;--bw:100% - 20px;height:auto;min-height:min(420px,52dvh);margin:24px auto}
+  :root[data-look="room"] .boot::after{right:30px;bottom:12px}
+  :root[data-look="room"] .boot .boot-promise{padding-inline:clamp(16px,5vw,56px);font-size:clamp(22px,6.9vw,32px)}
+  :root[data-look="room"] .boot .boot-note{padding-inline:clamp(16px,5vw,56px)}
+}
+
+@media (max-width:480px){:root[data-look="room"] .hm-tz-d{display:none}:root[data-look="room"] .hm-tz-l{grid-template-columns:minmax(0,1fr) auto}}
+@media (max-width:374px){:root[data-look="room"] .hm-acct-host{padding-inline:18px}:root[data-look="room"] .hm-acct .hm-acct-rank{margin-inline:12px}:root[data-look="room"] .hm-acct dd.hm-rank{padding-inline:17px}:root[data-look="room"] .hm-week i{width:17px;height:17px}:root[data-look="room"] .hm-acct>div:not(.hm-acct-rank){grid-template-columns:84px minmax(0,1fr)}}
+@media (max-width:340px){:root[data-look="room"] .hm-week i{width:14px;height:14px}:root[data-look="room"] .hm-acct>div:not(.hm-acct-rank){grid-template-columns:74px minmax(0,1fr)}:root[data-look="room"] .hm-acct dt{white-space:normal;line-height:1.05}}
+/* a short phone: less ceiling, so that the key is on the first screen */
+@media (max-width:999px) and (max-height:700px){:root[data-look="room"] .hm-room-pic{height:clamp(120px,36vh,280px)}}
+@media (max-width:999px) and (max-height:600px) and (orientation:portrait){:root[data-look="room"] .hm-room[data-mode="new"] .hm-room-pic{height:calc(60vh - 164px)}}
+@media (max-width:343px){:root[data-look="room"] .hm-room[data-mode="new"] .hm-call-p{font-size:16px}}
+/* a tablet: the slip keeps its size, the numbers stand two by two */
+@media (min-width:601px) and (max-width:999px){
+  :root[data-look="room"] .hm-call.rm-slip,:root[data-look="room"] .hm-call.rm-slip.is-calling{--ph:196px;max-width:600px;padding:22px 26px 26px}
+  :root[data-look="room"] .hm-call.rm-note{max-width:520px}
+  :root[data-look="room"] .hm-phone{top:-62px}
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-slip{width:auto}
+  :root[data-look="room"] .hm-acct-host{padding:28px 40px}
+  :root[data-look="room"] .hm-acct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px 34px}
+  :root[data-look="room"] .hm-acct .hm-acct-rank{margin:0}
+  :root[data-look="room"] .hm-teasers{gap:30px;align-items:start}
+  :root[data-look="room"] .hm-shelf{margin-inline:0}
+}
+
+/* a phone on its side: only a strip of the room, so that the key is on the first screen */
+@media (max-width:999px) and (max-height:460px){
+  :root[data-look="room"] .hm-room-pic{height:88px}
+  :root[data-look="room"] .hm-call.rm-slip,:root[data-look="room"] .hm-call.rm-slip.is-calling{--ph:150px;margin-top:-50px;padding-block:16px 18px}
+  :root[data-look="room"] .hm-phone{top:-36px}
+  :root[data-look="room"] .hm-call .hm-cta{margin-top:10px}
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;align-items:center;padding-top:14px}
+  :root[data-look="room"] .hm-room[data-mode="new"] :is(h1,.hm-call-p){grid-column:1}
+  :root[data-look="room"] .hm-room[data-mode="new"] :is(.hm-cta,.hm-again){grid-column:2;justify-self:start}
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-cta{grid-row:1}
+  :root[data-look="room"] .hm-room[data-mode="new"] h1{font-size:46px}
+}
+
+/* ---------- 9. Forced colours ---------- */
+@media (forced-colors:active){
+  :root[data-look="room"] .hm-acct-host{border:1px solid CanvasText}
+  :root[data-look="room"] :is(.hm-case,.hm-week,.hm-shelf,.hm-phone,.hm-tz-p .rm-tape),:root[data-look="room"] .hm-acct-host::before,:root[data-look="room"] :is(.hm-call,.hm-tz-p)::before{display:none}
+  :root[data-look="room"] .hm-call:is(.rm-slip,.rm-note),:root[data-look="room"] .hm-tz-p,:root[data-look="room"] .hm-acct dd.hm-rank,:root[data-look="room"] :is(.boot,.st-box){border:1px solid CanvasText;border-image:none;background:Canvas}
+  :root[data-look="room"] .hm-room[data-mode="new"] .hm-call{padding:18px 22px;background:Canvas}
+  :root[data-look="room"] .hm-tz-p .hm-tz-l{background:none}
+  :root[data-look="room"] .hm-acct-due a.plain,:root[data-look="room"] .st-skip{border:1px solid ButtonText;border-image:none;background:Canvas}
+  :root[data-look="room"] .hm-win{border:1px solid CanvasText;border-image:none;background:Canvas;color:CanvasText}
+  :root[data-look="room"] .hm-dots svg{color:CanvasText}
+}

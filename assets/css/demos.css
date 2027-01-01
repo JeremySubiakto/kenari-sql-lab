@@ -1,8 +1,6 @@
 /* Interactive pictures inside lesson text.
-   A demo is a small tray on the lesson's ground. On it, the dark slab holds what you write and the paper
-   holds what came back, the same as the rest of the product. Canary and violet stay out, because Run and
-   the stamp own them. Amber marks the number or row that went wrong. Every state reserves its space,
-   so pressing a control never moves the lesson text. All sizes work from 300px wide. */
+   A demo is a card with the query, what came back, and a sentence about it. Amber marks the number or row that went wrong.
+   Every state reserves its space, so pressing a control never moves the lesson text. All sizes work from 252px wide. */
 
 .demo{container:demo/inline-size;width:100%;--d-mark:color-mix(in srgb,var(--paper-under) 52%,transparent);--d-mark-2:color-mix(in srgb,var(--paper-under) 100%,transparent);position:relative;display:flex;flex-direction:column;gap:10px;margin:0;padding:12px;max-width:680px;min-width:0;background:var(--ticket);border-radius:5px;box-shadow:inset 0 0 0 1px var(--ticket-hair);font-size:15.5px;line-height:1.45}
 
@@ -31,11 +29,12 @@
   .demo .demo-seg button,.demo .demo-key{min-height:44px}
 }
 
-/* ---------- The slab: what you write ---------- */
+/* ---------- The query ---------- */
 .demo-sql{display:grid;min-width:0;background:var(--mc);color:var(--mc-text);border-radius:4px;box-shadow:0 0 0 1px var(--mc-hair),0 1px 0 1px var(--mc-edge)}
-.demo-sql pre{grid-area:1/1;min-width:0;margin:0;padding:8px 0;font:400 13px/1.55 var(--f-mono);visibility:hidden;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--mc-hair) transparent}
+.demo-sql pre{grid-area:1/1;min-width:0;margin:0;padding:8px 0;font:400 13px/1.55 var(--f-mono);visibility:hidden}
 .demo-sql pre.shown{visibility:visible}
-.dl{display:block;width:max-content;min-width:100%;min-height:1.55em;padding:0 12px;white-space:pre}
+/* a line too long for a narrow demo goes on below, set in, as in the examples. --in: the spaces at its start. */
+.dl{display:block;min-height:1.55em;padding:0 4px 0 calc(10px + (var(--in,0) + 4)*1ch);text-indent:-4ch;white-space:pre-wrap;overflow-wrap:anywhere}
 .dl.on{background:var(--mc-3);box-shadow:inset 2px 0 0 var(--sx-kw)}
 .dl.off{opacity:.62}
 
@@ -90,9 +89,10 @@
 .an-pair[aria-pressed="true"]{background:var(--cta-bg);color:var(--cta-ink);box-shadow:none}
 .an-pair[aria-pressed="true"] b,.an-pair[aria-pressed="true"] span::after{color:var(--cta-ink)}
 .an-pair:focus-visible{outline-offset:2px}
-@container demo (max-width:419px){
-  .an-t .c0,.an-t .c3{display:none}
-}
+/* as many of the four columns as fit: first the ID goes, then the region */
+@container demo (max-width:520px){.an-t .c0{display:none}}
+@container demo (max-width:419px){.an-t :is(td,th):not(.rn){padding:0 4px}}
+@container demo (max-width:387px){.an-t .c3{display:none}}
 @container demo (min-width:600px){
   .an-map{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
@@ -151,6 +151,8 @@
   .jn-t th,.jn-t td{padding:0 6px}
   .jn-t .jn-note{padding-left:0}
   .jn-trap .jn-note{display:none}
+  .jn-c2{width:38%}
+  .jn-c3{width:20%}
   .jn-trap .jn-c0{width:24%}
   .jn-trap .jn-c1,.jn-trap .jn-c2{width:38%}
 }
@@ -208,7 +210,7 @@
 .wn-stage[data-mode="group"] .wn-body .wn-c3{font-weight:600}
 .wn-tag{position:absolute;right:0;top:0;padding:3px 7px 4px;background:var(--paper-ink);color:var(--paper);font:600 12px/1.1 var(--f-mono);border-bottom-left-radius:1px;opacity:0;transition:opacity .25s ease}
 .wn-stage[data-mode="over"] .wn-tag{opacity:1}
-.wn-big{display:inline-flex;align-items:center;gap:7px;font:500 13.5px/1 var(--f-mono)}
+.wn-big{display:inline-flex;align-items:center;gap:7px;font:500 14px/1 var(--f-mono)}
 
 /* ---------- transaction ---------- */
 .tx-top{display:flex;align-items:center;min-height:32px;padding:4px 10px;border-bottom:1px solid var(--paper-rule)}
@@ -257,34 +259,40 @@
 .ix-word{font-size:12.5px}
 .ix-ctl .demo-key{flex:1 1 0;padding:0 10px}
 
-/* ---------- Wider trays can sit the slab beside the sheet's width ---------- */
+/* ---------- Where there is room, the query stands beside the result ---------- */
 @container demo (min-width:520px){
   .demo-sql pre{font-size:13.5px}
   .d-t{font-size:13.5px}
 }
 
-/* ---------- The smallest phones, 320px wide ---------- */
-@container demo (max-width:300px){
-  .demo-sql pre{font-size:12.5px}
-  .dl{padding:0 8px}
+/* ---------- Phones narrower than 390px ---------- */
+@container demo (max-width:319px){
+  .dl{padding-right:2px;padding-left:calc(8px + (var(--in,0) + 4)*1ch);letter-spacing:-.03em}
   .d-t th,.d-t td,.jn-t th,.jn-t td,.an-t td,.an-t th{padding:0 5px}
-  .jn-link{--jn-cols:62px 24px minmax(0,1fr);padding-inline:8px}
+  .jn-link{--jn-cols:62px 26px minmax(0,1fr);padding-inline:8px}
   .jn-chip{padding:0 6px}
-  .jn-name{font-size:12px}
   .jn-sheet .d-foot{min-height:52px;align-content:center}
-  .or-line{grid-template-columns:18px minmax(0,1fr);column-gap:5px;padding:0 5px}
-  .or-n{width:18px;height:20px;font-size:12px}
-  .or-line .or-sql{font-size:12px}
   .jn-t .jn-note{display:none}
   .jn-c0,.jn-c1{width:26%}
   .jn-c2{width:48%}
-  .jn-trap .jn-c0{width:22%}
-  .jn-trap .jn-c1,.jn-trap .jn-c2{width:39%}
-  .ix-strip-l{min-height:3.75em}
+  /* why a row goes says more than the kind of activity, which stands in the picture above */
+  .jn-trap :is(th,td):nth-child(2){display:none}
+  .jn-trap .jn-note{display:table-cell}
+  .jn-trap .jn-c0{width:25%}
+  .jn-trap .jn-c2{width:42%}
+  .jn-trap .jn-c3{width:33%}
+  .ix-strip-l{min-height:2.5em}
   .ix-v{min-height:44px}
   .tx-t .tx-flag{display:none}
   .tx-c0,.tx-c1{width:28%}
   .tx-c2{width:44%}
+}
+@container demo (max-width:285px){
+  .an-t .c1{white-space:normal;line-height:1.15}
+  .an-t tbody .c1{padding-block:4px}
+  .an-tag-table{position:absolute}
+  .jn-link{--jn-cols:60px 22px minmax(0,1fr)}
+  .jn-chip{gap:4px}
 }
 
 /* ---------- Reduced motion: every state still arrives, with no travel ---------- */

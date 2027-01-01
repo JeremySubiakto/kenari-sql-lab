@@ -1,0 +1,282 @@
+/* The cheat sheet: a ring binder that lies open on the desk. The picture above it shows the same binder from the chair.
+   Pictures of its own: cs-cover (the rim of the red board) and cs-vinyl (its surface), damp and dry; cs-page (a page on its pile), by day and in lamp
+   light; cs-rail (the steel rail, one ring every 260px).
+   The page is up to 55,000px long, so nothing is drawn where it is covered: the desk stands still behind the binder, the red board is only its rim and
+   the gaps between the pages, and the paper is one flat colour inside its edges. */
+
+/* ---------- The desk, and the lines everything stands on ---------- */
+:root[data-look="room"] .cs{
+  --bi-night:rgba(6,13,12,.49);             /* night over the wood */
+  --bi-cover-dusk:rgba(22,8,2,.30);         /* night over the red board, and the colour of its vinyl */
+  --bi-vinyl:#80352B;
+  --bi-sheet:url(img/cs-page-night.webp);   /* the paper in the light of the lamp, and the colour of its middle */
+  --bi-flat:#E3DAC0;
+  --bi-ink:#1C4F41;                         /* green lettering of the chapters */
+  --bi-edge:max(var(--gutter),calc((100vw - var(--page-w))/2 + var(--gutter)));   /* the cover begins where the title of every page begins */
+  --bi-tab:clamp(142px,11vw,158px);         /* how far the tabs stick out */
+  --bi-text:clamp(58px,4.7vw,68px);         /* from the edge of the paper to the words */
+  --bi-note:clamp(240px,22.5vw,380px);      /* the column of names */
+  --bi-strip:72px;                          /* how high the upper strip of the cover is, with the field in it */
+  --bi-in:14px;                             /* from the upper edge of the strip to the field */
+  --bi-head-room:44px;                      /* the empty upper margin of a page */
+  --bi-row:15px;                            /* air above and below a pattern */
+  --bi-rest:565px;                          /* what stands below the picture: header, strip, chapter and three patterns */
+  display:block;position:relative;isolation:isolate;padding:0}
+:root[data-look="room"][data-rm-dry] .cs{--bi-night:rgba(11,8,5,.5);--bi-vinyl:#913421}
+:root[data-look="room"][data-theme="light"] .cs{--bi-night:rgba(11,8,5,.06);--bi-sheet:url(img/cs-page.webp);--bi-flat:#F0E8D2;--bi-cover-dusk:rgba(22,8,2,0)}
+/* what gets the focus never hides under the strip */
+:root[data-look="room"] .bi-page :is(a,button,summary,pre){scroll-margin-top:var(--bi-strip)}
+/* the desk stands still, as the wall does on other pages, and ends with the page */
+:root[data-look="room"] .bi-desk{position:absolute;z-index:-1;inset:0;pointer-events:none}
+:root[data-look="room"] .bi-desk::before{content:"";display:block;position:sticky;top:0;height:100vh;height:100lvh;max-height:100%;background:linear-gradient(var(--bi-night),var(--bi-night)),var(--rm-desk-top) 50% 0/1400px,#5F371E}
+/* The picture stands on the lower edge of its binder and is cut at the top. It ends softly: below it the same desk goes on. */
+:root[data-look="room"] .cs .tl-head{aspect-ratio:auto;height:max(140px,min(100dvh - var(--bi-rest),35dvh,24.4vw));min-height:0;max-height:none;margin:0;padding:0 var(--gutter) 28px var(--bi-edge);background-color:transparent;background-position:100% calc(100% + 2vw);box-shadow:none;-webkit-mask:linear-gradient(#000 calc(100% - 20px),transparent);mask:linear-gradient(#000 calc(100% - 20px),transparent)}
+:root[data-look="room"] .cs .tl-head>*{max-width:calc(42vw - var(--bi-edge));text-wrap:balance}
+:root[data-look="room"] .cs .page-title{margin:0}
+
+/* ---------- The binder ---------- */
+:root[data-look="room"] .bi-book{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) var(--bi-tab);gap:0;width:auto;margin:0;padding:0 var(--bi-edge) 64px calc(var(--bi-edge) + 28px)}
+:root[data-look="room"] .bi-cover{position:absolute;z-index:-1;inset:0 calc(var(--bi-edge) + var(--bi-tab) - 15px) 42px var(--bi-edge)}
+:root[data-look="room"] .bi-cover::before{content:"";position:absolute;inset:-22px;border:0 solid transparent;border-image:url(img/cs-cover-damp.webp) 170/85px round}
+:root[data-look="room"][data-rm-dry] .bi-cover::before{border-image-source:url(img/cs-cover-dry.webp)}
+:root[data-look="room"] .bi-cover::after{content:"";position:absolute;inset:0;border-radius:11px;background:var(--bi-cover-dusk)}
+/* between two pages one sees the board */
+:root[data-look="room"] .bi-gap{display:block;flex:none;height:26px;margin:0 -6px;background:linear-gradient(var(--bi-cover-dusk),var(--bi-cover-dusk)),url(img/cs-vinyl-damp.webp) 0 0/160px}
+:root[data-look="room"][data-rm-dry] .bi-gap{background-image:linear-gradient(var(--bi-cover-dusk),var(--bi-cover-dusk)),url(img/cs-vinyl-dry.webp)}
+:root[data-look="room"] :is(.bi-page[hidden]+.bi-gap,.bi-gap:not(:has(~.bi-page:not([hidden])))){display:none}
+:root[data-look="room"] .cs-main{grid-area:1/1;position:relative;display:flex;flex-direction:column;max-width:none;padding-top:var(--bi-strip)}
+
+/* a page: paper on ::before, the rail on ::after */
+/* (.cs .bi-page: the materials of base.css weigh more than one class) */
+:root[data-look="room"] .cs .bi-page{--ground:var(--bi-flat)}
+:root[data-look="room"] .bi-page{--bi-from:-13px;--bi-to:-13px;position:relative;z-index:1;isolation:isolate;flex:none;min-height:260px;padding:var(--bi-head-room) 38px 62px var(--bi-text);scroll-margin-top:calc(var(--bi-strip) - var(--bi-head-room) + 4px)}
+:root[data-look="room"] .bi-page::before{content:"";position:absolute;z-index:-1;inset:-20px;pointer-events:none;border:0 solid transparent;border-image:var(--bi-sheet) 140 216 216 140/70px 108px 108px 70px stretch;background:linear-gradient(var(--bi-flat),var(--bi-flat)) 50%/calc(100% - 48px) calc(100% - 48px) no-repeat}
+/* the first one comes out from under the strip */
+:root[data-look="room"] .bi-page:not([hidden]):not(.bi-page:not([hidden])~.bi-page)::before{top:-44px}
+:root[data-look="room"] .bi-page::after{content:"";position:absolute;z-index:-1;top:var(--bi-from);bottom:var(--bi-to);left:-14px;width:60px;pointer-events:none;border:0 solid transparent;border-image:url(img/cs-rail.webp) 80 0 80 120/0 0 0 60px stretch round}
+/* below the last page that is there the rail ends with a rivet and a lever */
+:root[data-look="room"] .cs-main::after{content:"";position:absolute;z-index:2;left:-14px;bottom:-15px;width:60px;height:40px;pointer-events:none;background:url(img/cs-rail.webp) 0 100%/60px 340px no-repeat}
+:root[data-look="room"] .bi-page:not([hidden]):not(:has(~.bi-page:not([hidden]))){--bi-to:25px}
+
+/* ---------- The upper strip of the cover. The search lies on it, a label holder. Both stay at the top, the pages go under them. ---------- */
+:root[data-look="room"] .bi-head{display:contents}
+:root[data-look="room"] .bi-strip{grid-area:1/1;align-self:start;position:sticky;top:calc(var(--topbar-h) - 4px);z-index:2;height:var(--bi-strip);margin:0 -15px 0 -28px;border-radius:11px 11px 0 0;background:linear-gradient(var(--bi-vinyl),var(--bi-vinyl)) 50% 100%/calc(100% - 4px) calc(100% - 2px) no-repeat;pointer-events:none}
+/* the same picture as the cover below it, and the vinyl inside its edge */
+:root[data-look="room"] .bi-strip::before{content:"";position:absolute;inset:-22px -22px 0;padding:40px 40px 0;border:0 solid transparent;border-image:url(img/cs-cover-damp.webp) 170/85px 85px 0 round repeat;background:url(img/cs-vinyl-damp.webp) 0 0/160px content-box}
+:root[data-look="room"][data-rm-dry] .bi-strip::before{border-image-source:url(img/cs-cover-dry.webp);background-image:url(img/cs-vinyl-dry.webp)}
+:root[data-look="room"] .bi-strip::after{content:"";position:absolute;inset:0;border-radius:11px 11px 0 0;background:var(--bi-cover-dusk);box-shadow:0 6px 7px -5px rgba(36,22,4,.7)}
+:root[data-look="room"] .cs-find{grid-area:1/1;align-self:start;position:sticky;top:calc(var(--topbar-h) - 4px + var(--bi-in));z-index:3;width:clamp(300px,30vw,440px);margin:var(--bi-in) 0 0 var(--bi-text);padding:0;background:none}
+:root[data-look="room"] .cs-input{min-height:50px}
+
+/* ---------- Divider tabs at the right edge of the paper. The one you are on lies over the page, the others come out below it. ---------- */
+:root[data-look="room"] .cs-nav{grid-area:1/2;align-self:start;position:sticky;top:calc(var(--topbar-h) + var(--bi-strip) + 14px);z-index:2;display:flex;flex-direction:column;gap:14px;margin:calc(var(--bi-strip) + 18px) 0 0;padding:0;overflow:visible}
+:root[data-look="room"] .cs-nav button{position:relative;isolation:isolate;display:flex;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:0 14px 1px 20px;border:0;border-radius:6px;box-shadow:none;background:none;color:#FFF8E8;font:600 19px/1.1 var(--f-display);letter-spacing:.012em;clip-path:inset(-14px -18px -14px -7px)}
+:root[data-look="room"] .cs-nav button::before{content:"";position:absolute;z-index:-1;inset:-6px -6px -6px -22px;border:0 solid transparent;border-image:url(img/tab-1.webp) 32 fill/16px stretch;background:linear-gradient(#2B5A95,#2B5A95) 50%/calc(100% - 18px) calc(100% - 18px) no-repeat}
+:root[data-look="room"] .cs-nav button:nth-child(2)::before{border-image-source:url(img/tab-2.webp);background-image:linear-gradient(#29707C,#29707C)}
+:root[data-look="room"] .cs-nav button:nth-child(3)::before{border-image-source:url(img/tab-3.webp);background-image:linear-gradient(#2C7054,#2C7054)}
+:root[data-look="room"] .cs-nav button:nth-child(4)::before{border-image-source:url(img/tab-6.webp);background-image:linear-gradient(#684283,#684283)}
+:root[data-look="room"] .cs-nav button::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 -7px;width:17px;background:linear-gradient(90deg,rgba(8,12,8,.5),rgba(8,12,8,0))}
+:root[data-look="room"] .cs-nav button:hover{background:none;color:#FFF}
+@media (hover:hover){:root[data-look="room"] .cs-nav button:not([aria-current],:disabled):hover::before{right:-11px}}
+:root[data-look="room"] .cs-nav button[aria-current]{box-shadow:none;background:none;color:#FFF8E8;clip-path:none}
+:root[data-look="room"] .cs-nav button[aria-current]::before{right:-16px}
+:root[data-look="room"] .cs-nav button[aria-current]::after{content:none}
+:root[data-look="room"] .cs-nav button[aria-current]>span:first-child{text-decoration:none}
+:root[data-look="room"] .cs-nav button:focus-visible{outline:3px solid #FFF6DF;outline-offset:2px;clip-path:none}
+:root[data-look="room"] .cs-nav button:disabled{opacity:1;color:rgba(255,248,232,.72);clip-path:inset(-14px -18px -14px -7px)}
+:root[data-look="room"] .cs-nav button:disabled::before{right:-6px;filter:saturate(.3) brightness(.66)}
+:root[data-look="room"] .cs-nav-n{color:inherit;font:500 17px/1 var(--f-display);font-variant-numeric:tabular-nums}
+
+/* ---------- Print on the page ---------- */
+:root[data-look="room"] .cs-sec>h2{align-items:baseline;gap:12px;color:var(--bi-ink);font-size:34px;line-height:1.08}
+:root[data-look="room"] .cs-n{font:500 21px/1 var(--f-display);color:var(--text-3)}
+:root[data-look="room"] .cs-lead{margin-top:8px;font-size:16.5px;color:var(--text-2)}
+/* a level: a chapter with the back of its binder */
+:root[data-look="room"] .cs-level{margin:0;border:0}
+:root[data-look="room"] .cs-level summary{gap:16px;min-height:64px;margin-top:30px;padding:6px 0 10px;border-bottom:2px solid var(--bi-ink)}
+:root[data-look="room"] .cs-level:not([open]) summary{border-bottom-width:1px}
+:root[data-look="room"] .cs-level-ros{width:48px}
+:root[data-look="room"] .cs-level-t b{color:var(--bi-ink)}
+:root[data-look="room"] .cs-level-t small{font-size:15px;color:var(--text-2)}
+:root[data-look="room"] .cs-level-n{font:500 19px/1 var(--f-display);color:var(--text-2)}
+:root[data-look="room"] .cs-chev{color:var(--bi-ink)}
+/* a pattern: its name, its code, a line. No box around the code: the paper is the box. */
+:root[data-look="room"] .cs-pat{grid-template-columns:var(--bi-note) minmax(0,1fr);gap:8px 24px;padding:var(--bi-row) 0 calc(var(--bi-row) + 1px);border-top:1px solid var(--hair)}
+:root[data-look="room"] .cs-pat:first-child{border-top:0}
+:root[data-look="room"] .cs-pat-note{gap:1px;font-size:17px;font-weight:600;line-height:1.36}
+:root[data-look="room"] .cs-pat-note .plain{font-size:15px;font-weight:400}
+:root[data-look="room"] .cs-pat .codeblock.rm-listing{--sx-com:#55513E;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:start;background:none;box-shadow:none}
+/* The shade at the right edge is only there while a line goes on: at its end the paper slides over it. It keeps 1px off the edge, or a hair of it
+   would show beside the paper at 125%. */
+:root[data-look="room"] .cs-pat .codeblock pre{padding:1px 0;font-size:14.5px;line-height:1.6;background:linear-gradient(270deg,var(--bi-flat) 50%,transparent) 100% 0/38px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(60,42,14,.42),transparent) calc(100% - 1px) 0/14px 100% no-repeat scroll}
+:root[data-look="room"] .cs-pat .cb-copy{position:static;margin-top:-4px;padding:0;font-size:15px}
+:root[data-look="room"] .cs-still{margin-top:26px;padding-top:18px;border-top:2px solid var(--bi-ink);font-size:16.5px}
+:root[data-look="room"] .cs-still .plain{font-size:inherit}
+/* "Copied the query." is a strip of paper, and here it lies on paper: a shade all around it shows its edge */
+:root[data-look="room"][data-route="cheatsheet"] .toast{filter:drop-shadow(0 0 4px rgba(48,32,8,.5))}
+
+/* Excel to SQL */
+:root[data-look="room"] .cs-xl{margin-top:20px;border-top:2px solid var(--bi-ink);column-gap:44px}
+:root[data-look="room"] .cs-xl li{grid-template-columns:minmax(0,4.7fr) 16px minmax(0,6.3fr);min-height:46px;padding:7px 0;font-size:16.5px}
+:root[data-look="room"] .cs-xl-arrow{color:var(--bi-ink)}
+:root[data-look="room"] .cs-xl code,:root[data-look="room"] .cs-dt code{padding:0;background:none;font-size:14.5px;line-height:1.4}
+
+/* glossary: the letter in the margin */
+:root[data-look="room"] .bi-letter{display:grid;grid-template-columns:54px minmax(0,1fr);padding:18px 0 14px;border-top:1px solid var(--hair)}
+:root[data-look="room"] .cs-lead+.bi-letter{margin-top:20px;border-top:2px solid var(--bi-ink)}
+:root[data-look="room"] .bi-letter:not(:has(.cs-gl-i:not([hidden]))){display:none}
+:root[data-look="room"] .bi-letter>b{font:600 40px/.9 var(--f-display);color:var(--bi-ink)}
+:root[data-look="room"] .cs-gl{margin:0;border:0;columns:2;column-gap:40px}
+:root[data-look="room"] .cs-gl-i{padding:0 0 14px;border:0}
+:root[data-look="room"] .cs-gl dt{font-size:17px;font-weight:700}
+:root[data-look="room"] .cs-gl dd{font-size:16.5px;line-height:1.46;color:var(--text-2)}
+:root[data-look="room"] .cs-kol{font-size:15px}
+:root[data-look="room"] .cs-kol th{font-size:14.5px}
+
+/* dialects */
+:root[data-look="room"] .cs-dialect{margin-top:20px}
+:root[data-look="room"] .cs-dt{border-top:2px solid var(--bi-ink);font-size:16px}
+:root[data-look="room"] .cs-dt :is(th,td){padding:10px 8px 10px 12px}
+:root[data-look="room"] .cs-dt :is(th,td):first-child{padding-left:0}
+:root[data-look="room"] .cs-dt thead th{font:600 18px/1.2 var(--f-display);letter-spacing:.01em;color:var(--bi-ink);border-bottom:1px solid var(--hair-2)}
+:root[data-look="room"] .cs-dt tbody th{font-weight:600}
+:root[data-look="room"] .cs-dt code{font-size:14px;overflow-wrap:break-word;color:var(--text-2)}
+:root[data-look="room"] .cs-dt .lab{background:rgba(60,42,14,.075)}
+:root[data-look="room"] .cs-dt td.lab code{color:#5A2F08;font-weight:600}
+/* on a phone the table goes on to the right: a shade at its edge, as beside the code. Below it lies the key More columns. */
+:root[data-look="room"] .cs-dialect .rich-frame.has-more::after{content:"";position:absolute;inset:0 0 42px auto;width:14px;pointer-events:none;background:linear-gradient(270deg,rgba(60,42,14,.34),rgba(60,42,14,0))}
+
+/* ---------- Searching ---------- */
+/* What it finds is marked with a highlighter, as in the binder on the picture. */
+:root[data-look="room"] ::highlight(cs-find){background-color:#F7DA5E;color:#23231F}
+/* how many: the first line of the first page */
+:root[data-look="room"] .cs-found{position:absolute;z-index:2;top:calc(var(--bi-strip) + var(--bi-head-room));left:var(--bi-text);padding:0;font:600 17px/1.3 var(--f-body);color:#42463B}
+:root[data-look="room"] .cs-found:not([hidden])~.bi-page:not([hidden]):not(.bi-page:not([hidden])~.bi-page){padding-top:calc(var(--bi-head-room) + 42px)}
+:root[data-look="room"] .cs-none.bi-page h3{font-size:28px;color:var(--bi-ink)}
+:root[data-look="room"] .cs-none p{margin:10px 0 18px;font-size:17px;color:var(--text-2)}
+/* the first visit */
+:root[data-look="room"] .cs-empty{gap:24px;margin-top:24px;padding:26px 0 10px;border-top:2px solid var(--bi-ink);border-radius:0;box-shadow:none;background:none}
+:root[data-look="room"] .cs-sec .cs-empty h3{font-size:24px;color:var(--bi-ink)}
+:root[data-look="room"] .cs-empty p{margin:8px 0 22px;font-size:17px}
+
+/* ---------- The front edge of the desk. Below it the room goes on. ---------- */
+:root[data-look="room"] .cs{box-shadow:0 9px 13px -5px rgba(0,0,0,.55)}
+:root[data-look="room"] .cs::after{content:"";display:block;height:120px;background:linear-gradient(var(--bi-night),var(--bi-night)),var(--rm-desk) 50% 100%/1600px 260px repeat-x;-webkit-mask:linear-gradient(transparent,#000 70px);mask:linear-gradient(transparent,#000 70px)}
+
+/* ---------- A low window: everything a little closer, so that three patterns stay in view ---------- */
+@media (min-width:1000px) and (max-height:819px){
+  :root[data-look="room"] .cs{--bi-strip:66px;--bi-in:12px;--bi-head-room:22px;--bi-row:12px;--bi-rest:477px}
+  :root[data-look="room"] .cs-input{min-height:46px}
+  :root[data-look="room"] .cs-sec>h2{font-size:30px}
+  :root[data-look="room"] .cs-level summary{min-height:56px;padding:4px 0 8px}
+  :root[data-look="room"] .cs-sec>h2+.cs-level summary{margin-top:12px}
+}
+@media (min-width:1000px) and (max-height:819px) and (pointer:fine){:root[data-look="room"] .cs-pat-note .plain{min-height:24px}}
+
+/* ---------- Below 1000px: the tabs lie on the strip too, and it is as wide as the screen ---------- */
+@media (max-width:999px){
+  :root[data-look="room"] .cs{--bi-l:env(safe-area-inset-left,0px);--bi-r:env(safe-area-inset-right,0px);--bi-edge:0px;--bi-text:36px;--bi-note:250px;--bi-rail:38px;--bi-head-room:26px;--bi-strip:116px}
+  :root[data-look="room"] .cs .tl-head{height:auto;aspect-ratio:4.1;min-height:260px;padding:0 max(16px,var(--bi-r)) 24px max(16px,var(--bi-l));background-position:100% 85%}
+  :root[data-look="room"] .cs .tl-head>*{max-width:42%}
+  :root[data-look="room"] .bi-book{display:block;margin:12px 0 0;padding:0 calc(7px + var(--bi-r)) 34px calc(9px + var(--bi-l))}
+  /* The cover reaches to the edges of the screen. Where a camera takes a strip of it, the pages lie further in and its vinyl shows beside them. */
+  :root[data-look="room"] .bi-cover{inset:0 -6px 14px;background:url(img/cs-vinyl-damp.webp) 0 0/160px repeat-y,url(img/cs-vinyl-damp.webp) 100% 0/160px repeat-y}
+  :root[data-look="room"][data-rm-dry] .bi-cover{background-image:url(img/cs-vinyl-dry.webp),url(img/cs-vinyl-dry.webp)}
+  :root[data-look="room"] .bi-head{display:block;position:sticky;top:calc(var(--topbar-h) + env(safe-area-inset-top,0px));z-index:3;margin:0 calc(-7px - var(--bi-r)) 0 calc(-9px - var(--bi-l));padding:15px var(--bi-r) 0 var(--bi-l)}
+  :root[data-look="room"] .bi-strip{grid-area:auto;align-self:stretch;position:absolute;z-index:-1;inset:0;height:auto;margin:0;overflow:hidden}
+  :root[data-look="room"] .bi-strip::before{inset:-22px -28px 0}
+  :root[data-look="room"] .bi-strip::after{border-radius:0;box-shadow:none}
+  /* the upper margin of the paper: words end below it, not at the very edge */
+  :root[data-look="room"] .bi-head::after{content:"";position:absolute;z-index:-1;left:calc(14px + var(--bi-l));right:calc(14px + var(--bi-r));top:100%;height:8px;background:linear-gradient(90deg,var(--bi-flat) calc(100% - 8px),transparent)}
+  :root[data-look="room"] .cs-find{position:relative;top:0;width:auto;margin:0 10px 8px}
+  :root[data-look="room"] .cs-find-i{left:13px;top:50%}
+  :root[data-look="room"] .cs-input{min-height:46px}
+  :root[data-look="room"] .cs-nav{position:static;flex-direction:row;gap:4px;margin:0 12px 0 14px;border:0;background:none}
+  :root[data-look="room"] .cs-nav button{flex:1 1 auto;flex-direction:column;justify-content:center;gap:2px;width:auto;min-height:46px;padding:4px 4px 3px;font-size:17px;clip-path:inset(-10px -8px 0)}
+  :root[data-look="room"] .cs-nav button::before{inset:-6px -6px -20px}
+  :root[data-look="room"] .cs-nav button::after{inset:auto 0 0;width:auto;height:10px;background:linear-gradient(0deg,rgba(8,12,8,.5),rgba(8,12,8,0))}
+  :root[data-look="room"] .cs-nav button[aria-current]{background:none;box-shadow:none}
+  :root[data-look="room"] .cs-nav button[aria-current]::before{inset:-11px -6px -13px}
+  :root[data-look="room"] .cs-nav button:disabled{clip-path:inset(-10px -8px 0)}
+  :root[data-look="room"] .cs-nav button:disabled::before{inset:-6px -6px -20px}
+  :root[data-look="room"] .cs-nav-n{font-size:14.5px}
+
+  :root[data-look="room"] .cs-main{padding:0}
+  :root[data-look="room"] .cs-main>*{order:0}
+  :root[data-look="room"] .bi-gap{height:22px}
+  :root[data-look="room"] .cs-main::after{left:-9px;width:var(--bi-rail);height:26px;bottom:-9px;background-size:var(--bi-rail) auto}
+  :root[data-look="room"] .bi-page{--bi-from:-11px;--bi-to:-11px;padding:30px 14px 42px var(--bi-text);scroll-margin-top:92px}
+  :root[data-look="room"] .bi-page:not([hidden]):not(:has(~.bi-page:not([hidden]))){--bi-to:17px}
+  :root[data-look="room"] .bi-page::after{left:-9px;width:var(--bi-rail);border-image-width:0 0 0 var(--bi-rail)}
+  :root[data-look="room"] .cs-sec>h2{font-size:28px;gap:4px 10px}
+  :root[data-look="room"] .cs-n{font-size:19px}
+  :root[data-look="room"] .cs-level summary{gap:12px;min-height:60px;margin-top:22px}
+  :root[data-look="room"] .cs-level-ros{width:44px}
+  :root[data-look="room"] .cs-level-n{font-size:17px}
+  :root[data-look="room"] .cs-xl li,:root[data-look="room"] .cs-gl dd{font-size:16px}
+  :root[data-look="room"] .cs-dt,:root[data-look="room"] .cs-dt tbody th{font-size:15px}
+  :root[data-look="room"] .cs-dt code{white-space:nowrap}
+  :root[data-look="room"] .cs-seg.seg{gap:0 6px;padding-inline:0}
+  :root[data-look="room"] .cs-seg.seg button{font:600 16.5px/1 var(--f-display);letter-spacing:0;padding-inline:2px}
+  :root[data-look="room"] .cs-found{top:var(--bi-head-room);font-size:16px}
+  :root[data-look="room"] .cs-empty{flex-direction:row;gap:14px;margin-top:16px;padding:20px 0 0}
+  :root[data-look="room"] .cs-empty-ros{width:52px}
+}
+/* the words begin below the binder on the picture (its lower edge is at 40% of the width) */
+@media (max-width:700px){
+  :root[data-look="room"] .cs .tl-head{aspect-ratio:auto;min-height:calc(42vw + 120px);padding-bottom:22px;background-position:0 0,50% -9.5vw;background-size:auto,100% auto;background-color:#060F12}
+  :root[data-look="room"] .cs .tl-head>*{max-width:none}
+}
+/* one column */
+@media (max-width:759px){
+  :root[data-look="room"] .cs-pat{grid-template-columns:minmax(0,1fr);gap:0;padding:14px 0 15px}
+  :root[data-look="room"] .cs-pat-note .plain{font-size:15.5px}
+  :root[data-look="room"] .cs-pat .codeblock.rm-listing{display:block}
+  :root[data-look="room"] .cs-pat .codeblock pre{padding:0;font-size:14px;line-height:1.55}
+  /* Copy stands in the line of the mission, so the code has the whole width */
+  :root[data-look="room"] .cs-pat .cb-copy{position:absolute;top:-44px;right:0;margin:0;min-height:44px;font-size:15.5px;text-align:right}
+  :root[data-look="room"] .bi-letter{display:block;padding:16px 0 6px}
+  :root[data-look="room"] .bi-letter>b{display:block;margin-bottom:10px;font-size:32px}
+  :root[data-look="room"] .cs-gl{columns:1}
+  :root[data-look="room"] .cs-xl{columns:1}
+  :root[data-look="room"] .cs-xl li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  :root[data-look="room"] .cs-xl-arrow{display:none}
+}
+@media (max-width:380px){
+  :root[data-look="room"] .cs-nav{gap:3px;margin:0 9px 0 11px}
+  :root[data-look="room"] .cs-nav button{font-size:16px;letter-spacing:0;padding-inline:2px}
+  :root[data-look="room"] .cs-seg.seg button{font-size:15.5px}
+}
+@media (max-width:345px){:root[data-look="room"] .cs-seg.seg{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:6px}}
+/* a phone on its side: one row, and the picture is lower */
+@media (min-width:600px) and (max-width:999px) and (max-height:500px){
+  :root[data-look="room"] .cs{--bi-strip:66px}
+  :root[data-look="room"] .bi-page{scroll-margin-top:42px}
+  :root[data-look="room"] .cs .tl-head{aspect-ratio:auto;min-height:176px}
+  :root[data-look="room"] .bi-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}
+  :root[data-look="room"] .cs-find{margin:0 4px 8px 10px}
+}
+
+/* ---------- On paper it is print, black on white. In forced colours the tabs are plain buttons. ---------- */
+@media print{
+  :root[data-look="room"] :is(.bi-desk,.bi-cover,.bi-gap,.bi-head,.cs-found){display:none}
+  :root[data-look="room"] .cs{--bi-text:0px;--bi-ink:#000;box-shadow:none}
+  :root[data-look="room"] .cs .tl-head{height:auto;min-height:0;aspect-ratio:auto;padding:0 0 12px;background:none;-webkit-mask:none;mask:none}
+  :root[data-look="room"] .cs .tl-head>*{max-width:none}
+  :root[data-look="room"] .bi-book,:root[data-look="room"] .cs-main{display:block;padding:0}
+  :root[data-look="room"] .bi-page::before,:root[data-look="room"] :is(.bi-page,.cs-main)::after,:root[data-look="room"] .cs::after{content:none}
+  :root[data-look="room"] .bi-page{padding:16px 0}
+  :root[data-look="room"] :is(.cs-pat,.cs-xl li,.cs-gl-i,.cs-dt tr){break-inside:avoid}
+  :root[data-look="room"] :is(.cs-gl,.cs-xl){columns:auto}
+  :root[data-look="room"] :is(.cs-pat .cb-copy,.cs-chev,.cs-level-ros,.cs-seg){display:none}
+}
+@media (forced-colors:active){
+  :root[data-look="room"] :is(.bi-desk,.bi-cover){display:none}
+  :root[data-look="room"] .bi-strip{border-bottom:1px solid CanvasText;border-radius:0;background:Canvas}
+  :root[data-look="room"] .cs .tl-head{height:auto;aspect-ratio:auto;min-height:0;padding-block:28px 34px;background:none}
+  :root[data-look="room"] .bi-page{border:1px solid CanvasText}
+  :root[data-look="room"] :is(.bi-page,.bi-strip,.cs-nav button)::before,:root[data-look="room"] :is(.bi-page,.bi-strip,.cs-main,.cs-nav button,.bi-head,.cs)::after{content:none}
+  :root[data-look="room"] .cs-nav button{border:1px solid ButtonText;color:ButtonText;clip-path:none}
+  :root[data-look="room"] .cs-nav button[aria-current]{outline:2px solid Highlight;outline-offset:-4px}
+  :root[data-look="room"] .cs-nav button:disabled{color:GrayText;border-color:GrayText}
+}

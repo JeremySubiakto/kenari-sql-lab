@@ -8,9 +8,8 @@
  *
  * The query sits on top and the control sits directly above the paper, so on a phone the result is in view
  * the moment the control is pressed.
- * Every picture follows the product's color jobs: a dark slab holds what you write, paper holds what
- * came back, and the sentence under them says what happened. Amber marks the number that is wrong.
- * Canary and violet stay out, because Run and the stamp own them. All sizes reserve their space up front,
+ * The query is there to read, so it is printed (the glass is only where somebody types). Below it stands what came back, and the
+ * sentence under them says what happened. Amber marks the number that is wrong. All sizes reserve their space up front,
  * so pressing a control never moves the lesson text. Nothing plays until the learner presses something.
  */
 (function () {
@@ -50,9 +49,10 @@
   }
 
   /**
-   * The dark slab that holds the query. variants: {key: [line, ...]}.
+   * The box that holds the query. variants: {key: [line, ...]}.
    * A line is text, or {t: text, on: true} for the line doing the work, or {t, off: true} for one that has not run.
-   * All variants are stacked in one grid cell, so the slab keeps the height of the tallest.
+   * All variants are stacked in one grid cell, so the box keeps the height of the tallest.
+   * Spaces at the start of a line become --in, so a line that goes on below is set in as well. A long name may break after its dot.
    */
   function slab(variants) {
     const box = el('div', { class: 'demo-sql' });
@@ -61,7 +61,8 @@
       const html = lines.map((ln) => {
         const line = typeof ln === 'string' ? { t: ln } : ln;
         const cls = 'dl' + (line.on ? ' on' : '') + (line.off ? ' off' : '');
-        return '<span class="' + cls + '">' + (line.t ? (line.raw ? line.t : hl(line.t)) : NOTHING) + '</span>';
+        const text = line.t.trimStart();
+        return '<span class="' + cls + '" style="--in:' + (line.t.length - text.length) + '">' + (text ? hl(text).replace(/\.(?=\w|<\/)/g, '.<wbr>') : NOTHING) + '</span>';
       }).join('');
       const pre = el('pre', { html });
       pres.set(key, pre);
@@ -164,7 +165,7 @@
         pairBtns.set(key, b);
         return b;
       }));
-    root.append(sheet, map, read);
+    root.append(map, sheet, read);
     show('both');
     host.append(root);
   }
@@ -203,7 +204,6 @@
       lines.forEach((ln, i) => {
         const at = place(ln, i);
         nodes[i].style.setProperty('--i', at);
-        nodes[i].style.setProperty('--d', Math.abs(ln.run - i));
         nodes[i].n.textContent = at + 1;
       });
       const inOrder = mode === 'run' ? lines.slice().sort((a, b) => a.run - b.run) : lines;
@@ -225,7 +225,7 @@
       : shell(kind, kind === 'join' ? 'JOIN pairs the rows' : 'LEFT JOIN keeps every loan',
         'Three loans and three activities. L1 has two activities, and L2 has none.');
     const fromLine = short ? 'FROM loans l' : 'FROM loans';
-    const on = short ? ['  ON a.loan_id = l.loan_id'] : ['  ON loans.loan_id =', '     collection_activities.loan_id'];
+    const on = short ? ['  ON a.loan_id = l.loan_id'] : ['  ON loans.loan_id =', '    collection_activities.loan_id'];
     const target = short ? 'collection_activities a' : 'collection_activities';
 
     const modes = trap
@@ -373,7 +373,7 @@
       return el('div', { class: 'gp-total', style: { '--col': i } },
         el('span', { class: 'gp-total-n', text: rowsWord(n) }),
         el('span', { class: 'gp-total-l', text: 'total' }),
-        el('span', { class: 'gp-total-v', html: K.UI.dm(String(total(p)), { p: 4 }) }));
+        el('span', { class: 'gp-total-v', html: K.UI.num(String(total(p)), { p: 4 }) }));
     });
     const stage = el('div', { class: 'gp-stage', role: 'img', dataset: { step: 0 } }, rawHead, pileHeads, chips, totals);
     const count = el('span', { class: 'd-count' });
@@ -451,7 +451,7 @@
     });
     let cancel = null;
     function setTotal(n, wrong) {
-      big.innerHTML = '<span class="fo-rp">Rp</span>' + K.UI.dm(String(n), { p: 5, sw: 0.95 }) + '<span class="fo-mil">million</span>';
+      big.innerHTML = '<span class="fo-rp">Rp</span>' + K.UI.num(String(n), { p: 5 }) + '<span class="fo-mil">million</span>';
       big.classList.toggle('wrong', !!wrong);
     }
     function paint(mode) {
@@ -522,7 +522,7 @@
         r.classList.toggle('merged', g && (i === 1 || i === 3));
         if (totals[i] != null) r.tot.textContent = totals[i];
       });
-      big.innerHTML = K.UI.dm(g ? '2' : '4', { p: 3 }) + '<span class="wn-big-l">rows</span>';
+      big.innerHTML = K.UI.num(g ? '2' : '4', { p: 3 }) + '<span class="wn-big-l">rows</span>';
       note.textContent = g ? 'Loan detail gone' : 'Every loan still here';
       stage.setAttribute('aria-label', g
         ? 'Two result rows: KPR total 80, and KTA total 20.'
@@ -641,7 +641,7 @@
       scan: '<code>SCAN</code>: the database reads all ' + PAYMENTS + ' rows, because a match could be anywhere, and another could follow it.',
       search: '<code>SEARCH</code>: the index is sorted, so the database goes straight to loan 102 and reads its ' + LOAN_102_ROWS + ' rows. Your query stays the same.'
     });
-    const setCount = (s, n) => { s.value.innerHTML = K.UI.dm(String(n), { p: 3 }) + '<span class="ix-unit">rows read</span>'; };
+    const setCount = (s, n) => { s.value.innerHTML = K.UI.num(String(n), { p: 3 }) + '<span class="ix-unit">rows read</span>'; };
     let cancel = null;
     function clear() {
       if (cancel) { cancel(); cancel = null; }

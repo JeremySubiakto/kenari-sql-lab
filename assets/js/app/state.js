@@ -234,7 +234,7 @@
       }
       commit();
       const n = doneCount();
-      return { ok: true, message: `Restored your progress: ${n} ${n === 1 ? 'mission' : 'missions'} cleared.` };
+      return { ok: true, message: `Restored your progress: ${n} ${n === 1 ? 'mission' : 'missions'} done.` };
     },
     reset() {
       data = blank();

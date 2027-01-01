@@ -1,0 +1,469 @@
+/* The room, for every page: how wall, floor, header, keys, paper, computer and signs look. The pictures are in img/.
+   Sections: 1 names, 2 materials, 3 type, 4 ground, 5 header, 6 tab bar, 7 keys and links, 8 paper, 9 the computer,
+   10 the caller, 11 signs, dialogs, small slips, 12 fields and tables, 13 stamp and level mark,
+   14 ready parts (rm-), 15 pages: what stands in the room without a file of its own, 16 print, forced colours, reduced motion.
+   Ready parts: .rm-sheet .rm-note .rm-slip .rm-card .rm-fan (paper), .rm-plate (sign), .rm-place (the picture on top of a page),
+   .rm-tape .rm-phone .rm-board .rm-hand. Colours only: .rm-paper.
+   Every rule starts with :root[data-look="room"], so that it wins over the layout in assets/css. */
+
+/* ---------- 1. What only the room has. Colours, shadows, letters and sizes: assets/css/tokens.css. Without data-theme="light" it is night. ---------- */
+:root[data-look="room"]{
+  --rm-ink:#23231F;                /* writing on paper */
+  --rm-pen:#1B2A5C;                /* the blue pen: what people write by hand */
+  --rm-enamel:#DED6C4;
+  --rm-enamel-ink:#123A31;
+  --rm-plastic:#D6BE9D;
+  --rm-plastic-ink:#2A2015;
+  --rm-shade:rgba(4,24,26,.55);    /* night over a wall picture */
+  --rm-dim:.58;                    /* night over a cut-out (pipe, floor, desk): filter:brightness() */
+  --rm-lamp:radial-gradient(1200px 820px at 50% 14%,rgba(255,186,104,.15),rgba(255,186,104,0) 100%);
+  --rm-wall:url(img/wall-green-damp.webp);
+  --rm-wall-dry:url(img/wall-green-dry.webp);
+  --rm-wall-flat:#17674F;          /* the wall as a colour until its picture is there, before light and shade */
+  --rm-cream:url(img/wall-cream-damp.webp);
+  --rm-cream-dry:url(img/wall-cream-dry.webp);
+  --rm-cream-flat:#CCC3A5;
+  --rm-floor:url(img/floor-damp-wide.webp);
+  --rm-desk:url(img/desk-edge.webp);
+  --rm-desk-top:url(img/desk-top.webp);
+  --rm-glass:url(img/glass.webp);
+  --rm-frame:url(img/frame-n.webp);          /* the plastic of the computer: at night it is warm from its own screen */
+  --rm-frame-thin:url(img/frame-thin-n.webp);
+  --rm-plastic-flat:#D2A672;                  /* the same plastic as a colour, under a picture */
+  --rm-paper-dim:brightness(.95) saturate(1.06);
+  --rm-place-max:440px;            /* the most height of a picture that opens a page (.rm-place) */
+
+  /* Under every picture in nine pieces lies its own colour, or the wall shines through the joints at 110, 125 and 150% display scale. */
+  --u-key:linear-gradient(#E4D3B0 calc(100% - 9px),#AB8A54 0) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat border-box;
+  --u-key-yellow:linear-gradient(#F7C538 calc(100% - 9px),#C27A02 0) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat border-box;
+  --u-key-dark:linear-gradient(#424237 calc(100% - 9px),#14150F 0) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat border-box;
+}
+/* The same room by day: the sun is on the cream upper wall. */
+:root[data-look="room"][data-theme="light"]{
+  --rm-shade:rgba(222,182,92,.14);  /* the sun on cream: paper has to stand out from it */
+  --rm-dim:1;
+  --rm-lamp:linear-gradient(105deg,rgba(255,244,206,.16),rgba(255,244,206,0) 46%);
+  --rm-wall:url(img/wall-cream-damp.webp);
+  --rm-wall-dry:url(img/wall-cream-dry.webp);
+  --rm-wall-flat:#CCC3A5;
+  --rm-glass:url(img/glass-day.webp);
+  --rm-frame:url(img/frame.webp);
+  --rm-frame-thin:url(img/frame-thin.webp);
+  --rm-plastic-flat:#CDB592;
+  --rm-paper-dim:none;
+}
+/* new paint is lighter: a little more of the same light, so that paper stands out as well as on the old wall */
+:root[data-look="room"][data-theme="light"][data-rm-dry]{--rm-shade:rgba(204,162,72,.18)}
+/* No wall picture before html[data-room] says which one: a dry room never loads the damp walls. */
+:root[data-look="room"]:is(:not([data-room]),.st-wait.st-open){--rm-wall:none;--rm-cream:none}
+/* A first visit (index.html sets st-first and st-wait): until the first picture of the story is there, its colours stand in for it,
+   and the page behind the story waits, so that nothing else takes the line. */
+:root.st-first .st,:root.st-first.st-cover body::after{background:var(--mc) url(data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAADwBQCdASogABIAPtFcpEyoJSOiMBgIAQAaCUAVhmzm69iqnfGU6haZh+ykzHXSQS84FTq/cKLYAAD+9HAWtEizVlp7f9eZGYNrixr9OOgRh1IIOa8ZrtzedUdSpfBr/BjHKP2WX5CnZcMN7DONB5QRSFHYq/yPrc6JFHJWQa7njYNjiOKdFOZsX87xtpg6CBKQ2spTCdip6Tx28G20nuRBrbGF7LyEtgBcns6yFz7h3H3jsDLlIibiL0MmiYAv6BAdEivIUDUo4LYyfox+Ou2dkeLZ259BVjFQMRHuSl8YZQAA) 50% 46%/cover}
+@media (max-aspect-ratio:4/5){:root.st-first .st,:root.st-first.st-cover body::after{background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBACdASoQABgAPtFUo0uoJKMhsAgBABoJQBdmUABgL9F/hYB3NJsqWXWEgAD+8W1PlT2bu9wzUcvPxpZkS7ClGme8ugCJFHt+75w5aavNHr8clOqSBII7T2A5MsQJe3FSL3Oj1qOVPQpYA0DjGr7fCCoTZdjzYU3rQ/YgWkN2CoFp8GNIvcczCQAAAA==)}}
+:root.st-wait.st-open :is(#view,.rm-floor){display:none!important}
+/* Rooms 3 and 4: the water is gone, its marks are still on the tiles. */
+:root[data-look="room"][data-rm-drying]{--rm-floor:url(img/floor-drying-wide.webp)}
+/* Room 5 and up: painted and dry. */
+:root[data-look="room"][data-rm-dry]{
+  --rm-floor:url(img/floor-dry-wide.webp);
+  --rm-desk:url(img/desk-edge-dry.webp);
+  --rm-desk-top:url(img/desk-top-dry.webp);
+}
+
+/* ---------- 2. Materials: inside a material every colour token turns to it, in both themes. ----------
+   On paper: .rm-paper and all ready papers. On the glass: .mc. On enamel: .rm-plate, the menu, dialogs. On the wall: nothing needed. */
+:root[data-look="room"] :is(.rm-paper,.rm-sheet,.rm-note,.rm-slip,.rm-card,.rm-fan,.paper,.pop,.toast,.helpslip,.ticket,.demo,.vband,.tbl-c,.ms-choice,.menu,dialog.modal,dialog.sheet,.rm-plate){
+  --ground:#EFE6C9;--ground-2:rgba(60,42,14,.07);--ground-3:rgba(60,42,14,.05);--ground-4:#F7F1DE;
+  --hair:rgba(50,42,20,.22);--hair-2:rgba(50,42,20,.46);
+  --text:#23231F;--text-2:#42463B;--text-3:#535A49;
+  --verd:#1F6B4C;--focus:#0B3F34;
+  --code-bg:rgba(60,42,14,.11);--code-fg:#5A2F08;
+  --term:#0E4638;--term-line:rgba(14,70,56,.5);
+  --help:#8A3A10;--help-bg:rgba(200,96,20,.17);
+  --cta-bg:#1C4F41;--cta-ink:#F3EBD3;
+  --medal-rest:#5E7A68;
+  color:var(--text)}
+:root[data-look="room"] :is(.rm-plate,.menu,dialog.modal,dialog.sheet){--ground:#DED6C4;--ground-3:#DED6C4;--ground-4:#EAE3D3;--text:#14231F;--text-2:#31403A;--text-3:#44524A}
+:root[data-look="room"] :is(.mc:not(.rm-listing),.ed-ac,.ed-keybar,dialog.ms-hintsheet){
+  --ground:var(--mc);--ground-2:var(--mc-2);--ground-3:var(--mc-2);--ground-4:var(--mc-3);
+  --hair:var(--mc-hair);--hair-2:rgba(255,190,110,.42);
+  --text:var(--mc-text);--text-2:var(--mc-text-2);--text-3:var(--mc-text-3);
+  --code-bg:var(--mc-code-bg);--code-fg:var(--mc-code-fg);--term:#FFE0A8;--term-line:rgba(255,224,168,.5);
+  --help:var(--help-mark);--help-bg:var(--err-bg);--focus:#FFE0A8;
+  color:var(--text)}
+:root[data-look="room"] :is(.ledger,.ms-sheet,.rm-fan,.vband){--ground:var(--paper);--text:var(--paper-ink);--text-2:var(--paper-ink-2);--text-3:var(--paper-ink-3)}
+
+/* ---------- 3. Type. Titles: the lettering of the sign. Reading: Atkinson. By hand: Kalam. On the computer: Plex Mono. ----------
+   Titles: --t-page, --t-title, --t-sec, --t-card. Reading 18px, text 16.5, small 15, and nothing under 14 (only the keys of the tab bar: 12.5). */
+:root[data-look="room"] :where(h1,h2,h3,h4){font-stretch:100%;letter-spacing:.008em}
+:root[data-look="room"] :where(.page-title,.hm-sec-head h2,.rk-rank){font:600 var(--t-page)/1.04 var(--f-display);letter-spacing:.004em}
+:root[data-look="room"] :where(.ms-head h1,.sp-title,.ab-book h1,.boot-promise){font:600 var(--t-title)/1.08 var(--f-display);letter-spacing:.006em}
+:root[data-look="room"] :where(.cs-sec>h2,.rv-shelf h2,.rv-coming h2,.dlg-h h2,.rv-slip-h h2,.rv-calm h2){font:600 var(--t-sec)/1.12 var(--f-display);letter-spacing:.008em}
+:root[data-look="room"] :where(.vband-title,.helpslip h3,.ms-slip h3,.ms-sheet .vband-title,.cs-empty h3,.cs-none h3,.cs-level-t b,.hm-jl-title,.hm-tz-h b,.demo-title,.hm-slip-t b,.rk-go-b,.hm-acct dd b){font:600 var(--t-card)/1.16 var(--f-display);letter-spacing:.012em}
+:root[data-look="room"] .rm-num{display:inline-block;font:600 calc(var(--h,21px)*1.36)/1 var(--f-display);letter-spacing:.01em;font-variant-numeric:tabular-nums;vertical-align:-.06em}
+.rm-hand{font-family:var(--f-hand,cursive);font-weight:400;line-height:1.35;letter-spacing:0}
+
+/* ---------- 4. The ground: one wall behind the whole site. It stands still, the page moves in front of it. ---------- */
+:root[data-look="room"]{background:var(--ground)}
+:root[data-look="room"] body{background:none}
+:root[data-look="room"] body::before,.rm-wall-dry{content:"";position:fixed;z-index:-2;inset:0 0 auto;height:100lvh;pointer-events:none;background:var(--rm-lamp),linear-gradient(var(--rm-shade),var(--rm-shade)),var(--rm-wall) 50% 0/1400px,var(--rm-wall-flat)}
+:root[data-look="room"][data-rm-painted] body::before{background-image:var(--rm-lamp),linear-gradient(var(--rm-shade),var(--rm-shade)),var(--rm-wall-dry)}
+.rm-wall-dry{z-index:-1;background-image:none;background-color:transparent;opacity:var(--rm-dryness,0);transition:opacity 1.2s ease}
+/* loaded only when the room begins to dry. A visit that starts in the painted room (data-rm-painted) never loads the damp wall. */
+:root[data-look="room"][data-rm-drying]:not([data-rm-painted]) .rm-wall-dry{background-image:var(--rm-lamp),linear-gradient(var(--rm-shade),var(--rm-shade)),var(--rm-wall-dry);background-color:var(--rm-wall-flat)}
+/* The foot of a page: by day the wall turns green again, then the skirting board and the floor. */
+.rm-floor{display:none}
+/* behind the page: a key that is fixed at the foot of the window stays in front of it */
+:root[data-look="room"] .rm-floor{display:block;position:relative;z-index:-1;flex:none;pointer-events:none;margin-top:28px}
+/* a mission and the Scratchpad have none, and no page before it is drawn */
+:root[data-look="room"]:is(:not([data-route]),[data-route="mission"],[data-route="scratchpad"],[data-reviewing]) .rm-floor{display:none}
+:root[data-look="room"] .rm-floor i{display:block;height:300px;filter:brightness(var(--rm-dim));background:#1F5745 50% 0/1920px auto no-repeat}
+:root[data-look="room"] .rm-floor.is-near i{background-image:var(--rm-floor)}
+:root[data-look="room"] .rm-floor::before{content:"";display:none;height:150px;background:url(img/wall-line.webp) 0 0/1600px 40px repeat-x,linear-gradient(transparent 20px,#1A6850 20px),none}
+:root[data-look="room"][data-theme="light"] .rm-floor::before{display:block}
+:root[data-look="room"][data-theme="light"] .rm-floor.is-near::before{background:url(img/wall-line.webp) 0 0/1600px 40px repeat-x,url(img/wall-green-dry.webp) 0 20px/1400px 1400px repeat-x}
+@media (min-width:1921px){:root[data-look="room"] .rm-floor i{height:380px;background-size:2560px auto}}
+@media (max-width:700px){:root[data-look="room"] .rm-floor i{height:150px;background-size:1002px auto}:root[data-look="room"] .rm-floor::before{height:90px}}
+/* a phone on its side: two rows of tiles, or the floor would be all there is to see at the end of a page */
+@media (max-width:999px) and (max-height:500px){:root[data-look="room"] .rm-floor i{height:96px;background-size:1002px auto}:root[data-look="room"] .rm-floor::before{height:60px}}
+
+/* ---------- 5. Header: the cream upper wall, and the pipe along its lower edge. ---------- */
+:root[data-look="room"] .top{gap:4px;border:0;background:linear-gradient(var(--rm-top-shade),var(--rm-top-shade)),var(--rm-cream) 50% 0/1400px,var(--rm-cream-flat);--rm-top-shade:rgba(20,26,17,.72)}
+:root[data-look="room"][data-rm-dry] .top{background-image:linear-gradient(var(--rm-top-shade),var(--rm-top-shade)),var(--rm-cream-dry)}
+:root[data-look="room"][data-theme="light"] .top{--rm-top-shade:var(--rm-shade)}
+:root[data-look="room"] .top::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(100% - 9px);height:28px;pointer-events:none;filter:brightness(var(--rm-dim));background:url(img/pipe.webp) 0 0/800px 28px repeat-x}
+:root[data-look="room"] .brand{margin-right:10px;min-height:46px}
+:root[data-look="room"] .brand-t{display:flex;align-items:center;gap:.3em;height:46px;border:17px solid transparent;border-width:0 17px;border-image:url(img/plate-small.webp) 46 fill/18px stretch;background:linear-gradient(#DED6C4,#DED6C4) 50%/calc(100% - 19px) calc(100% - 19px) no-repeat border-box;color:var(--rm-enamel-ink);font:600 19px/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase}
+:root[data-look="room"] .brand-t :is(b,i){font-weight:inherit;color:inherit}
+:root[data-look="room"] .nav{gap:2px}
+:root[data-look="room"] .nav a{height:44px;padding:0 12px;font-size:16px;color:var(--text);border-radius:3px}
+:root[data-look="room"] .nav a:hover{background:none;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+/* the page you are on: its name stands on a card in a metal label holder */
+:root[data-look="room"] .nav a[aria-current="page"]{color:#1D2925;font-weight:600;text-decoration:none}
+:root[data-look="room"] .nav a[aria-current="page"]::after{left:0;right:0;top:3px;bottom:2px;height:auto;z-index:-1;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 20px) calc(100% - 20px) no-repeat,linear-gradient(#8E856D,#8E856D) 50%/calc(100% - 5px) calc(100% - 5px) no-repeat;border:0 solid transparent;border-image:url(img/label-2x.webp) 60 fill/11px/3px 4px stretch}
+:root[data-look="room"] .nav a[aria-current="page"]{isolation:isolate}
+:root[data-look="room"] .badge{background:#F0E3AC;color:#2A2015;border-radius:2px;font-weight:600;box-shadow:1px 1px 2px rgba(0,0,0,.35)}
+:root[data-look="room"] .saldo{height:44px;line-height:44px;padding:0 6px;margin:0 6px 0 8px;border:0;font-size:16px;color:var(--text)}
+:root[data-look="room"] .saldo-n{padding:0 9px;height:28px;font:600 16px/28px var(--f-mono);color:#FFCB8C;background:#24190E;border-radius:4px;box-shadow:inset 1px 1px 2px #000,0 0 0 2px #B79F7C}
+/* until main.js writes the number, the one that index.html has counted */
+:root[data-look="room"] .saldo-n:empty{counter-reset:done var(--done,0)}
+:root[data-look="room"] .saldo-n:empty::before{content:counter(done)}
+:root[data-look="room"] .iconbtn{width:44px;height:44px;color:var(--text)}
+:root[data-look="room"] .iconbtn:hover{background:var(--code-bg)}
+/* the theme is a light switch: its lever points at the moon or at the sun. Under the picture lie the colours of its knob and its plate. */
+@media (min-width:1000px){
+  :root[data-look="room"] #themeBtn{--sw:url(img/switch-off.webp);position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:58px;margin:0 2px 0 4px;padding:7px 0 0 8px;border-radius:7px;color:#33261A;background:none}
+  :root[data-look="room"][data-theme="light"] #themeBtn{--sw:url(img/switch-on.webp)}
+  :root[data-look="room"] #themeBtn::before{content:"";position:absolute;z-index:-1;left:-3px;top:-1.5px;width:65.5px;height:49px;background:var(--sw) 0 0/100% 100% no-repeat,radial-gradient(circle at 42.5px 23.5px,#2A1B14 11.5px,rgba(42,27,20,0) 12px),linear-gradient(#DCCDB0,#DCCDB0) 6px 5px/52px 37px no-repeat}
+  :root[data-look="room"] #themeBtn:hover::before{filter:brightness(1.05)}
+  :root[data-look="room"] #themeBtn svg{width:14px;height:14px}
+  :root[data-look="room"][data-theme="dark"] #themeBtn .i-sun,:root[data-look="room"][data-theme="light"] #themeBtn .i-moon{opacity:.4}
+}
+:root[data-look="room"] .skip{top:-90px}
+:root[data-look="room"] .skip:focus{top:10px}
+@media (min-width:1000px) and (max-height:760px){:root[data-look="room"] .brand-t{height:42px;font-size:17px}}
+@media (max-width:1180px){:root[data-look="room"] .nav a{padding:0 9px}:root[data-look="room"] .nav a[aria-current="page"]::after{left:-4px;right:-4px}}
+@media (max-width:1080px){:root[data-look="room"] .nav a{padding:0 7px;font-size:15.5px}}
+@media (max-width:999px){
+  :root[data-look="room"] .saldo[aria-current="page"]{box-shadow:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+  :root[data-look="room"] .saldo-n{line-height:28px}
+  :root[data-look="room"] .saldo{margin:0}
+  :root[data-look="room"] .brand{margin-right:auto}
+  :root[data-look="room"] .brand-t{font-size:19px;height:46px}
+}
+
+/* ---------- 6. Tab bar on the phone: a row of the old keyboard. The page you are on is the key that is down. ---------- */
+@media (max-width:999px){
+  :root[data-look="room"] .tabbar{gap:0 7px;padding:4px max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px));border:0;background:linear-gradient(#EBD7B7,#D6BE9D 3px,#CDB592);box-shadow:0 -2px 5px rgba(0,0,0,.35)}
+  :root[data-look="room"][data-theme="dark"] .tabbar{background:linear-gradient(#B99161,#9D784E 3px,#8F6C46)}
+  :root[data-look="room"] .tabbar a{height:52px;gap:2px;padding:0 0 6px;color:#2A2015;font:600 14px/1 var(--f-display);letter-spacing:.01em;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/12px 16px 21px/4px 7px 10px stretch;
+    --u:#E4D3B0;--u-front:#AB8A54;background:linear-gradient(var(--u) calc(100% - 5px),var(--u-front) 0) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat border-box}  /* the front starts below the joint of the picture */
+  :root[data-look="room"] .tabbar a[aria-current="page"]{border-image-source:url(img/key-dark-down.webp);--u:#424237;--u-front:#14150F;padding:3px 0 3px;color:#FFF3DA}
+  :root[data-look="room"] .tabbar a:not([aria-current]){color:#3E3222}
+  :root[data-look="room"] .tabbar svg{width:21px;height:21px}
+  :root[data-look="room"] .tabbar a:not([aria-current]):active{color:#2A2015;border-image-source:url(img/key-down.webp)}
+  :root[data-look="room"] .tabbar a:focus-visible{outline:3px solid #0B3F34;outline-offset:-5px;border-radius:8px}
+  :root[data-look="room"] .tab-badge{top:3px;box-shadow:1px 1px 2px rgba(0,0,0,.4);background:#F7C439}
+}
+/* the longest names have to stay on the top of their key: five of them on one narrow screen */
+@media (max-width:429px){:root[data-look="room"] .tabbar{gap:0 6px;padding-inline:6px}:root[data-look="room"] .tabbar a{font-size:13px;letter-spacing:0}}
+@media (max-width:374px){:root[data-look="room"] .tabbar{gap:0 3px;padding-inline:4px}:root[data-look="room"] .tabbar a{font-size:12.5px;border-image-width:12px 13px 21px;border-image-outset:4px 5px 10px}}
+
+/* ---------- 7. Keys of the old keyboard, quiet buttons, links ---------- */
+:root[data-look="room"] .key{--k:1;box-sizing:border-box;min-height:48px;padding:1px 19px calc(11px*var(--k));border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/calc(20px*var(--k)) calc(26px*var(--k)) calc(35px*var(--k))/calc(7px*var(--k)) calc(12px*var(--k)) calc(16px*var(--k)) stretch;border-radius:calc(9px*var(--k));background:var(--u-key);box-shadow:none;color:#2A2015;font-weight:600;transition:none}
+:root[data-look="room"] .key:is(:hover,:active){box-shadow:none;translate:none}
+@media (hover:hover){:root[data-look="room"] .key:not([disabled],[aria-disabled="true"]):hover{filter:brightness(1.05)}}
+:root[data-look="room"] .key:active,:root[data-look="room"] .key[aria-pressed="true"]{border-image-source:url(img/key-down.webp);padding-top:calc(5px*var(--k));padding-bottom:calc(7px*var(--k))}
+:root[data-look="room"] .key.canary{border-image-source:url(img/key-yellow.webp);background:var(--u-key-yellow);box-shadow:none;color:#2A2015}
+:root[data-look="room"] .key.canary:is(:hover,:active){box-shadow:none;translate:none}
+:root[data-look="room"] .key.canary:active{border-image-source:url(img/key-yellow-down.webp)}
+:root[data-look="room"] :is(.key.danger,.key.rm-dark){border-image-source:url(img/key-dark.webp);background:var(--u-key-dark);box-shadow:none;color:#FFF3DA}
+:root[data-look="room"] :is(.key.danger,.key.rm-dark):active{border-image-source:url(img/key-dark-down.webp)}
+:root[data-look="room"] .key.big{min-height:54px;font-size:17.5px;padding-inline:24px}
+:root[data-look="room"] .key[disabled],:root[data-look="room"] .key[aria-disabled="true"]{opacity:.55;filter:none}
+:root[data-look="room"] .key[disabled]:active{border-image-source:url(img/key.webp);padding-top:1px;padding-bottom:calc(11px*var(--k))}
+:root[data-look="room"] .key.canary[disabled]:active{border-image-source:url(img/key-yellow.webp)}
+:root[data-look="room"] :is(.key,.key.canary):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+:root[data-look="room"] .key .kbd{font-size:14px;opacity:.8;border-left-color:rgba(42,32,21,.35)}
+/* .ghost: an outline as on the enamel sign */
+:root[data-look="room"] .ghost{min-height:44px;border-radius:6px;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--hair-2);font-weight:500}
+:root[data-look="room"] .ghost:hover{box-shadow:inset 0 0 0 1.5px currentColor;background:var(--code-bg)}
+:root[data-look="room"] .mc .ghost{color:var(--mc-text);box-shadow:inset 0 0 0 1.5px rgba(255,190,110,.4)}
+:root[data-look="room"] .mc .ghost:hover{box-shadow:inset 0 0 0 1.5px var(--mc-text-2);background:var(--mc-hover)}
+:root[data-look="room"] :is(button.plain,a.plain){color:var(--term);text-decoration-color:var(--term-line)}
+:root[data-look="room"] :is(.mc button.plain,.mc a.plain){color:#FFE0A8;text-decoration-color:rgba(255,224,168,.5)}
+:root[data-look="room"] .fixbtn{--k:.8;min-height:44px;padding:2px 15px 9px;border:1px solid transparent;border-image:url(img/key-dark.webp) 40 52 70 52 fill/16px 21px 28px/6px 10px 13px stretch;border-radius:7px;background:var(--u-key-dark);box-shadow:none;color:#FFF3DA}
+:root[data-look="room"] .fixbtn:is(:hover,:active){box-shadow:none;translate:none}
+:root[data-look="room"] .fixbtn:active{border-image-source:url(img/key-dark-down.webp);padding-top:5px;padding-bottom:6px}
+:root[data-look="room"] .fixbtn.fixbtn code{background:rgba(255,243,218,.16);color:#FFE0A8}
+:root[data-look="room"] .use-this{background:#F7C439;color:#2A2015}
+:where(:root[data-look="room"]) code{border-radius:3px;font-size:.88em;padding:.1em .36em}
+:root[data-look="room"] :is(.paper,.pop,.helpslip,.toast,.vband-body,.vband-tips) code{background:var(--code-bg);color:var(--code-fg)}
+:root[data-look="room"] .term{text-decoration-color:currentColor;text-decoration-thickness:1.5px}
+:root[data-look="room"] .term:hover{color:inherit;background:var(--code-bg)}
+
+/* ---------- 8. Paper ---------- */
+/* a sheet, and the ready papers: the picture stands on ::before and brings its own shadow */
+:root[data-look="room"] :is(.rm-sheet,.rm-note,.rm-slip,.rm-card,.ab-book,.rv-slip,.hm-tz-p,.demo,.pop,.helpslip,.toast,.ticket){position:relative;isolation:isolate;background:none;border:0;box-shadow:none;border-radius:0}
+:root[data-look="room"] :is(.pop,.toast){position:fixed}
+:root[data-look="room"] :is(.rm-sheet,.rm-note,.rm-slip,.rm-card,.ab-book,.rv-slip,.hm-tz-p,.demo,.ticket)::before,:root[data-look="room"] :is(.pop,.helpslip,.toast)::after{content:"";position:absolute;z-index:-1;border:0 solid transparent;pointer-events:none;filter:var(--rm-paper-dim)}
+:root[data-look="room"] :is(.rm-sheet,.ab-book,.rv-slip)::before{inset:-20px;border-image:url(img/sheet.webp) 140 216 216 140 fill/70px 108px 108px 70px stretch;background:linear-gradient(#EFE6C9,#EFE6C9) 50%/calc(100% - 48px) calc(100% - 48px) no-repeat}
+:root[data-look="room"] .rm-note::before{inset:-24px;border-image:url(img/note.webp) 166 fill/83px stretch;background:linear-gradient(#EFDCA8,#EFDCA8) 50%/calc(100% - 56px) calc(100% - 56px) no-repeat}
+:root[data-look="room"] :is(.rm-slip,.ticket)::before{inset:-20px;border-image:url(img/slip.webp) 60 176 176 116 fill/30px 88px 88px 58px round stretch;background:linear-gradient(#EFE4AC,#EFE4AC) 50%/calc(100% - 48px) calc(100% - 48px) no-repeat}
+:root[data-look="room"] :is(.rm-card,.hm-tz-p,.demo)::before{inset:-17px;border-image:url(img/card.webp) 120 fill/60px stretch;background:linear-gradient(#EDE6CD,#EDE6CD) 50%/calc(100% - 40px) calc(100% - 40px) no-repeat}
+:root[data-look="room"] :is(.pop,.helpslip,.toast)::after{inset:-9px;border-image:url(img/card.webp) 120 fill/30px stretch;background:linear-gradient(#EDE6CD,#EDE6CD) 50%/calc(100% - 24px) calc(100% - 24px) no-repeat}
+:root[data-look="room"] .rm-sheet{padding:32px}
+:root[data-look="room"] .rm-note{padding:32px 22px 22px;--ground:#EFDCA6}
+:root[data-look="room"] .rm-slip{padding:20px 22px;--ground:#EFE4AC}
+:root[data-look="room"] .rm-card{padding:18px 20px;--ground:#EEE6CE}
+@media (max-width:700px){:root[data-look="room"] .rm-sheet{padding:24px 20px}}
+
+/* ----- What came back: green bar printer paper ----- */
+:root[data-look="room"] :is(.ledger,.ms-sheet,.sp-solo,.rm-fan){position:relative;background:var(--paper);box-shadow:var(--shadow-paper)}
+/* .is-fan is set by look.js as soon as there are 620px: then the holes show, and the wall behind shows through them */
+:root[data-look="room"] :is(.ledger,.ms-sheet,.sp-solo,.rm-fan).is-fan{padding-inline:30px;box-shadow:none;background:url(img/fan-left.webp) left top/30px 60px repeat-y,url(img/fan-right.webp) right top/30px 60px repeat-y,linear-gradient(var(--paper),var(--paper)) 30px 0/calc(100% - 60px) 100% no-repeat}
+/* the result lies on other papers: behind its holes it is simply dark, or letters would look through */
+:root[data-look="room"] .ms-sheet.is-fan{background:url(img/fan-left.webp) left top/30px 60px repeat-y,url(img/fan-right.webp) right top/30px 60px repeat-y,linear-gradient(var(--paper),var(--paper)) 30px 0/calc(100% - 60px) 100% no-repeat,linear-gradient(#3B4438,#3B4438) 8px 0/18px 100% no-repeat,linear-gradient(#3B4438,#3B4438) calc(100% - 8px) 0/18px 100% no-repeat}
+:root[data-look="room"] .ms-sheet .ledger,:root[data-look="room"] .ms-sheet .ledger.is-fan{background:none;box-shadow:none;padding-inline:0}
+:root[data-look="room"] :is(.ledger,.rm-fan).is-fan::after{content:"";position:absolute;inset:auto 5px auto;top:100%;height:18px;z-index:1;pointer-events:none;mix-blend-mode:normal;opacity:1;background:url(img/fan-tear.webp) 0 0/600px 18px repeat-x}
+:root[data-look="room"] .ms-sheet .ledger::after{content:none}
+:root[data-look="room"] .ledger .lg tbody tr:nth-child(even){background:var(--paper-band)}
+:root[data-look="room"] .ledger .lg td{border-bottom-color:transparent}
+:root[data-look="room"] .ledger .lg tbody tr:hover td{background:rgba(35,49,43,.09)}
+:root[data-look="room"] .ledger:not(.compact) .lg-wrap{padding:0 6px}
+:root[data-look="room"] .lg-morecols{color:#FFF3DA}
+:root[data-look="room"] .tlink{color:inherit;text-decoration-color:var(--paper-rule-2)}
+:root[data-look="room"] .vband{background:none}
+:root[data-look="room"] .ms-pin{background:none}
+:root[data-look="room"] .validation:not(.stamped){justify-content:center;align-items:center;border-radius:0}
+
+/* ----- Code to read or to copy: printed on paper. The glass is only where somebody types. ----- */
+:root[data-look="room"] .rm-listing{
+  --mc:#EFEAD7;--mc-2:#E6E1CA;--mc-3:rgba(60,42,14,.1);--mc-hair:rgba(50,42,20,.3);--mc-divider:rgba(50,42,20,.17);--mc-edge:transparent;
+  --mc-text:#23231F;--mc-text-2:#3F4438;--mc-text-3:#575D4C;--mc-hover:rgba(60,42,14,.08);--mc-code-bg:rgba(60,42,14,.1);--mc-code-fg:#5A2F08;
+  --sx-kw:#0C4A3B;--sx-id:#23231F;--sx-fn:#7A2E12;--sx-str:#4D5A06;--sx-num:#1C4C80;--sx-com:#625E49;--sx-pun:#565443;
+  --text:#23231F;--text-2:#3F4438;--text-3:#575D4C;--code-bg:rgba(60,42,14,.1);--code-fg:#5A2F08;--term:#0E4638;--term-line:rgba(14,70,56,.5);--hair:rgba(50,42,20,.22);--focus:#0B3F34;
+  background:var(--paper);color:var(--mc-text);border:0;border-radius:2px;box-shadow:var(--shadow-mini)}
+:root[data-look="room"] .rm-listing :is(.t-kw,.t-fn){font-weight:600}
+:root[data-look="room"] .mc.ms-ex-mc.rm-listing{padding:0;border:0;border-image:none;border-radius:2px;background:var(--paper);box-shadow:var(--shadow-mini)}
+/* on a sheet it needs no paper of its own: two thin lines say where the code begins and ends */
+:root[data-look="room"] :is(.rm-sheet,.rm-card,.rm-paper) .rm-listing,:root[data-look="room"] :is(.rm-sheet,.rm-card,.rm-paper) .mc.ms-ex-mc.rm-listing{background:rgba(255,252,240,.42);box-shadow:0 -1px 0 rgba(50,42,20,.34),0 1px 0 rgba(50,42,20,.34);border-radius:0}
+:root[data-look="room"] .rm-listing .cb-copy{background:none;color:#0E4638;text-decoration:underline;text-decoration-color:rgba(14,70,56,.5);text-underline-offset:4px;font-weight:600}
+
+/* ---------- 9. The computer: glass in its plastic frame ---------- */
+:root[data-look="room"] .mc{--f:.46;--chin:calc(84px*var(--f));box-sizing:border-box;border:1px solid transparent;padding:calc(52px*var(--f) - 1px) calc(52px*var(--f) - 1px) calc(var(--chin) - 1px);border-image:var(--rm-frame) 168 168 232/calc(84px*var(--f)) calc(84px*var(--f)) calc(var(--chin)*1.381)/calc(1px*var(--f)) stretch;background:var(--rm-glass) center/cover content-box no-repeat,linear-gradient(var(--mc),var(--mc)) content-box no-repeat,linear-gradient(var(--rm-plastic-flat),var(--rm-plastic-flat)) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat border-box;border-radius:calc(29px*var(--f))/calc(29px*var(--f)) calc(29px*var(--f)) calc(var(--chin)*.345) calc(var(--chin)*.345);box-shadow:0 2px 3px rgba(0,0,0,.4),3px 9px 14px rgba(0,0,0,.32)}
+:root[data-look="room"] .mc.ms-ex-mc{--f:.62;padding:calc(26px*var(--f) - 1px);border-image:var(--rm-frame-thin) 92/calc(46px*var(--f))/calc(1px*var(--f)) stretch;border-radius:calc(20px*var(--f))}
+/* the row of keys stands on the plastic below the glass */
+:root[data-look="room"] .mc:has(>:is(.mc-act,.ms-keys):not([hidden])){--chin:72px;padding-bottom:0}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys){box-sizing:border-box;min-height:71px;padding:9px 6px 12px;border:0;color:var(--rm-plastic-ink)}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) .key:not(.canary){border-image-source:url(img/key-dark.webp);color:#FFF3DA;background:var(--u-key-dark);box-shadow:none}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) .key:not(.canary):hover{box-shadow:none}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) .key:not(.canary):active{border-image-source:url(img/key-dark-down.webp)}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) :is(.ghost,button.plain,a.plain){color:#2A2015;box-shadow:none;background:none;text-decoration:underline;text-decoration-color:rgba(42,32,21,.45);text-underline-offset:4px;padding-inline:10px}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) :is(.ghost,button.plain,a.plain):hover{text-decoration-color:currentColor}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) .ms-enter{color:#2A2015}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) :focus-visible{outline-color:#0B3F34}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) .pips i{box-shadow:inset 0 0 0 1.25px #FFF3DA}
+:root[data-look="room"] .mc>:is(.mc-act,.ms-keys) .pips i.on{background:#FFF3DA}
+:root[data-look="room"] .mc-bar{border-bottom-color:var(--mc-hair);font-size:15px}
+/* one little lamp: green means ready. A word always stands beside it. */
+:root[data-look="room"] .mc-lamp{width:18px;height:18px;margin:0 -2px;border-radius:0;box-shadow:none;animation:none;background:url(img/lamp-green.webp) center/contain no-repeat}
+:root[data-look="room"] .mc-lamp:is([data-state="busy"],[data-state="help"],[data-state="todo"]){background:url(img/lamp-amber.webp) center/contain no-repeat;box-shadow:none;animation:none}
+:root[data-look="room"] .mc :is(.ed,.ms-edbox,.ms-builtbox){background:none}
+:root[data-look="room"] .mc .ed-g{border-bottom-left-radius:10px;font-size:14px}
+:root[data-look="room"] .ed-hl .t-blank.on{animation:none}
+:root[data-look="room"] .t-blank{border-radius:2px}
+:root[data-look="room"] .qd{background:var(--mc);border-radius:5px;box-shadow:inset 1px 1px 3px #000,0 0 0 2px #B79F7C}
+:root[data-look="room"] .qd .lit{filter:none}
+:root[data-look="room"] .dl.on,:root[data-look="room"] .or-line.hot{box-shadow:none}
+
+/* the key bar above the phone's keyboard, and the suggestions */
+:root[data-look="room"] .ed-keybar{background:#1F170E;border-top:0;box-shadow:0 -2px 5px rgba(0,0,0,.4)}
+:root[data-look="room"] .ed-key{padding:0 12px 6px;border:1px solid transparent;border-image:url(img/key-dark.webp) 40 52 70 52 fill/12px 15px 20px/3px 6px 7px stretch;border-radius:6px;background:var(--u-key-dark);box-shadow:none;color:#FFF3DA}
+:root[data-look="room"] .ed-key:active{border-image-source:url(img/key-dark-down.webp);transform:none}
+:root[data-look="room"] .ed-key :is(code,small){color:inherit}
+:root[data-look="room"] .ed-key.ed-key-run,:root[data-look="room"] .ed-key.ed-key-run:active{border-image-source:url(img/key-yellow.webp);background:var(--u-key-yellow);box-shadow:none;color:#2A2015}
+:root[data-look="room"] .ed-ac{border-radius:5px;box-shadow:0 0 0 2px #140D06,0 0 0 3px rgba(214,190,157,.5),var(--shadow-menu)}
+
+/* ---------- 10. The caller: a slip from the message pad, and the red phone ---------- */
+:root[data-look="room"] .ticket{--ground:#EFE4AC;--ground-3:rgba(60,42,14,.06)}
+:root[data-look="room"] .tk-avatar,:root[data-look="room"] .ms-ticket .tk-avatar{width:50px;height:38px;margin:-4px 0 -4px -4px;border-radius:0;box-shadow:none;color:transparent;font-size:0;background:url(img/phone.webp) center/contain no-repeat}
+:root[data-look="room"] .tk-top b{font-weight:700}
+:root[data-look="room"] .tk-stub{border-top-color:var(--ticket-hair)}
+:root[data-look="room"] .tk-closed{color:var(--stamp-paper);background:none;box-shadow:inset 0 0 0 1.5px currentColor;border-radius:1px;font:700 15px/1.1 var(--f-display);letter-spacing:.07em}
+
+/* ---------- 11. Signs, dialogs, small slips ---------- */
+:root[data-look="room"] .rm-plate{border:45px solid transparent;border-image:url(img/plate.webp) 90 fill/45px stretch;background:linear-gradient(#DED6C4,#DED6C4) 50%/calc(100% - 28px) calc(100% - 28px) no-repeat border-box;color:var(--rm-enamel-ink);text-align:center}
+:root[data-look="room"] .rm-plate>*{margin:-8px}
+:root[data-look="room"] .rm-plate.is-green{border-image-source:url(img/plate-green.webp);background-image:linear-gradient(#29604B,#29604B);--text:#F3ECD6;--text-2:#F3ECD6;--text-3:#E6DFC8;color:#F3ECD6}
+
+/* settings, questions: enamel signs */
+:root[data-look="room"] .menu{width:352px;max-height:calc(100dvh - var(--topbar-h) - 12px);padding:0 8px;border:solid transparent;border-width:34px 26px;border-image:url(img/plate.webp) 90 fill/36px stretch;border-radius:0;background:linear-gradient(#DED6C4,#DED6C4) 50%/calc(100% - 24px) calc(100% - 24px) no-repeat border-box;box-shadow:none;top:calc(var(--topbar-h) + env(safe-area-inset-top,0px) + 4px)}
+:root[data-look="room"] dialog.modal{padding:0;border:36px solid transparent;border-image:url(img/plate.webp) 90 fill/42px stretch;border-radius:0;background:linear-gradient(#DED6C4,#DED6C4) 50%/calc(100% - 27px) calc(100% - 27px) no-repeat border-box;box-shadow:none}
+:root[data-look="room"] :is(.dlg-h,.dlg-a){background:var(--ground-3)}
+:root[data-look="room"] dialog.modal .dlg-h{padding:6px 4px 10px 8px}
+:root[data-look="room"] dialog.modal .dlg-b{padding:16px 8px 20px}
+:root[data-look="room"] dialog.modal .dlg-a{padding:14px 8px 12px}
+:root[data-look="room"] .dlg-a .ghost{min-height:48px}
+:root[data-look="room"] dialog.sheet{border:0;border-top:3px solid #28604B;border-radius:12px 12px 0 0;background:var(--rm-enamel);box-shadow:0 -4px 12px rgba(0,0,0,.35)}
+:root[data-look="room"] dialog.term-sheet{background:#EEE6CE;border-top:0}
+:root[data-look="room"] .term-sheet :is(.dlg-h,.dlg-a){background:#EEE6CE;border-color:var(--hair)}
+:root[data-look="room"] dialog.ms-hintsheet{background:var(--mc-2);border-top:6px solid var(--rm-plastic)}
+:root[data-look="room"] :is(.menu,.sheet-group) h3{font:600 17px/1 var(--f-display);letter-spacing:.05em;color:var(--text-2)}
+:root[data-look="room"] .menu-row:hover{color:inherit;background:var(--code-bg)}
+/* a row reaches a little further than its words, so that the frame of the keyboard goes all around them */
+:root[data-look="room"] .menu .menu-row{width:calc(100% + 16px);margin-inline:-8px;padding-inline:10px}
+:root[data-look="room"] .sheet-group:not(.sp-lib *) .menu-row{width:calc(100% + 12px);margin-inline:-6px;padding-inline:8px}
+:root[data-look="room"] .menu-row:focus-visible{outline-offset:-2px;border-radius:3px}
+/* choices of a few: keys side by side, the chosen one is down */
+:root[data-look="room"] .seg{gap:0 8px;padding:3px 5px 9px;border:0;border-radius:0;overflow:visible;background:none}
+:root[data-look="room"] .seg button,:root[data-look="room"] .seg button+button{height:42px;padding:0 6px 7px;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/14px 19px 25px/5px 9px 11px stretch;border-radius:7px;background:var(--u-key);color:#4A3C27;font-weight:500}
+:root[data-look="room"] .seg button:hover{color:#2A2015}
+:root[data-look="room"] .seg button[aria-pressed="true"],:root[data-look="room"] .seg button:active{border-image-source:url(img/key-down.webp);background:var(--u-key);padding:3px 6px 4px;color:#2A2015;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+@media (pointer:coarse){:root[data-look="room"] .seg button,:root[data-look="room"] .seg button+button{height:48px}}
+/* pop-up, toast, help: an index card */
+:root[data-look="room"] .toast{border-radius:3px}
+:root[data-look="room"] .toast::after{content:none}
+:root[data-look="room"] .toast a{color:inherit}
+
+/* ---------- 12. Fields and tables ---------- */
+:root[data-look="room"] :is(.sp-input,.cs-input){min-height:48px;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 28px) calc(100% - 28px) no-repeat border-box,linear-gradient(#8E856D,#8E856D) 50%/calc(100% - 13px) calc(100% - 13px) no-repeat border-box;color:#1D2925;border:8px solid transparent;border-image:url(img/label-2x.webp) 60 fill/12px stretch;border-radius:0;--text-3:#4B544C}
+:root[data-look="room"] .sp-input{padding:0 10px}
+:root[data-look="room"] .cs-input{padding:0 10px 0 38px}
+:root[data-look="room"] :is(.sp-input,.cs-input)::placeholder{color:#4B544C}
+:root[data-look="room"] .cs-find-i{color:#31403A;z-index:1}
+:root[data-look="room"] :is(.sp-input,.cs-input):focus-visible{outline:2px solid #FFF6DF;outline-offset:-3px;border-radius:5px;box-shadow:0 0 0 1px #0B2C24}
+:root[data-look="room"] .rich table.plain th{font-weight:700}
+
+/* ---------- 13. The stamp for a finished mission, the mark of a level ---------- */
+.rm-stamp{position:relative;display:grid;place-items:center;align-content:center;gap:.04em;width:100%;aspect-ratio:2;container-type:inline-size;background:url(img/stamp-ink.webp) 0 0/100% 100% no-repeat;color:#2F2A6C}
+.rm-stamp>span{grid-area:1/1;display:grid;place-items:center;align-content:center;width:100%;height:100%;-webkit-mask:url(img/stamp-mask.webp) 0 0/100% 100%;mask:url(img/stamp-mask.webp) 0 0/100% 100%}
+.rm-stamp b{font:700 30cqw/.9 var(--f-display);letter-spacing:.05em;white-space:nowrap}
+.rm-stamp small{margin-top:.12em;font:600 max(14px,10.4cqw)/1 var(--f-display);letter-spacing:.06em;white-space:nowrap}
+:root[data-look="room"] .stamp-fx.settled .rm-stamp{opacity:.94;transition:opacity 1.1s ease}
+/* a level: the back of its binder, close up. Clean when the level is finished, damp before. */
+.rm-lv{position:relative;display:block;width:var(--s,96px);aspect-ratio:1;overflow:hidden;border-radius:3px;background:var(--b) 50% 17.5%/118% auto no-repeat;box-shadow:1px 2px 3px rgba(0,0,0,.4);container-type:inline-size}
+.rm-lv b{position:absolute;left:21%;right:21%;top:38%;bottom:0;display:grid;place-items:center;font:700 46cqw/1 var(--f-display,sans-serif);color:#1D2925}
+.rm-lv svg{position:absolute;right:2%;bottom:2%;width:34%;height:34%;color:#F3EBD3;background:#1F6B4C;border-radius:3px;padding:5%}
+
+/* ---------- 14. Ready parts ---------- */
+/* the picture that opens a page: <header class="rm-place is-binder"><h1>…</h1><p>…</p></header>. Words are light in both themes. */
+:root[data-look="room"] .rm-place{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;width:100%;aspect-ratio:4.1;min-height:min(260px,var(--rm-place-max));max-height:var(--rm-place-max);padding:0 max(var(--gutter),calc((100vw - var(--page-w))/2 + var(--gutter))) 34px;background:#0A1C1A var(--rm-place) 100% var(--rm-place-y,50%)/cover no-repeat;--text:#F4EBD6;--text-2:#EDE4CC;--text-3:#E2DAC0;--hair:rgba(244,235,214,.3);--hair-2:rgba(244,235,214,.5);--focus:#FFF6DF;color:#F4EBD6;box-shadow:0 3px 5px rgba(2,12,8,.4)}
+:root[data-look="room"] .rm-place>*{max-width:38%}
+:root[data-look="room"] .rm-place :is(h1,h2){font:600 var(--t-page)/1.04 var(--f-display);letter-spacing:.004em;color:inherit}
+:root[data-look="room"] .rm-place p{font-size:17px;line-height:1.45;color:inherit}
+@media (max-width:999px){:root[data-look="room"] .rm-place>*{max-width:44%}}
+@media (max-width:700px){
+  :root[data-look="room"] .rm-place{aspect-ratio:27/19;min-height:0;max-height:none;padding:0 16px 16px;background:linear-gradient(rgb(3 16 15/0) 46%,rgb(3 16 15/.74) 80%),#0A1C1A var(--rm-place-tall) 50% 0/cover no-repeat}
+  :root[data-look="room"] .rm-place>*{max-width:none}
+}
+:root[data-look="room"] .rm-place.is-binder{--rm-place:url(img/place-binder-damp.webp);--rm-place-tall:url(img/place-binder-damp-tall.webp);--rm-place-y:85%}
+:root[data-look="room"] .rm-place.is-sign{--rm-place:url(img/place-sign-damp.webp);--rm-place-tall:url(img/place-sign-damp-tall.webp);--rm-place-y:30%}
+:root[data-look="room"][data-rm-dry] .rm-place.is-binder{--rm-place:url(img/place-binder-dry.webp);--rm-place-tall:url(img/place-binder-dry-tall.webp)}
+:root[data-look="room"][data-rm-dry] .rm-place.is-sign{--rm-place:url(img/place-sign-dry.webp);--rm-place-tall:url(img/place-sign-dry-tall.webp)}
+/* the plant comes back in room 7 */
+:root[data-look="room"]:is([data-room="5"],[data-room="6"]) .rm-place.is-sign{--rm-place:url(img/place-sign-withered.webp);--rm-place-tall:url(img/place-sign-withered-tall.webp)}
+:root[data-look="room"] .rm-tape{position:absolute;width:120px;height:45px;background:url(img/tape-a.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+:root[data-look="room"] .rm-phone{display:block;width:var(--w,200px);aspect-ratio:840/640;background:url(img/phone.webp) center/contain no-repeat;pointer-events:none}
+:root[data-look="room"] .rm-phone.is-ringing{background-image:url(img/phone-ring.webp)}
+/* the front edge of a steel shelf, what stands on it goes .02 of its width lower than the upper edge */
+:root[data-look="room"] .rm-board{height:var(--h,34px);background:url(img/board.webp) 0 0/auto 100% repeat-x;filter:brightness(calc(.45 + var(--rm-dim)*.55));pointer-events:none}
+
+/* ---------- 15. Pages: only so much that they stand in the room. Everything here may be overruled by the page's own file. ---------- */
+:root[data-look="room"] :is(.st-box,.hm-call){--mc-text:#F6EDD6;--mc-text-2:#E6DCC0;--focus:#FFF6DF;background:rgba(14,26,21,.92);box-shadow:var(--shadow-slip);color:var(--mc-text)}
+:root[data-look="room"] .rk-go{min-height:72px}
+:root[data-look="room"] .st-text{font:500 clamp(24px,2.1vw,32px)/1.24 var(--f-display);letter-spacing:.012em}
+:root[data-look="room"] .hm-call h1{font:600 clamp(36px,3.4vw,50px)/1.04 var(--f-display);letter-spacing:.004em}
+:root[data-look="room"] .hm-call h1.is-call{font-size:clamp(27px,2.3vw,34px);line-height:1.14}
+/* the big way on is the big yellow key */
+:root[data-look="room"] .hm-slip.canary,:root[data-look="room"] .hm-slip.canary:hover{padding:1px 6px 12px;border:1px solid transparent;border-image:url(img/key-yellow.webp) 40 52 70 52 fill/20px 26px 35px/7px 12px 16px stretch;border-radius:9px;background:var(--u-key-yellow);box-shadow:none;translate:none}
+:root[data-look="room"] .hm-slip.canary:active{border-image-source:url(img/key-yellow-down.webp);padding:5px 6px 8px;translate:none}
+:root[data-look="room"] .hm-slip.canary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+:root[data-look="room"] :is(.cs-level-ros,.cs-empty-ros) .rm-lv{width:100%}
+:root[data-look="room"] .cs-empty-ros{width:76px}
+
+/* the bars that stay while the page moves carry the colour of the wall */
+:root[data-look="room"] .rv-start-act{background:var(--ground)}
+/* the mission: one wall behind both halves */
+:root[data-look="room"] :is(.ms,.ms-do,.is-review .ms-do){--ms-bg:transparent;background:none;border-left:0}
+:root[data-look="room"] .ms-ticket.has-stub{-webkit-mask-image:none;mask-image:none}
+:root[data-look="room"] .ms-tray.has-slip{bottom:0}
+:root[data-look="room"] .ms-tray.has-slip::after,:root[data-look="room"] .ms-slip::before{display:none}
+:root[data-look="room"] .ticket:not(.has-stub)::before{inset:-10px;border-width:0;border-image:url(img/slip.webp) 60 176 176 116 fill/15px 44px 44px 29px round stretch;background-size:calc(100% - 25px) calc(100% - 25px)}
+
+:root[data-look="room"] .ms-upper-in{padding-top:26px}
+:root[data-look="room"] .ms-learn-in{padding-top:22px}
+:root[data-look="room"] .ms-tip{border-radius:3px}
+:root[data-look="room"] .is-quiz:not(.is-passed) .ms-mc{--chin:24px;padding-bottom:23px}
+@media (max-width:999px){
+  /* a full width screen keeps its letters: a thin rim, and no room for keys below */
+  :root[data-look="room"] .mc,:root[data-look="room"] .mc:has(>:is(.mc-act,.ms-keys):not([hidden])){--f:.5;padding:calc(26px*var(--f) - 1px);border-image:var(--rm-frame-thin) 92/calc(46px*var(--f))/calc(1px*var(--f)) stretch;border-radius:calc(20px*var(--f))}
+  :root[data-look="room"] :is(.ms-mc,.sp-console){--ground:var(--mc)}
+  :root[data-look="room"] .ms-ticket,:root[data-look="room"] .ms-ticket.has-stub{background:none}
+  :root[data-look="room"] .ms-ticket::before{content:none}
+  :root[data-look="room"] .ms:not(.is-quiz):not([data-type="order"]) .ms-upper,:root[data-look="room"] :is(.ms.is-quiz .ms-q,.ms[data-type="order"] .ms-ticket){--ground:#EFE4AC;background-color:#EFE4AC}
+  :root[data-look="room"] .ms-do.req-open .ms-upper{background-color:#EFE4AC}
+  :root[data-look="room"] .ms-req-more{color:#0E4638}
+  :root[data-look="room"] .ms-upper-in{padding-top:0}
+  :root[data-look="room"] .is-quiz .ms-upper-in{padding-top:14px}
+  :root[data-look="room"] .ms.is-quiz .ms-q{padding:14px 16px}
+  :root[data-look="room"] .ms-chip{min-height:46px;padding-bottom:9px;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/17px 22px 29px/6px 10px 13px stretch;border-radius:8px;background:var(--u-key);box-shadow:none;color:#2A2015}
+  :root[data-look="room"] .ms-chip-i{color:inherit}
+  :root[data-look="room"] .ms-keys{--focus:#0B3F34}
+  :root[data-look="room"] .ms-keys .key:not(.canary){background:var(--u-key-dark);box-shadow:none;border-image-source:url(img/key-dark.webp);color:#FFF3DA}
+  :root[data-look="room"] .ms-keys .pips i{box-shadow:inset 0 0 0 1.25px #FFF3DA}
+  :root[data-look="room"] .ms-keys .pips i.on{background:#FFF3DA}
+  :root[data-look="room"] .ms-keys .ghost,:root[data-look="room"] .ms-keys .ghost:hover{color:#1F170D;text-decoration-color:rgba(31,23,13,.5);box-shadow:none;background:none}
+  :root[data-look="room"] .ms-sheet[data-state="pass"] .validation,:root[data-look="room"] .ms-sheet:not(:has(.ledger)) .validation.stamped{width:116px;height:72px;min-height:72px}
+}
+
+/* ---------- 16. Print, forced colours, reduced motion ---------- */
+@media print{
+  :root[data-look="room"] body::before,.rm-wall-dry,:root[data-look="room"] .rm-floor{display:none}
+  :root[data-look="room"] :is(.key,.ghost,.rm-place){color:#000!important;border-image:none!important;border-color:#000!important}
+}
+/* The pictures go. Whatever lies on top of something else gets a solid ground and one line, here for every page. What only one page has stands in its own file. */
+@media (forced-colors:active){
+  :root[data-look="room"] body::before,.rm-wall-dry,:root[data-look="room"] :is(.rm-floor,.rm-tape,.rm-board),:root[data-look="room"] .top::after,:root[data-look="room"] .nav a[aria-current="page"]::after{display:none}
+  :root[data-look="room"] :is(.rm-sheet,.rm-note,.rm-slip,.rm-card,.rm-fan,.rm-plate,.ab-book,.rv-slip,.hm-tz-p,.demo,.ticket,.tbl-c,.ms-choice,.ms-hints,.ledger,.ms-sheet,.sp-solo,.pop,.toast,.helpslip,.menu,dialog.modal,dialog.sheet,.ed-ac,.mc){background:Canvas!important;border:1px solid CanvasText!important;border-image:none!important}
+  :root[data-look="room"] :is(.rm-sheet,.rm-note,.rm-slip,.rm-card,.rm-fan,.ab-book,.rv-slip,.hm-tz-p,.demo,.ticket,.tbl-c,.ledger,.ms-sheet,.pop,.toast,.helpslip,dialog)::before,:root[data-look="room"] :is(.ticket,.rm-fan,.ledger,.ms-sheet,.pop,.toast,.helpslip,dialog)::after{content:none!important}
+  :root[data-look="room"] :is(.ms-sheet .ledger,.is-quiz .ms-mc){border:0!important}
+  :root[data-look="room"] .menu{padding:14px 16px}
+  :root[data-look="room"] dialog:is(.modal,.sheet){padding:12px 14px}
+  :root[data-look="room"] .rm-plate{padding:14px}
+  :root[data-look="room"] .rm-plate>*{margin:0}
+  :root[data-look="room"] :is(.key,.fixbtn,.seg button,.dlg-a .ghost,.hm-slip,.ms-chip,.tabbar a,.ed-key,.sp-input,.cs-input,.brand-t){background:Canvas!important;border:1px solid ButtonText!important;border-image:none!important;color:ButtonText!important}
+  :root[data-look="room"] .brand-t{padding:0 12px}
+  :root[data-look="room"] :is(.tabbar a,.nav a)[aria-current="page"],:root[data-look="room"] .seg button[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-3px}
+  :root[data-look="room"] .dlg-h h2{padding:0;border:0;border-image:none;background:none}
+  :root[data-look="room"] :is(.top,.tabbar,.ms-keys,.ed-keybar,.rv-start-act,dialog.rk){background:Canvas!important;border:0 solid CanvasText}
+  :root[data-look="room"] .top{border-bottom-width:1px}
+  :root[data-look="room"] :is(.tabbar,.ms-keys,.ed-keybar){border-top-width:1px}
+  :root[data-look="room"] .rm-place{aspect-ratio:auto;min-height:0;padding-block:28px 22px;background:none}
+  :root[data-look="room"] .badge{border:1px solid CanvasText}
+  .rm-lv,.rm-stamp{background:none;border:1.5px solid CanvasText}
+  .rm-stamp>span{-webkit-mask:none;mask:none}
+  :root[data-look="room"] #themeBtn{forced-color-adjust:none}
+  :root[data-look="room"] #themeBtn:focus-visible{outline-color:Highlight}
+}
+@media (prefers-reduced-motion:reduce){.rm-wall-dry,:root[data-look="room"] .stamp-fx.settled .rm-stamp{transition:none}}

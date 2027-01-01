@@ -1,4 +1,4 @@
-/* The SQL editor: Noir's terminal, a transparent textarea over a highlighted pre.
+/* The SQL editor: a transparent textarea over a highlighted pre.
    Options on any ancestor or on .ed itself:
    --ed-max-h  caps the height, for example the mission console's 40 percent of the pane
    --ed-lh     line height, if a short layout needs a tighter editor */
@@ -244,6 +244,9 @@
 /* Two short rows that scroll together: words on top, symbols below */
 .ed-keys.ed-keys-2{display:block}
 .ed-krow{display:flex;gap:6px;width:max-content;padding:2px 0}
+.ed-keybar.is-low .ed-keys-2{display:flex;padding-block:3px}
+.ed-keybar.is-low .ed-krow{flex:none}
+.ed-keybar.is-low .ed-key-run{margin-block:3px}
 .ed-key{
   flex:none;
   min-width:44px;
@@ -259,9 +262,9 @@
 }
 .ed-key:active{background:var(--mc-hair);box-shadow:none;transform:translateY(1px)}
 .ed-key-next{font:600 15px/1 var(--f-body);background:transparent;box-shadow:inset 0 0 0 1px var(--mc-text-3)}
-.ed-chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;max-width:230px;text-align:left}
+.ed-chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;max-width:230px;text-align:left}
 .ed-chip code{background:none;padding:0;color:var(--mc-text);font:500 15px/1.1 var(--f-mono);white-space:nowrap}
-.ed-chip small{font:400 12.5px/1.1 var(--f-body);color:var(--mc-text-2);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-chip small{font:400 14px/1.1 var(--f-body);color:var(--mc-text-2);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Room to scroll the editor clear of the key bar and the keyboard, even when it is the last thing on the page */
 html[data-keybar="up"] body{padding-bottom:calc(var(--keybar-h,0px) + var(--kb-inset,0px) + var(--ed-bar-lift,0px))}

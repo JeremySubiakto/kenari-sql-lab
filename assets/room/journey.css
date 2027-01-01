@@ -1,0 +1,193 @@
+/* The Journey: the shelf with ten binders, and the list of the levels on a sheet below it. Pictures: img/ten-*.
+   Everything on the shelf is measured in metres of the shelf, --m is one metre in px.
+   Sections: 1 title, 2 shelf, 3 a binder is a link, 4 card and tag, 5 the note, 6 the sheet, 7 low window, 8 narrow: two boards, 9 forced colours, reduced motion. */
+
+/* ---------- 1. Title: on the wall, beside what stands on the shelf ---------- */
+:root[data-look="room"] .hm-sec.hm-journey{--pad:clamp(28px,4.6vh,56px);--head:111px;padding-top:var(--pad);padding-bottom:90px}
+:root[data-look="room"] .hm-journey .hm-sec-head{position:relative;z-index:1;max-width:30%}
+:root[data-look="room"] .hm-journey .hm-sec-head p{margin-top:10px;max-width:22em;font-size:17.5px}
+
+/* ---------- 2. The shelf ---------- */
+:root[data-look="room"] .hm-route.jn{--up:min(9cqw,122px);container:jn/inline-size;margin:max(-9%,-122px) 0 0}
+
+:root[data-look="room"] .jn-rack{
+  /* As wide as the page, but never so high that the names below the binders leave the window. --over: what stands above the shelf when the page is opened (the section begins at 38px). --under: the cards and the note that hang from the board. */
+  --over:calc(38px + var(--pad) + var(--head) - var(--up));--under:158px;--m:min(100cqw/1.33,max(620px,(100dvh - var(--over) - var(--under))/.628));
+  /* across: the outer and inner edges of the two posts of a bay. Down: the top of the posts, the upper board, the lower board, the end of the posts. */
+  --x1:calc(var(--m)*.014);--x2:calc(var(--m)*.048);--x3:calc(var(--m)*.662);--x4:calc(var(--m)*.696);--y1:calc(var(--m)*.1435);--y2:calc(var(--m)*.165);--y3:calc(var(--m)*.623);--y4:calc(var(--m)*.693);
+  /* where the two halves meet: at the left edge of the post they share */
+  --cut:calc(var(--m)*.648);
+  position:relative;isolation:isolate;width:calc(var(--m)*1.33);height:calc(var(--m)*.739);margin-left:calc((100cqw - var(--m)*1.33)/2)}
+/* The halves meet on a whole dot of the screen, or the wall shines through between them. So every step from the edge of the page to that place is a multiple of 4px: whole at 100, 125, 150 and 175 %. */
+@supports (width:round(5px,4px)){
+  @media (min-width:1000px){
+    :root[data-look="room"] .hm-sec.hm-journey{max-width:none;padding-inline:round(max(var(--gutter),calc((100% - var(--page-w))/2 + var(--gutter)),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)),4px)}
+    :root[data-look="room"] .jn-rack{--cut:round(calc(var(--m)*.648),4px);margin-left:round(calc((100cqw - var(--m)*1.33)/2),4px)}
+  }
+}
+:root[data-look="room"] .jn-bay{position:absolute;top:0;width:calc(var(--m)*.746);height:calc(var(--m)*.739)}
+:root[data-look="room"] .jn-bay.is-a{left:calc(var(--cut) - var(--x3))}
+:root[data-look="room"] .jn-bay.is-b{left:calc(var(--cut) - var(--x1))}
+/* until the picture is there: a copy of 32 x 24 px, kept in here so that the shelf stands at once (the body of the bay only) */
+:root[data-look="room"] .jn-bay::before{content:"";position:absolute;z-index:0;left:calc(var(--m)*.014);width:calc(var(--m)*.682);top:calc(var(--m)*.1435);height:calc(var(--m)*.5155);background:#16302A var(--tiny) 0 0/100% 100% no-repeat}
+:root[data-look="room"] .jn-bay.is-in::before{display:none}
+:root[data-look="room"] .jn-bay.is-late::before{filter:brightness(.42)}
+:root[data-look="room"][data-theme="dark"] .jn-bay.is-a{--tiny:url(data:image/webp;base64,UklGRt4CAABXRUJQVlA4WAoAAAAgAAAAHwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg8AAAADAFAJ0BKiAAGAA/EXKuUKwmpCKwCAGAIglkAKwbX8BYtZ2FiDr5uduxbmwl4+F8WDAAAP6qt2CwPNFOeBVsmQQUjN9zOcVXoVK+00vims4gkvxWmAuw65m3jztqTWf/8ZimWdZi9Jsmkh6dIh4AV6EW2ZHZeBD0PjJaLHVocXBbTZsud9Zs4LftwqQ+P0iLbTSmoU+81jf1WzP3fh62p0hUxyaJrqM0Pj/RfExRA0alzNQS4Ur32UbWNEZEc2BD0s7itrTvrbYs0s0MQpV+uak8+lGwFDDpwHL8lXz8NyKhN21/hXoPtXIXMDNKqAAAAA==)}
+:root[data-look="room"][data-theme="dark"] .jn-bay.is-b{--tiny:url(data:image/webp;base64,UklGRtACAABXRUJQVlA4WAoAAAAgAAAAHwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg4gAAAJAGAJ0BKiAAGAA/EXyyUawoJKKwGAgBgCIJbACdMuI3kSBbbe6AEhpDXlkS1ECznpQzvaoDdq7qMKIQNQAA/qq5gnFuSXHc0Fjp32BBx8EGw4fix2FEKecR1zmlTMGtKq3q2Qk2ND+0ABPafjgtavDTthIebJThv4I+gO4xil/DOHv247sqCY9qaBFiYthmBvwioFAZ2Z1V/R8KxEbOB5eY/5NiWRosXFrJ9XxSlU789HBeWvJwQc2Yj7cIM5dWNJs3kmQm2Z/hPahQwQJGTu/VeZLGhSyuheIuIxeseBxgAAA=)}
+:root[data-look="room"][data-theme="light"] .jn-bay.is-a{--tiny:url(data:image/webp;base64,UklGRvYCAABXRUJQVlA4WAoAAAAgAAAAHwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggCAEAADAFAJ0BKiAAGAA/EXKzUywmJKKwGAgBgCIJQBUe5dVUNU3fZNMJC5luLuxakdmX8HkAAP6IUGnhKe8eZ19EbFfmGMQ6LWZZ30BOnjduhKI+TFRxseNflVZy2q8lMgUTaWDXXO4KxchwrMxTJZKXrjcZHzREtIMTPxEN2qh3KbcPI4YRC2RzWz12OUcRfL5WOI00P8NeP9kx0tilki28RMJIQhtK/wYtur14TJn2OdTEsXtCJybt1T53MWjS6hs52PMr7ofEgdyUTgU71eKXtIKKaplzNwTEXLeGa6/JkdJ5Pii9+wVxM/k4JhvaajXVO0H4x7OOQRpq+LQmbM6QcW6B+ksHMSYAAA==)}
+:root[data-look="room"][data-theme="light"] .jn-bay.is-b{--tiny:url(data:image/webp;base64,UklGRvgCAABXRUJQVlA4WAoAAAAgAAAAHwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggCgEAANAFAJ0BKiAAGAA/EXSzUqwmpKKwGAgBgCIJaACpFNHJtgXrqEUmra9mndCGnY684OLBbA2zQAAA/bmNwBhJsciV1RUHjsvzGdxVmpntg2lM+jdZhsoKrFE6Ctm5LMJdmq8nBN8HZ+aJw7kYtmx6R1jJIZ5wWAlLgJY8Dd8XHQRXR2Wx4IKAFdwYCi0ZzEBJMew09+WgLFVgmWP6kTwYO8htPl5pwWZNEfuWX8K/Dfqf1szyYOwO+TxQ77rP50v1ICPGTU8Y1SJbSYICuZ/BvcsRVeqyJM8+QqO3SGCKZHcal41h74e2cgWoHISnLwzh5d9vCJ0EugQN1c942c0dasNb7qw+OqgzsAAA)}
+:root[data-look="room"][data-rm-dry][data-theme="dark"] .jn-bay.is-a{--tiny:url(data:image/webp;base64,UklGRu4CAABXRUJQVlA4WAoAAAAgAAAAHwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggAAEAAHAFAJ0BKiAAGAA/EXiwUqwnJCKoDVGAIglkALEM7q4IsgC7tZeHs20sh2YuoxqAPLmMIAAA/k2/zMQ6ZDWIyMlLPXvoyTFGXsPQLMdSTXgwAc+gOEQXiHNJi5XJNd3ax8SIfQZ8FGVwz5gCg0eyu258HN4P8OFB2diB0DtYJJHT2z8Ad+BQ+q9HpQ4/c1MZGjjzgo+CKTzYPMmINLcagdVbiS/qNAAiMifWHE2hqFteJojlAunUPdy7KA+6brxLV+nA7SZRh4TsYxFolijSGctvt0fPt78jlMgIRSv/ifOQAa67gq6p2N8OR14hf2JxJ51PuMxado1Ykd72LSOgAAA=)}
+:root[data-look="room"][data-rm-dry][data-theme="dark"] .jn-bay.is-b{--tiny:url(data:image/webp;base64,UklGRvACAABXRUJQVlA4WAoAAAAgAAAAHwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggAgEAABAHAJ0BKiAAGAA/EXK0UywmJSKwGAgBgCIJbACdMt1soIBz/+6AJUDsoLcB6II+toA0etjf2/zJAvFt6/6pT1YAAP6FGhs4itW0MFPS54mn4WppriAvE2uRdYWwuDz07WZ3tLSZqvLDe7Jg4J/i9AiKhV4AK3wqLzaoAdRiZM8LyjBBx/kULu19Yfv6FCMFiBEEVXZHjqfIpVdLQkyM3Nk8F6WgJIDHzyZVCWfEysso2Gy2M4Hp2rZp0SAw47fuH0eD+tWXk0CDY6KE8+2H6kXOgOknMnr9gpCNnKt9+FSMo0V+vjzzwyZlX2dvdFNcHw5LF8ldVl8/5IifmcbxROAAAA==)}
+:root[data-look="room"][data-rm-dry][data-theme="light"] .jn-bay.is-a{--tiny:url(data:image/webp;base64,UklGRvwCAABXRUJQVlA4WAoAAAAgAAAAHwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggDgEAABAFAJ0BKiAAGAA/EXyxVKwnpCMoCqmAIgliAJ0GsfbgE5oOY8cLDeK2dKQOH4jSQAAA9rt99aw+mQ1gB54CQ03koWUpX8gt3E/KhZC18E5MTysGpVH7KZHOLbV9EoZY+r8fbIBOjw+WcGZATEfZF8+go/dnTJ/FZbOhp38lK1bg9iFQgeb9Q8JupXuGNwqx+ZfhfB4koY1Bxoc7zvc0V+0JpjN5FoseBPlNRSrkJ6M3/w3XaLA1iZPsRgUrys5djtv4uL10Z56gQHI8H0b0dER+G/sG2QNJyp6xxUeqrmxL7D9aZrbmPF6Z/Qt4tq0A/ibVFKT75ejEsxGSZq5PPR6RlYxloryWzfLTVgAAAA==)}
+:root[data-look="room"][data-rm-dry][data-theme="light"] .jn-bay.is-b{--tiny:url(data:image/webp;base64,UklGRgwDAABXRUJQVlA4WAoAAAAgAAAAHwAAFwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggHgEAAJAGAJ0BKiAAGAA/EXqzUiwoJKKwGAgBgCIJaACdMoGv/oGzDA4sLE+b7XcLFl8Vro3mCQktRVR+nldtBWAA9mD17F1KwgCIt+6OC/cnrU4jUTqTEC5LEnH8bkSKWj4n+OKQ733MxsXLRoyQKa5nciXh6NyxiXjVtdseFtwZcDYntTqTxz/JUyf9139sLrqT5CMsmOdfXN67XLSVdq/aNXl/K2aRpPiWFSs4T2Ra3PsDzIIPI3EyfaCP8N6rhW0z1/ShzKvXUKPMhTwYeRG2XWk1+xtzjGOlQk+rT1rmzhxgZQfGm+evnsnid3b6bMueGYUstjs+N2/SS4aCzEOLYST+8igAZP6u9WVQNOtBwPcZaqoLJbtMdnna0kuAAAA=)}
+:root[data-look="room"] .jn-bay img{position:absolute;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none}
+:root[data-look="room"] .jn-bay img[hidden],:root[data-look="room"] .jn-bay:not(.is-in) .jn-pic{visibility:hidden}
+:root[data-look="room"] .jn-pic{z-index:1;left:0;top:0;width:100%;height:100%}
+:root[data-look="room"] .jn-bay :is(.jn-strip,.jn-out){left:calc(var(--m)*var(--x));top:calc(var(--m)*var(--y));width:calc(var(--m)*var(--w));height:calc(var(--m)*var(--h))}
+:root[data-look="room"] .jn-strip{z-index:2}
+/* a level finished since the shelf was last seen: its binder turns clean in front of you, once */
+:root[data-look="room"] .jn-strip.is-new{opacity:0}
+:root[data-look="room"] .jn-strip.is-new.is-on{opacity:1;transition:opacity 1.6s ease .3s}
+:root[data-look="room"] .jn-strip.is-old{opacity:1}
+:root[data-look="room"] .jn-strip.is-old.is-on{opacity:0;transition:opacity 1.6s ease .3s}
+:root[data-look="room"] .jn-out{z-index:3;opacity:0;transition:opacity .22s ease}
+:root[data-look="room"] .jn-out.is-on{opacity:1;transition-duration:.13s}
+/* side by side the two bays share the post in the middle: the right one brings it, the left one runs a hair under it so that no gap shows */
+:root[data-look="room"] .jn-bay.is-a .jn-pic{clip-path:polygon(0 0,var(--x3) 0,var(--x3) var(--y1),calc(var(--x3) + 1.5px) var(--y1),calc(var(--x3) + 1.5px) var(--y4),var(--x3) var(--y4),var(--x3) 100%,0 100%)}
+:root[data-look="room"] .jn-bay.is-b .jn-pic{clip-path:inset(0 0 0 var(--x1))}
+
+/* ---------- 3. A binder is a link: its back, and the card on the edge below it ---------- */
+:root[data-look="room"] .jn .hm-stn{z-index:6;display:flex;flex-direction:column;left:calc(var(--m)*(var(--x) - .0546));top:calc(var(--m)*.258);width:calc(var(--m)*.1092);border-radius:3px}
+:root[data-look="room"] .jn .hm-stn::before{content:"";flex:none;height:calc(var(--m)*.37)}
+/* inside the shelf it is always dark: a light ring with a dark edge */
+:root[data-look="room"] .jn .hm-stn:focus-visible{outline:3px solid #FFF6DF;outline-offset:0;box-shadow:0 0 0 5px rgba(4,20,16,.85)}
+/* the number is in the picture; this one stands in for it when the picture is late or does not come */
+:root[data-look="room"] .jn-n{display:none;position:absolute;left:0;right:0;top:calc(var(--m)*.11);font:700 calc(var(--m)*.075)/1 var(--f-display);text-align:center;color:#F3EBD3}
+:root[data-look="room"] .jn-bay.is-late:not(.is-in) .jn-n{display:block}
+
+/* ---------- 4. The card in its metal holder on the edge of the board, and the tag on the binder you are at ---------- */
+:root[data-look="room"] .jn .hm-stn .hm-stn-l{position:relative;isolation:isolate;box-sizing:border-box;min-height:84px;margin:0 1px;padding:13px min(14px,var(--m)*.0155) 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;color:#1D2925;font:500 14px/1.1 var(--f-body)}
+:root[data-look="room"] .jn .hm-stn-l::before{content:"";position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:url(img/label-2x.webp) 60 fill/12px/2px 3px 4px stretch;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 20px) calc(100% - 20px) no-repeat,linear-gradient(#8E856D,#8E856D) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat;filter:var(--rm-paper-dim)}
+:root[data-look="room"] .jn .hm-stn-l b{font:600 clamp(14.4px,var(--m)*.0165,20px)/1.02 var(--f-display);letter-spacing:.004em;color:#1D2925;text-wrap:balance}
+:root[data-look="room"] .jn .hm-stn-l span{font:500 14px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:#31403A}
+@media (min-width:1000px){:root[data-look="room"] .jn .hm-stn-l span{white-space:nowrap}}
+:root[data-look="room"] .jn .hm-stn:hover .hm-stn-l b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+/* the tag: 78 x 43 px of manila board in a picture of 96 x 72, its thread goes up over the binder. --u is one px of that. It grows with its words, and its colour lies under the picture. */
+:root[data-look="room"] .jn .hm-stn .hm-here{--u:clamp(.88px,var(--m)/1018,1.24px);position:absolute;z-index:1;left:calc(50% + var(--m)*var(--dx,0));top:calc(var(--m)*.0107 - max(6px,16px - var(--m)*.01));translate:-47.4% 0;box-sizing:border-box;display:block;width:max-content;min-width:calc(96*var(--u));height:calc(72*var(--u));padding:calc(35*var(--u)) calc(14*var(--u)) 0 calc(9*var(--u));background:url(img/ten-tag.webp) 0 0/100% 100% no-repeat,linear-gradient(#DFC794,#DFC794) 36% 64%/80% 54% no-repeat;color:#23231F;font:600 max(14px,15.5*var(--u))/1.1 var(--f-display);letter-spacing:.004em;text-align:center;white-space:nowrap}
+:root[data-look="room"][data-theme="dark"] .jn .hm-stn .hm-here{background-image:url(img/ten-tag-n.webp),linear-gradient(#D7A65C,#D7A65C)}
+/* by lamp light the holders are as warm as the paper in the picture */
+:root[data-look="room"][data-theme="dark"] .jn .hm-stn-l::before{filter:sepia(.30) saturate(1.2) brightness(.95)}
+:root[data-look="room"][data-theme="dark"] .jn .jn-note::before{filter:sepia(.16) brightness(.92)}
+
+/* ---------- 5. The note about the first four levels, held by the card holders under the bookend ---------- */
+:root[data-look="room"] .jn-bay .jn-note{position:absolute;z-index:5;left:calc(var(--m)*.519);top:calc(var(--m)*.64);translate:-50% 0;box-sizing:border-box;width:252px;padding:calc(94px - var(--m)*.017) 18px 13px;color:#23231F;font:500 16px/1.36 var(--f-body);isolation:isolate}
+/* where somebody spaces the lines further apart, the cards above get higher: then the words of the note begin lower too */
+@supports (width:1lh){:root[data-look="room"] .jn-bay .jn-note{padding-top:calc(94px - var(--m)*.017 + max(0px,1lh - 1.36em)*8)}}
+:root[data-look="room"] .jn-bay .jn-note::before{content:"";position:absolute;z-index:-1;inset:-8px;border:0 solid transparent;border-image:url(img/card.webp) 120 fill/30px stretch;background:linear-gradient(#EDE6CD,#EDE6CD) 50%/calc(100% - 24px) calc(100% - 24px) no-repeat;filter:var(--rm-paper-dim)}
+
+/* ---------- 6. The sheet with the ten levels ---------- */
+:root[data-look="room"] .hm-jl.jn-index{position:relative;isolation:isolate;max-width:1120px;margin:calc(76px + max(0px,(1280px - 100vw)*.1)) auto 0;padding:32px 48px 30px;--ground:#EFE6C9;--hair:rgba(50,42,20,.26);--hair-2:rgba(50,42,20,.46);--text:#23231F;--text-2:#3C4036;--text-3:#535A49;--verd:#1F6B4C;--focus:#0B3F34;color:var(--text)}
+:root[data-look="room"] .jn-index::before{content:"";position:absolute;z-index:-1;inset:-20px;border:0 solid transparent;border-image:url(img/sheet.webp) 140 216 216 140 fill/70px 108px 108px 70px stretch;background:linear-gradient(#EFE6C9,#EFE6C9) 50%/calc(100% - 48px) calc(100% - 48px) no-repeat;filter:var(--rm-paper-dim)}
+:root[data-look="room"] .jn-index .rm-tape{top:-22px;z-index:1}
+:root[data-look="room"] .jn-index .rm-tape.is-left{left:7%;rotate:-3deg}
+:root[data-look="room"] .jn-index .rm-tape.is-right{right:7%;rotate:2.5deg}
+:root[data-look="room"] .jn-index .hm-jl-g{grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:60px}
+:root[data-look="room"] .jn-index .hm-jl-row{border-bottom:1px solid var(--hair)}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(5n){border-bottom:0}
+:root[data-look="room"] .jn-index .hm-jl-row a{position:relative;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 16px;padding:15px 0 16px}
+:root[data-look="room"] .jn-index .hm-jl-row a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:root[data-look="room"] .jn-index .hm-jl-b{display:contents}
+:root[data-look="room"] .jn-no{grid-column:1;grid-row:1/4;font:700 56px/.86 var(--f-display);text-align:center;color:var(--ink)}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(1){--ink:#123E92}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(2){--ink:#0A5F8C}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(3){--ink:#04695F}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(4){--ink:#0C5C30}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(5){--ink:#8A6200}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(6){--ink:#9A5300}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(7){--ink:#AE3A06}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(8){--ink:#A01810}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(9){--ink:#780C20}
+:root[data-look="room"] .jn-index .hm-jl-row:nth-child(10){--ink:#521A62}
+/* the level and the number of its missions stand there already, as the number and as "6 of 25"; this line is for a screen reader */
+:root[data-look="room"] .jn-index .hm-jl-top{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root[data-look="room"] .jn-index .hm-jl-title{grid-column:2;grid-row:1;font-size:23px;line-height:1.12;align-self:baseline}
+:root[data-look="room"] .jn-index .hm-jl-tag{grid-column:2/4;grid-row:2;font-size:16px;line-height:1.4;color:var(--text-2);text-wrap:pretty}
+:root[data-look="room"] .jn-index .hm-jl-rank{grid-column:2/4;grid-row:3;font-size:15px;line-height:1.4;color:var(--text-3)}
+:root[data-look="room"] .jn-index .hm-jl-prog{grid-column:3;grid-row:1;align-self:baseline;display:flex;align-items:baseline;gap:8px;font:500 15.5px/1.3 var(--f-body);font-variant-numeric:tabular-nums;color:var(--text-2);white-space:nowrap}
+
+/* what a person did with a pen */
+:root[data-look="room"] .jn-tick{order:-1;width:27px;height:24px;margin:-9px 0 -4px;translate:0 4px;color:var(--rm-pen)}
+:root[data-look="room"] .hm-jl-row:nth-child(2n) .jn-tick{rotate:-8deg;scale:1.12 .96}
+:root[data-look="room"] .hm-jl-row:nth-child(3n) .jn-tick{rotate:6deg;scale:.92 1.06}
+:root[data-look="room"] .hm-jl-row:nth-child(4n+1) .jn-tick{translate:-3px 5px}
+:root[data-look="room"] .hm-jl-row:nth-child(5n) .jn-tick{rotate:-3deg;scale:1.2 1.1}
+:root[data-look="room"] .jn-index .hm-here.inline{grid-column:2/4;grid-row:3;align-self:end;justify-self:end;display:inline-flex;align-items:center;gap:6px;color:var(--rm-pen);font-family:var(--f-hand);font-weight:700;font-size:19px;line-height:1.2;white-space:nowrap}
+:root[data-look="room"] .jn-index .hm-here.inline svg{width:30px;height:16px}
+:root[data-look="room"] .jn-note.is-line{display:none}
+
+/* ---------- 7. A low window of a laptop: less air above the shelf, lower cards, and the note is a line on the sheet ---------- */
+@media (min-width:1000px) and (max-height:759px){
+  :root[data-look="room"] .hm-sec.hm-journey{--pad:29px;--head:94px}
+  :root[data-look="room"] .hm-journey .hm-sec-head h2{font-size:40px}
+  :root[data-look="room"] .hm-journey .hm-sec-head p{margin-top:6px;font-size:16.5px;line-height:1.42}
+  :root[data-look="room"] .hm-route.jn{--up:96px;margin-top:-96px}
+  :root[data-look="room"] .jn-rack{--under:88px}
+  :root[data-look="room"] .jn .hm-stn .hm-stn-l{min-height:76px;padding-block:10px 11px}
+  :root[data-look="room"] .jn .hm-stn-l b{font-size:clamp(14px,var(--m)*.0165,20px);letter-spacing:0}
+  :root[data-look="room"] .jn-bay .jn-note{display:none}
+  :root[data-look="room"] .jn-note.is-line{display:block;padding:12px 0 14px 60px;border-top:1px solid var(--hair);font:600 16px/1.4 var(--f-body);color:var(--text)}
+}
+
+/* ---------- 8. Narrow: two boards of five, one above the other. The upper board of the second bay is the lower board of the first. ---------- */
+@media (max-width:999px){
+  :root[data-look="room"] .jn-rack{--w:min(100cqw,520px);--m:calc(var(--w)/.682);width:var(--w);height:calc(var(--m)*1.197);margin-inline:auto}
+  :root[data-look="room"] .jn-bay.is-b{left:calc(var(--m)*-.014);top:calc(var(--m)*.458)}
+  /* the wall shadow of the upper bay, where its picture shows the rest of the wide shelf */
+  :root[data-look="room"] .jn-bay.is-a::after{content:"";position:absolute;z-index:0;left:var(--x4);top:calc(var(--m)*.183);width:calc(var(--m)*.05);height:calc(var(--m)*.495);background:linear-gradient(90deg,rgba(8,14,12,.58) 50%,rgba(8,14,12,.27) 77%,transparent);-webkit-mask:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+  /* The lower bay lies on the upper one: its posts begin between two holes, its upper board covers the edge of the board above. */
+  :root[data-look="room"] .jn-bay.is-a .jn-pic{clip-path:polygon(0 0,var(--x4) 0,var(--x4) calc(var(--y3) + 3px),0 calc(var(--y3) + 3px))}
+  :root[data-look="room"] .jn-bay.is-b .jn-pic{clip-path:polygon(0 var(--y1),var(--x2) var(--y1),var(--x2) calc(var(--y2) + 1px),var(--x3) calc(var(--y2) + 1px),var(--x3) var(--y1),100% var(--y1),100% 100%,0 100%);--edge:calc(var(--x1) + 1px);-webkit-mask:linear-gradient(90deg,transparent var(--edge),#000 0) 0 0/100% var(--y4) no-repeat,linear-gradient(90deg,transparent var(--edge),#000 calc(var(--m)*.11)) 0 100%/100% calc(100% - var(--y4) + .5px) no-repeat;mask:linear-gradient(90deg,transparent var(--edge),#000 0) 0 0/100% var(--y4) no-repeat,linear-gradient(90deg,transparent var(--edge),#000 calc(var(--m)*.11)) 0 100%/100% calc(100% - var(--y4) + .5px) no-repeat}
+  :root[data-look="room"] .jn-bay.is-b::before{top:calc(var(--m)*.165)}
+  :root[data-look="room"] .jn-bay .jn-note{display:none}
+  /* the cards of the upper board hang in front of what stands below: also in front of the tag there */
+  :root[data-look="room"] .jn .jn-bay.is-a .hm-stn{z-index:7}
+  /* no room for the metal: a slip of card, tucked under the edge of the board. The paper is a little uneven, the words are not. */
+  :root[data-look="room"] .jn .hm-stn::before{height:calc(var(--m)*.373)}
+  :root[data-look="room"] .jn .hm-stn .hm-stn-l{min-height:53px;margin:0 1px;padding:4px 0 4px;gap:1px}
+  :root[data-look="room"] .jn .hm-stn-l::before{inset:0;border:0;border-image:none;border-radius:1px 1px 2px 3px;background:linear-gradient(rgba(40,30,8,.42),rgba(40,30,8,.10) 3px,transparent 7px),linear-gradient(100deg,#F1E9D0,#E9DFC2);box-shadow:1px 2px 2px rgba(2,12,8,.5);rotate:var(--r,.5deg)}
+  :root[data-look="room"][data-theme="dark"] .jn .hm-stn-l::before{filter:sepia(.16) brightness(.88)}
+  :root[data-look="room"] .jn-bay .hm-stn:nth-of-type(2n){--r:-.7deg}
+  :root[data-look="room"] .jn-bay .hm-stn:nth-of-type(3n){--r:.9deg}
+  :root[data-look="room"] .jn-bay .hm-stn:nth-of-type(5n){--r:-.3deg}
+  :root[data-look="room"] .jn .hm-stn-l b{max-width:50px;font-size:14.2px;line-height:1.02;letter-spacing:0}
+  :root[data-look="room"] .jn .hm-stn-l span{font:500 14px/1 var(--f-display);letter-spacing:.01em}
+  :root[data-look="room"] .jn .hm-stn .hm-here{--u:.86px;top:calc(var(--m)*.0107 - 20px)}
+
+  :root[data-look="room"] .hm-sec.hm-journey{padding-top:16px;padding-bottom:40px}
+  :root[data-look="room"] .hm-journey .hm-sec-head{max-width:none}
+  :root[data-look="room"] .hm-journey .hm-sec-head p{margin-top:6px;max-width:none;font-size:16px}
+  :root[data-look="room"] .hm-route.jn{margin:-34px -10px 0}
+  :root[data-look="room"] .hm-jl.jn-index{margin:26px 0 0;padding:20px 18px 16px}
+  :root[data-look="room"] .jn-index .hm-jl-g{display:block}
+  :root[data-look="room"] .jn-index .hm-jl-row:nth-child(5){border-bottom:1px solid var(--hair)}
+  :root[data-look="room"] .jn-index .hm-jl-row a{grid-template-columns:34px minmax(0,1fr) auto;gap:2px 12px;padding:14px 0 15px}
+  :root[data-look="room"] .jn-no{font-size:44px}
+  :root[data-look="room"] .jn-index .hm-here.inline{grid-row:4;justify-self:start;margin-top:3px}
+  :root[data-look="room"] .jn-index .rm-tape{top:-16px;width:84px;height:32px}
+  :root[data-look="room"] .jn-index .hm-jl-title{font-size:21px}
+  :root[data-look="room"] .jn-note.is-line{display:block;padding:12px 0 13px 46px;border-top:1px solid var(--hair);font:600 16px/1.4 var(--f-body);color:var(--text)}
+}
+
+/* the smallest phones: the card of level 3 has the longest word, and the bookend leaves room beside it */
+@media (max-width:340px){:root[data-look="room"] .jn .jn-bay.is-a .hm-stn:nth-of-type(4) .hm-stn-l{margin-right:-7px}}
+
+/* ---------- 9. Forced colours, reduced motion ---------- */
+@media (forced-colors:active){
+  :root[data-look="room"] .jn-bay img,:root[data-look="room"] .jn-bay::before,:root[data-look="room"] .jn-index::before,:root[data-look="room"] .jn-index .rm-tape{display:none!important}
+  :root[data-look="room"] .jn-bay .jn-n{display:block!important;color:LinkText}
+  :root[data-look="room"] .jn .hm-stn{border:1px solid LinkText}
+  :root[data-look="room"] .jn .hm-stn-l::before,:root[data-look="room"] .jn-bay .jn-note::before{content:none}
+  :root[data-look="room"][data-theme] .jn .hm-stn .hm-here{height:auto;padding:2px 8px;border:1px solid LinkText;background:Canvas}
+  :root[data-look="room"] .jn-tick{color:CanvasText}
+}
+@media (prefers-reduced-motion:reduce){:root[data-look="room"] .jn-out,:root[data-look="room"] .jn-out.is-on{transition:none}}

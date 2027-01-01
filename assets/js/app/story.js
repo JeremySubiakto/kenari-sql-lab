@@ -2,7 +2,7 @@
  * Kenari.Story: the story between the missions. A picture fills the screen, somebody speaks, you press Next.
  *   opening()     your first day. Plays once, on a first visit that starts on Home, and ends inside the old screen, on Mission 0.1.
  *   levelEnd()    after a level: one thing in the room changes for good, then the next caller is on the phone.
- *   roomState()   how many levels are cleared, 0 to 10. picture(roomName(n)) is the room as it looks then; Home shows it.
+ *   roomState()   how many levels are done, 0 to 10. picture(roomName(n)) is the room as it looks then; Home shows it.
  * Pictures: assets/story/<name>.webp (wide) and <name>-tall.webp (upright screens).
  * localStorage 'kenari.story.v1' keeps what has been shown: { open: 1, room: 3 }.
  */
@@ -20,7 +20,7 @@
     { pic: 's2', alt: 'The computer from near. A note on it says: do not turn off, it won’t come back on.', right: true, text: 'This is the only computer that reaches the data. Don’t turn it off.' },
     { pic: 's3', alt: 'A red phone on the desk is ringing. The computer waits behind it.', right: true, who: 'Citra, upstairs', text: 'Are you the new one? I need the list of customers who haven’t paid. Before five.' },
     { pic: 's4', alt: 'You at the computer, hands up. It answers: near give, syntax error. Near please, syntax error.', right: true, text: 'It doesn’t understand you. It only understands SQL.' },
-    { pic: 's5', alt: 'A note under the keyboard: They will call. They always call. I learned it here: kenari-sql-lab. Start at level 0. Tono.', text: 'Under the keyboard is a note from the last one who sat here.' },
+    { pic: 's5', alt: 'A note under the keyboard: They will call. They always call. I learned it here: kenari-sql-lab. Start at level 0. Tono.', slim: true, text: 'Under the keyboard is a note from the last one who sat here.' },
     { pic: 's6', alt: 'The old screen shows Kenari SQL Lab, level 0.', text: 'You open it.', next: 'Start level 0', go: '#/m/0.1', into: { wide: [50, 50], tall: [50, 38] } }
   ];
 
@@ -118,6 +118,7 @@
 
       function paint(s) {
         box.classList.toggle('is-right', !!s.right);
+        box.classList.toggle('is-slim', !!s.slim);
         who.hidden = !s.who;
         who.textContent = s.who || '';
         text.textContent = s.text || '';
@@ -206,7 +207,7 @@
 
   function levelEnd() {
     const to = roomState();
-    const from = seen().room == null ? to - 1 : Math.min(seen().room, to);
+    const from = Math.min(seen().room == null ? to - 1 : seen().room, to - 1);
     const cur = K.State.current();
     const list = [];
     if (to > from && to > 0) list.push({ pic: roomName(to), from: roomName(Math.max(0, to - 1)), alt: ROOM_ALT, text: ROOM[to] });

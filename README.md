@@ -18,6 +18,8 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000/
 
+GitHub Pages lets a browser keep files for ten minutes. So raise the `?v=` number in `index.html` whenever a script or a style sheet changes, or people see old and new mixed.
+
 ## Changing the lessons
 
 Each level is one file in `assets/js/lessons/`. A mission looks like this:
@@ -37,6 +39,10 @@ Each level is one file in `assets/js/lessons/`. A mission looks like this:
 ```
 
 Your answer isn't compared as text. The site runs your query and the solution on the same data and compares the results. The tables are described in `docs/DATA.md`. The scenes and the lines between the levels are in `assets/js/app/story.js`.
+
+## The room
+
+The office, the papers, the keys and the old computer are rendered in Blender. The pictures are in `assets/story/` and `assets/room/img/`. `assets/css/` is the layout of the pages, and the style sheets in `assets/room/` put the pictures on it.
 
 ## Tests
 

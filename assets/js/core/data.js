@@ -18,7 +18,7 @@
   const SCHEMA = [
     {
       t: 'branches', d: 'Bank branches. KC is a main branch and KCP is a smaller sub-branch.',
-      c: [['branch_id', 'unique ID'], ['branch_name', 'branch name'], ['city', 'city'], ['region', 'region']]
+      c: [['branch_id', 'unique ID'], ['branch_name', 'for example KCP Cimahi'], ['city', 'for example Bandung'], ['region', 'for example Jawa Barat']]
     },
     {
       t: 'collectors', d: 'People and agencies who work overdue loans, plus their managers.',

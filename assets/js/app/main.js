@@ -36,7 +36,8 @@
     K.vocab = {
       values: KenariData.VALUES,
       columns: [...new Set(KenariData.SCHEMA.flatMap((t) => t.c.map((c) => c[0])))],
-      tables: KenariData.SCHEMA.map((t) => t.t)
+      tables: KenariData.SCHEMA.map((t) => t.t),
+      byTable: Object.fromEntries(KenariData.SCHEMA.map((t) => [t.t, t.c.map((c) => c[0])]))
     };
   }
   initData();
@@ -54,7 +55,7 @@
   const ROUTES = [
     { re: /^\/?$/, module: 'Home', nav: 'home', title: null },
     { re: /^\/journey\/?$/, module: 'Home', nav: 'journey', section: 'journey', title: 'Journey' },
-    { re: /^\/passbook\/?$/, module: 'Home', nav: 'passbook', section: 'passbook', title: 'Passbook' },
+    { re: /^\/passbook\/?$/, module: 'Home', nav: 'passbook', section: 'passbook', title: 'The list' },
     { re: /^\/m\/([\d.]+)\/?$/, module: 'Mission', nav: null, mission: true },
     { re: /^\/review\/?$/, module: 'Review', nav: 'review', title: 'Review' },
     { re: /^\/scratchpad\/?$/, module: 'Scratch', nav: 'scratchpad', title: 'Scratchpad' },
@@ -67,13 +68,14 @@
   let currentModule = null;
   let booted = false;
 
-  function renderNotFound(message) {
-    UI.setTitle('Page not found');
+  function renderNotFound(message, broken) {
+    UI.setTitle(broken ? 'This page could not open' : 'Page not found');
     document.documentElement.dataset.route = 'notfound';
     view.replaceChildren(UI.el('div', { class: 'wrap wrap-narrow notfound' },
-      UI.el('h1', { class: 'page-title', text: 'This page is not in the passbook' }),
-      UI.el('p', { class: 'page-lead', text: message || 'The link may be old, or a character went missing. Your progress is safe.' }),
-      UI.el('a', { class: 'key canary', href: '#/', text: 'Go to the home page' })));
+      UI.el('h1', { class: 'page-title', text: broken ? 'This page could not open' : 'This page is not on the list' }),
+      UI.el('p', { class: 'page-lead', text: message || 'The link may be old or not complete. Your progress is safe.' }),
+      broken ? UI.el('button', { type: 'button', class: 'key canary', text: 'Reload the page', onClick: () => location.reload() })
+        : UI.el('a', { class: 'key canary', href: '#/', text: 'Go to the home page' })));
   }
 
   function scrollToSection(section) {
@@ -92,7 +94,7 @@
       if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    /* The tab bar has no Passbook tab: the Saldo in the header is its way in, so it carries the mark. */
+    /* The tab bar has no tab for the list: the number in the header is its way in, so it carries the mark. */
     if (nav === 'passbook') $('saldo').setAttribute('aria-current', 'page');
     else $('saldo').removeAttribute('aria-current');
   }
@@ -130,7 +132,6 @@
     setNav(r.nav);
     /* On a phone, CSS shows one section of Home at a time from this mark. */
     if (r.section) document.documentElement.dataset.section = r.section;
-    else delete document.documentElement.dataset.section;
     /* Moving between sections of Home does not rebuild it. */
     if (currentModule === 'Home' && r.module === 'Home' && booted) {
       UI.setTitle(title);
@@ -151,7 +152,7 @@
       cleanup = typeof result === 'function' ? result : null;
     } catch (e) {
       console.error(e);
-      renderNotFound('This screen hit a problem and could not open. Your progress is safe. Reload the page to try again.');
+      renderNotFound('Your progress is safe. Reload the page to try again.', true);
     }
     scrollToSection(r.section);
     afterRoute();
@@ -161,6 +162,7 @@
     /* Focus goes to the new content unless the screen already placed it, as the editor does. */
     if (booted && !view.contains(document.activeElement)) view.focus({ preventScroll: true });
     booted = true;
+    document.dispatchEvent(new CustomEvent('kenari:route', { detail: { hash: location.hash } }));
   }
 
   function teardown() {
@@ -176,13 +178,13 @@
   /** Rebuild the current screen, for example after restoring progress. */
   K.refresh = () => { currentModule = null; route(); };
 
-  /* ---------- Header: Saldo and the Review badge ---------- */
+  /* ---------- Header: how many are done, and the Review badge ---------- */
   let shownSaldo = null;
   let held = false;
   function paintSaldo(animate) {
     const n = State.doneCount();
     const box = $('saldoN');
-    const label = 'Saldo: ' + n + (n === 1 ? ' mission' : ' missions') + ' cleared. Open the passbook.';
+    const label = 'Done: ' + n + (n === 1 ? ' mission' : ' missions') + '. Open the list.';
     $('saldo').setAttribute('aria-label', label);
     if (n === shownSaldo) return;
     const up = shownSaldo !== null && n > shownSaldo;
@@ -208,16 +210,16 @@
     if (!held) paintSaldo(true);
     paintDue();
   }
-  /** On a pass, the Mission screen holds the Saldo so it ticks when the stamp lands. */
+  /** On a pass, the Mission screen holds this number so it ticks when the stamp lands. */
   K.Header = {
     hold() { held = true; },
     release() { held = false; paintSaldo(true); },
     refresh: paintHeader
   };
 
-  /* ---------- About: printed like the terms on the back of a passbook ---------- */
+  /* ---------- About ---------- */
   const REPORT_URL = 'https://github.com/JeremySubiakto/kenari-sql-lab/issues/new?template=problem.md';
-  /* The maker's link page: both labs and his LinkedIn. */
+  /* The maker's page, with his other projects. */
   const LINKS_URL = 'https://jeremysubiakto.github.io/links/';
   K.About = {
     render(host) {
@@ -253,7 +255,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    UI.toast('Progress downloaded. You can restore it from this menu on any browser.');
+    UI.toast('Progress downloaded. You can restore it from this menu in any browser.');
   }
   function restoreProgress() {
     const input = UI.el('input', { type: 'file', accept: '.json,application/json', class: 'vh', 'aria-hidden': 'true', tabindex: '-1' });
@@ -274,18 +276,18 @@
     closeMenu(true);
     const yes = await UI.confirmInPage({
       title: 'Reset your progress?',
-      body: 'This clears your cleared missions, passbook, stamps, reviews and saved queries on this device. It cannot be undone. Download your progress first if you might want it back.',
+      body: 'This deletes your finished missions, the list, your reviews and your saved queries on this device. It cannot be undone. Download your progress first if you might want it back.',
       confirm: 'Reset progress',
       cancel: 'Keep my progress',
       danger: true
     });
     if (!yes) return;
     State.reset();
-    /* The name on the finished passbook goes too: reset means this device keeps nothing. */
+    /* The name on the finished list goes too: reset means this device keeps nothing. */
     try { localStorage.removeItem('kenari.passbook.name.v1'); } catch (e) { /* storage blocked: nothing was kept */ }
     K.Review.forget();
     shownSaldo = null;
-    UI.toast('Progress reset. Your passbook is empty again.');
+    UI.toast('Progress reset. The list is empty again.');
     K.refresh();
   }
 
@@ -349,13 +351,13 @@
     $('themeBtn').setAttribute('aria-label', 'Switch to the ' + (dark ? 'light' : 'dark') + ' theme');
   }
 
-  /* On a phone, the settings come up as a sheet. The tab bar handles navigation, so only the Passbook, About and the maker's page are linked here. */
+  /* On a phone, the settings come up as a sheet. The tab bar handles navigation, so only the list, About and the maker's page are linked here. */
   function openSettingsSheet() {
     let sheet = null;
     const body = UI.el('div', {},
       UI.el('div', { class: 'sheet-group' }, settingsRows(() => sheet && sheet.close())),
       UI.el('div', { class: 'sheet-group' },
-        UI.el('a', { class: 'menu-row', href: '#/passbook' }, UI.el('span', { text: 'Open your passbook' }), UI.el('span', { text: State.doneCount() + ' cleared' })),
+        UI.el('a', { class: 'menu-row', href: '#/passbook' }, UI.el('span', { text: 'Open the list' }), UI.el('span', { text: State.doneCount() + ' done' })),
         aboutRow(),
         madeBy()));
     body.addEventListener('click', (e) => { if (e.target.closest('a')) sheet.close(); });
@@ -427,5 +429,4 @@
   try { K.Story.start(); } catch (e) { console.error(e); document.documentElement.classList.remove('st-cover'); }
   /* The page paints first. The engine loads after, and Run queues until it is ready. */
   requestAnimationFrame(() => setTimeout(() => Engine.ready, 0));
-  UI.whenIdle(() => UI.prepFlare());
 })();

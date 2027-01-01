@@ -1,0 +1,247 @@
+/* The list: printer, paper, the rank on the wall. Then the new rank. */
+
+/* ---------- 1. Measures. --pw is the width of the paper you see. The picture and the paper below it hang on this one number:
+   in the picture the paper is .375 of the width and its middle stands at .72. --u is one hole strip. ---------- */
+:root[data-look="room"] .hm-sec.hm-passbook{container-type:inline-size;max-width:none;padding:0 0 40px;scroll-margin-top:-12px;--pw:clamp(590px,48.6vw,760px);--u:calc(var(--pw)*.04286);--rim:calc(var(--u)*.1834)}
+:root[data-look="room"] .ls-in{box-sizing:border-box;width:100%;max-width:var(--page-w);margin:0 auto;padding-inline:max(var(--gutter),env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) var(--pw);column-gap:clamp(36px,5vw,88px)}
+
+/* where the browser can, the width of the page without its scroll bar counts */
+@supports (width:1cqi){:root[data-look="room"] .hm-sec.hm-passbook{--pw:clamp(590px,48.6cqi,760px)}}
+
+/* ---------- 2. The picture. Its lower edge meets the paper; a low window cuts it at the top, so that the list begins early enough. ---------- */
+:root[data-look="room"] .ls-top{position:relative;overflow:hidden;background:#04201C;box-shadow:0 3px 5px rgba(2,12,8,.4);--text:#F4EBD6;--text-2:#EDE4CC;color:#F4EBD6}
+:root[data-look="room"] .ls-top>.ls-in{height:min(var(--pw)*.5556,43.5dvh)}
+:root[data-look="room"] .ls-pic{grid-column:2;grid-row:1;position:relative;display:block}
+:root[data-look="room"] .ls-pic::before{content:"";position:absolute;bottom:0;left:50%;width:calc(var(--pw)*2.6685);height:calc(var(--pw)*.5556);margin-left:calc(var(--pw)*-1.9211);background:0 0/100% 100% no-repeat}
+:root[data-look="room"] .ls-top.is-near .ls-pic::before{background-image:url(img/place-list-damp.webp)}
+:root[data-look="room"][data-rm-dry] .ls-top.is-near .ls-pic::before{background-image:url(img/place-list-dry.webp)}
+:root[data-look="room"] .ls-top .hm-sec-head{grid-column:1;grid-row:1;position:relative;z-index:1;align-self:end;padding:0 0 34px}
+:root[data-look="room"] .ls-top .hm-sec-head p{margin-top:8px;font-size:17px;color:inherit}
+
+/* a narrow laptop: the words go up, or they would stand on the table */
+@media (max-width:1240px){:root[data-look="room"] .ls-top .hm-sec-head{padding-bottom:calc(var(--pw)*.19)}}
+/* very wide screens: the picture ends in the dark */
+@media (min-width:1960px){
+  :root[data-look="room"] .hm-sec.hm-passbook{--pw:clamp(760px,33vw,860px)}
+  :root[data-look="room"] .ls-pic::before{-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 88%,transparent)}
+}
+
+/* ---------- 3. The paper: it goes on where the paper of the picture ends ---------- */
+:root[data-look="room"] .ls-paper{grid-column:2;grid-row:1;position:relative;align-self:start;margin:-1px calc(var(--rim)*-1) 0;padding:0 var(--u) 1px;color:var(--paper-ink);--focus:#0B3F34;background:url(img/fan-left.webp) left calc(var(--u)*-.47)/var(--u) calc(var(--u)*2) repeat-y,url(img/fan-right.webp) right calc(var(--u)*-.47)/var(--u) calc(var(--u)*2) repeat-y,linear-gradient(var(--paper),var(--paper)) 50% 0/calc(100% - var(--u)*2 + 2px) 100% no-repeat}
+:root[data-look="room"] .ls-paper::before{content:"";position:absolute;z-index:1;inset:0 var(--rim) auto;height:150px;background:linear-gradient(90deg,rgba(47,34,15,.122),rgba(47,34,15,.165));-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+:root[data-look="room"] .ls-paper::after{content:"";position:absolute;top:calc(100% - 1px);left:var(--rim);right:var(--rim);height:18px;background:url(img/fan-tear.webp) 0 0/600px 18px repeat-x;pointer-events:none}
+:root[data-look="room"] .ls-table{width:100%;border-collapse:collapse;font:400 16px/1.3 var(--f-mono)}
+:root[data-look="room"] .ls-table :is(th,td){height:46px;padding:4px 0;text-align:left;vertical-align:middle}
+:root[data-look="room"] .ls-table th{height:44px;font:600 15px/1.2 var(--f-mono)}
+:root[data-look="room"] .ls-table :is(th,td):first-child{width:92px;padding-left:20px;padding-right:10px;white-space:nowrap}
+:root[data-look="room"] .ls-table :is(th,td).ls-n,:root[data-look="room"] .ls-table th:last-child{width:86px;padding-right:22px;text-align:right}
+:root[data-look="room"] .ls-table .ls-t{padding-right:16px}
+:root[data-look="room"] .ls-table tbody tr:nth-child(odd){background:var(--paper-band)}
+:root[data-look="room"] .ls-table tbody tr:nth-child(odd) td:not(:last-child){box-shadow:1px 0 var(--paper-band)}
+:root[data-look="room"] .ls-d{color:var(--paper-ink-2)}
+:root[data-look="room"] .ls-t b{font-weight:600}
+:root[data-look="room"] .ls-n{font-weight:600}
+:root[data-look="room"] .ls-wait td{color:var(--paper-ink-2)}
+:root[data-look="room"] .ls-rank .ls-t{font-weight:600}
+:root[data-look="room"] .ls-foot{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 20px;font:400 15px/1.2 var(--f-body);color:var(--paper-ink-2)}
+:root[data-look="room"] .ls-foot .tlink{min-height:44px;font-size:15.5px}
+:root[data-look="room"] .ls-foot .tlink[disabled]{opacity:.45;text-decoration:none;cursor:default}
+:root[data-look="room"] .ls-foot .tlink svg{width:13px;height:13px}
+:root[data-look="room"] .ls-foot.is-back{min-height:44px;justify-content:center;padding-bottom:6px}
+
+/* ---------- The last page. The number is four bars high, and every bar beside it carries one line. ---------- */
+:root[data-look="room"] .ls-paper.is-last h3{display:flex;align-items:center;height:44px;padding:0 20px;font:600 16px/1.2 var(--f-mono);letter-spacing:0}
+:root[data-look="room"] .ls-end{--bar:48px;display:grid;grid-template-columns:minmax(0,52%) minmax(0,1fr);column-gap:clamp(20px,2.4vw,34px);padding:0 20px;background:repeating-linear-gradient(var(--paper-band) 0 var(--bar),var(--paper) var(--bar) calc(var(--bar)*2))}
+:root[data-look="room"] .ls-big{display:block;height:calc(var(--bar)*4);width:100%;padding:9px 0;box-sizing:border-box;font:500 12px var(--f-mono);color:var(--paper-ink)}
+:root[data-look="room"] .ls-big .b{font-weight:700}
+:root[data-look="room"] .ls-big .u{opacity:.11}
+:root[data-look="room"] .ls-end .hm-sum{width:100%;border-collapse:collapse}
+:root[data-look="room"] .ls-end .hm-sum :is(th,td){height:var(--bar);padding:0;font:400 16px/1.2 var(--f-mono);color:var(--paper-ink)}
+:root[data-look="room"] .ls-end .hm-sum tr.final :is(th,td),:root[data-look="room"] .ls-end .hm-sum .rm-num{font:600 16px/1.2 var(--f-mono);letter-spacing:0}
+:root[data-look="room"] .ls-paper .hm-namebox{padding:22px 20px 0;color:var(--paper-ink-2)}
+:root[data-look="room"] .ls-paper .hm-namebox label{font:400 16px/1.3 var(--f-mono);color:var(--paper-ink)}
+:root[data-look="room"] .ls-paper .hm-name{height:64px;padding:8px 4px 0;border-bottom:1.5px solid var(--paper-ink);font:400 38px/1.2 var(--f-hand);color:var(--rm-pen)}
+:root[data-look="room"] .ls-paper .hm-name:focus{border-bottom-width:3px;background:rgba(27,42,92,.07)}
+:root[data-look="room"] .ls-paper .hm-name::placeholder{color:#59617F;font-size:27px}
+:root[data-look="room"] .ls-paper .hm-namebox p{margin-top:8px;font:400 15px/1.3 var(--f-body)}
+:root[data-look="room"] .ls-paper .hm-closing-act{margin:14px 0 0;padding:0 20px 8px;gap:4px 26px}
+:root[data-look="room"] .ls-paper .hm-closing-act .tlink{min-height:44px;font-size:16px}
+
+/* ---------- 4. The rank on the wall ---------- */
+:root[data-look="room"] .ls-side{grid-column:1;grid-row:1;padding-top:40px;max-width:430px}
+/* At 125 or 150 % a stretched picture shows its joints as hairlines. So the borders are a multiple of 4px, which is a whole number of screen dots at every usual scale, and the colour of the plate lies under them. */
+:root[data-look="room"] .ls-plate{margin:28px -10px 0;border-width:44px;border-image-width:44px;background:linear-gradient(#DED6C4,#DED6C4) 50% 45%/calc(100% - 26px) calc(100% - 26px) border-box no-repeat}
+:root[data-look="room"] .ls-plate.is-green{background-image:linear-gradient(#28604B,#28604B)}
+:root[data-look="room"] .ls-plate-l{display:block;font:600 17px/1 var(--f-display);letter-spacing:.07em;text-transform:uppercase}
+:root[data-look="room"] .ls-plate-r{display:block;margin-top:8px;font:600 44px/1.02 var(--f-display);letter-spacing:.045em;text-transform:uppercase}
+:root[data-look="room"] .ls-mark{position:relative;display:grid;place-items:center;min-height:122px;padding:14px 34px;color:var(--text-2);text-align:center;rotate:-.6deg}
+:root[data-look="room"] .ls-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke-width:1.6px;opacity:.72}
+:root[data-look="room"] .ls-mark i{position:absolute;width:9px;height:9px;opacity:.72;background:linear-gradient(currentColor,currentColor) 50% 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50% 50%/1.5px 100% no-repeat}
+:root[data-look="room"] .ls-mark i:nth-of-type(1){left:21px;top:21px}
+:root[data-look="room"] .ls-mark i:nth-of-type(2){right:21px;top:20px}
+:root[data-look="room"] .ls-mark i:nth-of-type(3){left:20px;bottom:20px}
+:root[data-look="room"] .ls-mark i:nth-of-type(4){right:22px;bottom:21px}
+:root[data-look="room"] .ls-mark b{display:block;font:700 27px/1.2 var(--f-hand)}
+:root[data-look="room"] .ls-mark p>span:last-child{display:block;font:400 19px/1.3 var(--f-hand)}
+:root[data-look="room"] .ls-tags{display:flex;flex-wrap:wrap;gap:14px 12px;margin:28px -8px 0;padding:0;list-style:none}
+:root[data-look="room"] .ls-tags li{border:16px solid transparent;padding:1px 13px;border-image:url(img/plate-small.webp) 46 fill/24px stretch;background:linear-gradient(#DED6C4,#DED6C4) 50% 50%/calc(100% - 26px) calc(100% - 25px) border-box no-repeat;color:var(--rm-enamel-ink);font:600 19px/1.15 var(--f-display);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+
+@media (max-width:999px){
+  :root[data-look="room"] .hm-sec.hm-passbook{--pw:min(calc(100vw - 28px),660px)}
+  @supports (width:1cqi){:root[data-look="room"] .hm-sec.hm-passbook{--pw:min(calc(100cqi - 28px),660px)}}
+  :root[data-look="room"] .ls-in{grid-template-columns:var(--pw);justify-content:center;padding-inline:0}
+  :root[data-look="room"] .ls-pic,:root[data-look="room"] .ls-paper{grid-column:1}
+  :root[data-look="room"] .ls-top>.ls-in{height:calc(var(--pw)*.5 + 108px)}
+  :root[data-look="room"] .ls-pic::before{height:calc(var(--pw)*.8709);width:calc(var(--pw)*1.4936);margin-left:calc(var(--pw)*-.7462)}
+  :root[data-look="room"] .ls-top.is-near .ls-pic::before{background-image:url(img/place-list-damp-tall.webp)}
+  :root[data-look="room"][data-rm-dry] .ls-top.is-near .ls-pic::before{background-image:url(img/place-list-dry-tall.webp)}
+  /* the words stand on the wall above the printer: there it is darker */
+  :root[data-look="room"] .ls-top::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(rgba(2,22,18,.86),rgba(2,22,18,.66) 26%,rgba(2,22,18,0) 50%);pointer-events:none}
+  :root[data-look="room"] .ls-top .hm-sec-head{align-self:start;padding:18px 0 0;z-index:2}
+  :root[data-look="room"] .ls-table{font-size:15px;line-height:1.26}
+  :root[data-look="room"] .ls-table th{font-size:14px}
+  :root[data-look="room"] .ls-table :is(th,td){height:48px;padding:5px 0}
+  :root[data-look="room"] .ls-table :is(th,td):first-child{width:72px;padding-left:12px;padding-right:6px;font-size:14px}
+  :root[data-look="room"] .ls-table :is(th,td).ls-n,:root[data-look="room"] .ls-table th:last-child{width:46px;padding-right:12px}
+  :root[data-look="room"] .ls-table .ls-t{padding-right:8px}
+  :root[data-look="room"] .ls-foot{padding:0 12px}
+  :root[data-look="room"] .ls-paper.is-last h3,:root[data-look="room"] .ls-paper .hm-namebox,:root[data-look="room"] .ls-paper .hm-closing-act{padding-inline:12px}
+  :root[data-look="room"] .ls-end{display:block;padding:0;background:none}
+  :root[data-look="room"] .ls-big{width:100%;height:auto;padding:12px;background:repeating-linear-gradient(var(--paper-band) 0 25%,var(--paper) 25% 50%)}
+  :root[data-look="room"] .ls-end .hm-sum tr:nth-child(odd){background:var(--paper-band)}
+  :root[data-look="room"] .ls-end .hm-sum :is(th,td){padding:0 12px}
+  :root[data-look="room"] .ls-side{grid-column:1;grid-row:2;justify-self:center;width:100%;margin-top:30px}
+}
+/* a low window of a laptop: less of the picture, closer lines */
+@media (min-width:1000px) and (max-height:799px){
+  :root[data-look="room"] .ls-top>.ls-in{height:max(205px,38dvh)}
+  :root[data-look="room"] .ls-top .hm-sec-head{padding-bottom:26px}
+  :root[data-look="room"] .ls-table :is(th,td),:root[data-look="room"] .ls-table th{height:40px;padding-block:2px}
+  :root[data-look="room"] .ls-side{padding-top:28px}
+}
+@media (min-width:1000px) and (max-width:1240px) and (max-height:799px){:root[data-look="room"] .ls-top .hm-sec-head{padding-bottom:calc(var(--pw)*.17)}}
+/* a phone on its side: no picture, the title stands on the wall and the paper begins with its torn edge */
+@media (max-width:999px) and (max-height:500px){
+  :root[data-look="room"] .ls-top{background:none;box-shadow:none;--text:inherit;--text-2:inherit;color:inherit}
+  :root[data-look="room"] .ls-top::before{content:none}
+  :root[data-look="room"] .ls-pic{display:none}
+  :root[data-look="room"] .ls-top>.ls-in{height:auto}
+  :root[data-look="room"] .ls-top .hm-sec-head{padding:16px 0 12px}
+  :root[data-look="room"] .ls-paper{margin-top:11px}
+  :root[data-look="room"] .ls-paper::before{inset:auto var(--rim) auto;bottom:calc(100% - 1px);height:12px;background:url(img/fan-top.webp) 0 100%/600px auto repeat-x;-webkit-mask:none;mask:none}
+}
+
+/* ---------- 5. The new rank. The picture is the wall from near: the plate hangs on the cream part, the words stand on the dark green below it. ---------- */
+:root[data-look="room"] dialog.rk{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;overflow:hidden;color:#F4EBD6;background:#0A2A24 url(img/place-rank-damp.webp) 50% 50%/cover no-repeat;--text:#F4EBD6;--text-2:#EDE4CC;--focus:#FFF6DF}
+:root[data-look="room"][data-rm-dry] dialog.rk{background-image:url(img/place-rank-dry.webp)}
+/* the plant recovers in room 7 */
+:root[data-look="room"]:is([data-room="5"],[data-room="6"]) dialog.rk{background-image:url(img/place-rank-withered.webp)}
+@media (max-aspect-ratio:4/5){
+  :root[data-look="room"] dialog.rk{background-image:url(img/place-rank-damp-tall.webp)}
+  :root[data-look="room"][data-rm-dry] dialog.rk{background-image:url(img/place-rank-dry-tall.webp)}
+  :root[data-look="room"]:is([data-room="5"],[data-room="6"]) dialog.rk{background-image:url(img/place-rank-withered-tall.webp)}
+}
+:root[data-look="room"] .rk-sheet{width:100%;height:100%;overflow:auto}
+/* --line: how far down the painted line runs on this screen (the picture covers it, its middle stays in the middle). Above it the plate, below it the words. */
+:root[data-look="room"] .rk-copy{--line:max(69dvh,calc(50dvh + 11.9vw));display:grid;grid-template-rows:minmax(max-content,var(--line)) minmax(max-content,1fr);justify-items:center;min-height:100%;text-align:center}
+@media (max-aspect-ratio:4/5){:root[data-look="room"] .rk-copy{--line:max(55.6dvh,calc(50dvh + 11.8vw))}}
+:root[data-look="room"] .rk-wall{display:grid;place-items:center;width:100%;padding:26px 24px 22px;box-sizing:border-box}
+/* Everything on the plate is a share of its width --w. The letters are as big as the plate allows: list.js measures how wide the whole name is (--name) and its longest word (--word), both in letter sizes.
+   One line may reach from side to side, two lines stand between the corner arcs. The bigger of the two is taken, and a name too wide for one line then breaks by itself. */
+:root[data-look="room"] .rk-plate{--w:min(50vw,88vh,960px);--b0:calc(var(--w)*.1);--b:var(--b0);--fs:calc(var(--w)*max(min(.192,.83/var(--name,7)),min(.131,.77/var(--word,5))));position:relative;box-sizing:border-box;width:var(--w);max-width:100%;min-height:calc(var(--w)*.46);display:grid;place-items:center;padding:calc(var(--w)*.054) calc(var(--w)*.083) calc(var(--w)*.045);isolation:isolate}
+@supports (width:round(5px,4px)){:root[data-look="room"] .rk-plate{--b:round(var(--b0),4px)}}
+@media (max-aspect-ratio:4/5){:root[data-look="room"] .rk-plate{--w:min(86vw,640px)}}
+:root[data-look="room"] .rk-plate::before{content:"";position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:url(img/plate-rank.webp) 180 fill/var(--b) stretch;background:linear-gradient(#DED6C4,#DED6C4) 50% 45%/calc(100% - var(--b)*.6) calc(100% - var(--b)*.6) no-repeat}
+:root[data-look="room"] .rk-plate.is-last::before{border-image-source:url(img/plate-rank-green.webp);background-image:linear-gradient(#28604B,#28604B)}
+:root[data-look="room"] .rk-screw{position:absolute;width:calc(var(--b)*.29);aspect-ratio:1;margin:calc(var(--b)*-.145);background:url(img/screw.webp) 0 0/100% 100% no-repeat;left:calc(var(--b)*.544);top:calc(var(--b)*.544);rotate:-24deg}
+:root[data-look="room"] .rk-screw:nth-of-type(2){left:auto;right:calc(var(--b)*.544);rotate:12deg}
+:root[data-look="room"] .rk-screw:nth-of-type(3){top:auto;bottom:calc(var(--b)*.544);rotate:38deg}
+:root[data-look="room"] .rk-screw:nth-of-type(4){left:auto;right:calc(var(--b)*.544);top:auto;bottom:calc(var(--b)*.544);rotate:-7deg}
+:root[data-look="room"] .rk-plate.is-coming .rk-screw{opacity:0}
+:root[data-look="room"] .rk-plate .rk-rank{font:600 var(--fs)/.98 var(--f-display);letter-spacing:.035em;text-transform:uppercase;color:#14231F;text-wrap:balance}
+:root[data-look="room"] .rk-lv{display:block;margin-bottom:.42em;font:600 calc(var(--w)*.0375)/1 var(--f-display);letter-spacing:.09em;color:var(--rm-enamel-ink)}
+:root[data-look="room"] .rk-plate.is-last :is(.rk-rank,.rk-lv){color:#F3ECD6}
+:root[data-look="room"] .rk-below{width:100%;box-sizing:border-box;padding:clamp(28px,5.4vh,52px) 24px clamp(10px,2.4vh,24px);--hair-2:rgba(244,235,214,.5);background:linear-gradient(rgba(1,28,22,0),rgba(1,28,22,.62) 46px)}
+:root[data-look="room"] :is(.rk-can,.rk-held){text-wrap:balance}
+:root[data-look="room"] .rk-can{font-size:20px;line-height:1.4;color:#F4EBD6}
+:root[data-look="room"] .rk-held{margin-top:4px;color:#EDE4CC;font-size:16px}
+:root[data-look="room"] .rk-act{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 24px;margin:clamp(14px,2.5vh,24px) 0 0}
+:root[data-look="room"] .rk-share{min-height:54px}
+:root[data-look="room"] .rk-foot{margin:20px 0 0;font-size:17px;color:#F4EBD6}
+/* a small window that is not upright: the plate gets most of the width, as long as the words below it stay in view */
+@media (max-width:760px){:root[data-look="room"] .rk-plate{--w:min(calc(100vw - 48px),104vh)}}
+/* a phone: as wide as the screen, as high as its words, and every line stands between the corner arcs */
+@media (max-width:760px) and (max-aspect-ratio:1/1){
+  :root[data-look="room"] .rk-wall{padding:14px 12px 10px}
+  :root[data-look="room"] .rk-plate{--w:calc(100vw - 24px);--b0:calc(var(--w)*.126);--fs:calc(var(--w)*max(min(.2255,.712/var(--name,7)),min(.19,.712/var(--word,5))));padding:calc(var(--w)*.09) calc(var(--w)*.14) calc(var(--w)*.088);min-height:0}
+  :root[data-look="room"] .rk-plate.is-last{padding-bottom:calc(var(--w)*.108)}   /* its Q reaches lower */
+  :root[data-look="room"] .rk-lv{font-size:calc(var(--w)*.055)}
+  :root[data-look="room"] .rk-below{padding:clamp(18px,4.4vh,40px) 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+  :root[data-look="room"] .rk-can{font-size:18px}
+  :root[data-look="room"] .rk-go{width:100%}
+  :root[data-look="room"] .rk-act{margin-top:auto;padding-top:16px;gap:12px}
+  :root[data-look="room"] .rk-share{min-height:50px}
+  :root[data-look="room"] .rk-foot{margin-top:12px;font-size:15.5px}
+}
+@media (max-height:680px) and (min-aspect-ratio:4/5){
+  :root[data-look="room"] .rk-below{padding-top:26px;padding-bottom:4px}
+  :root[data-look="room"] .rk-can{font-size:18px}
+  :root[data-look="room"] .rk-act{margin-top:11px}
+  :root[data-look="room"] .rk-foot{margin-top:9px;font-size:16px}
+}
+@media (max-height:520px) and (min-aspect-ratio:4/5){
+  :root[data-look="room"] .rk-below{padding-top:18px}
+  :root[data-look="room"] .rk-act{margin-top:8px}
+}
+/* the last sign has one line more below its keys */
+@media (min-height:681px) and (max-height:780px) and (min-aspect-ratio:4/5){
+  :root[data-look="room"] .rk-below:has(.rk-xl){padding-top:24px;padding-bottom:8px}
+  :root[data-look="room"] .rk-below:has(.rk-xl) .rk-act{margin-top:12px}
+  :root[data-look="room"] .rk-below:has(.rk-xl) .rk-foot{margin-top:11px}
+}
+@media (min-height:450px) and (max-height:680px) and (min-aspect-ratio:4/5){
+  :root[data-look="room"] .rk-below:has(.rk-xl){padding-top:12px}
+  :root[data-look="room"] .rk-below:has(.rk-xl) .rk-act{margin-top:7px}
+  :root[data-look="room"] .rk-below:has(.rk-xl) .rk-foot{margin-top:7px}
+}
+/* a phone on its side: plate, one line and both keys fit without scrolling */
+@media (max-height:449px){
+  :root[data-look="room"] .rk-wall{padding:10px 24px}
+  :root[data-look="room"] .rk-plate{--w:min(50vw,104vh)}
+  :root[data-look="room"] .rk-below{padding:13px 24px 0}
+  :root[data-look="room"] .rk-can{font-size:15px;line-height:1.3}
+  :root[data-look="room"] .rk-act{margin-top:6px}
+  :root[data-look="room"] .rk-go{min-height:46px;padding-block:1px 9px}
+  :root[data-look="room"] .rk-go-s{display:none}
+  :root[data-look="room"] .rk-share{min-height:46px;padding-block:1px 9px}
+}
+
+/* ---------- 6. Print: the paper alone, with its bars. Forced colours, reduced motion. ---------- */
+@media print{
+  :root[data-look="room"] .ls-paper.is-last>h3::before{content:"Kenari Collection SQL Lab";margin-right:1.4em}
+  :root[data-look="room"] .hm-sec.hm-passbook{--pw:660px;padding:0}
+  :root[data-look="room"] .ls-top{display:none}
+  :root[data-look="room"] .ls-in{display:block;max-width:none;padding:0}
+  :root[data-look="room"] .ls-paper{--paper:#fff;width:auto;margin:0 auto;padding:0!important;background:none}
+  :root[data-look="room"] .ls-paper::before,:root[data-look="room"] .ls-paper::after,:root[data-look="room"] .ls-foot,:root[data-look="room"] .ls-paper .hm-closing-act,:root[data-look="room"] .ls-paper .hm-namebox p,:root[data-look="room"] .ls-mark{display:none}
+  :root[data-look="room"] .ls-end,:root[data-look="room"] .ls-big,:root[data-look="room"] .ls-end tr,:root[data-look="room"] .ls-table tr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root[data-look="room"] .ls-paper .hm-name::placeholder{color:transparent}
+  :root[data-look="room"] .ls-side{max-width:none;margin-top:26px;padding:0 20px}
+  :root[data-look="room"] .ls-side :is(.ls-plate,.ls-tags li){border:0;border-image:none;margin-inline:0;padding:0;background:none;text-align:left;color:#000}
+  :root[data-look="room"] .ls-plate>*{margin:0}
+  :root[data-look="room"] .ls-tags{margin:14px 0 0;gap:4px 24px}
+}
+@media (forced-colors:active){
+  :root[data-look="room"] .ls-pic{display:none}
+  :root[data-look="room"] .ls-top>.ls-in{height:auto;padding-block:20px 16px}
+  :root[data-look="room"] .ls-paper::after{content:none}
+  :root[data-look="room"] .ls-big{background:none;color:CanvasText}
+  :root[data-look="room"] .ls-plate.is-green{border-image-source:none}
+  :root[data-look="room"] :is(.ls-paper,dialog.rk,.rk-below){background-image:none}
+  :root[data-look="room"] .ls-paper{border:1px solid CanvasText}
+  :root[data-look="room"] .ls-plate{padding:14px}
+  :root[data-look="room"] .ls-plate>*{margin:0}
+  :root[data-look="room"] .ls-plate,:root[data-look="room"] .ls-tags li,:root[data-look="room"] .rk-plate{border:1px solid CanvasText;border-image:none}
+  :root[data-look="room"] .rk-screw,:root[data-look="room"] .rk-plate::before{display:none}
+  :root[data-look="room"] .rk-plate .rk-rank,:root[data-look="room"] .rk-lv{color:CanvasText}
+}

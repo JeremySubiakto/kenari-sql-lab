@@ -1210,12 +1210,12 @@ ORDER BY bk.snapshot_month;`,
       },
       {
         id: '9.18',
-        phone: [[`in the table above`, `in the table in the Brief`]],
+        phone: [[`in the table on the left`, `in the table in the Brief`]],
         exam: true,
         title: 'Exam: system test pack',
         from: 'Maya, UAT lead',
         teach: `<table class="plain"><tr><th>check_name</th><th>Tests</th><th>Fails when</th></tr><tr><td><code>kol_vs_dpd</code></td><td>All loans</td><td>Kol 1 to 5 doesn't fit <code>dpd</code> 0, 1-90, 91-120, 121-180, 181+</td></tr><tr><td><code>overdue_no_collector</code></td><td><code>dpd</code> above 0, not Written Off</td><td>No active assignment (<code>unassigned_date</code> empty)</td></tr><tr><td><code>double_assigned_loans</code></td><td>Loans with active assignments</td><td>Two or more</td></tr><tr><td><code>snapshot_gaps</code></td><td>Loans with snapshots</td><td>Under 10 rows</td></tr><tr><td><code>balance_breaks</code></td><td>All loans</td><td><code>loan_id</code>, <code>outstanding</code> not in 2026-10 snapshot (<code>EXCEPT</code>)</td></tr><tr><td><code>missing_feed_runs</code></td><td>Every date 2026-01-01 to 2026-10-31, per [[feed]]</td><td>No <code>batch_runs</code> row</td></tr><tr><td><code>loaded_above_sent</code></td><td>All runs</td><td><code>rows_loaded</code> above <code>rows_sent</code></td></tr></table>`,
-        task: 'The meeting is tonight. One query, one row per check in the table above, same names: <code>check_name</code>, <code>rows_tested</code>, <code>failed_rows</code>. No failures means 0, not a missing row. Build the dates with <code>WITH RECURSIVE</code>, every <code>WITH</code> at the very top.',
+        task: 'The meeting is tonight. One query, one row per check in the table on the left, same names: <code>check_name</code>, <code>rows_tested</code>, <code>failed_rows</code>. No failures means 0, not a missing row. Build the dates with <code>WITH RECURSIVE</code>, every <code>WITH</code> at the very top.',
         solution: `WITH RECURSIVE calendar(run_date) AS (
   SELECT '2026-01-01'
   UNION ALL
@@ -1326,13 +1326,13 @@ FROM batch_runs r;`,
       },
       {
         id: '9.19',
-        phone: [[`the list above`, `the list in the Brief`]],
+        phone: [[`the list on the left`, `the list in the Brief`]],
         exam: true,
         type: 'fix',
         title: 'Exam: production bug',
         from: 'Budi, Field Collection lead',
         teach: '<p>The query runs without an error and has five bugs. Copy the inner <code>SELECT</code> of a step and run it alone to see what it returns. Cases are active assignments on loans not written off.</p><ul><li><code>oct_cash</code>: payments on those loans from 2026-10-01</li><li><code>stale_cases</code>: last Call, WhatsApp or Visit before 2026-10-15, or none</li><li><code>team_stale_pct</code>: all stale cases as a percent of all cases, 1 decimal</li><li><code>silent_in_oct</code>: 1 if the collector logged nothing from 2026-10-01, otherwise 0</li></ul>',
-        task: `This report on my team went to Citra, and it's wrong. Fix it before she uses it. One row per Field collector, zeros included, largest <code>active_balance</code> first. Keep the columns, but each one must hold what the list above says.`,
+        task: `This report on my team went to Citra, and it's wrong. Fix it before she uses it. One row per Field collector, zeros included, largest <code>active_balance</code> first. Keep the columns, but each one must hold what the list on the left says.`,
         starter: `WITH latest AS (
   SELECT a.loan_id, a.activity_date,
     ROW_NUMBER() OVER (ORDER BY a.activity_date DESC, a.activity_id DESC) AS rn

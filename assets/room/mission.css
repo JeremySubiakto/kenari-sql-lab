@@ -1,0 +1,625 @@
+/* The mission at the desk. A picture of the room from the chair stands behind everything, and whatever you read, press or type lies or
+   stands on that desk. Laptop: the lesson on the left, the computer on the right with the request taped to it, the paper comes out below.
+   Sections: 1 the desk, 2 laptop: places and heights, 3 the lesson, 4 the request, 5 the computer, 6 in front of it, 7 the paper,
+   8 help and hints, 9 questions, 10 review, 11 wide and narrow laptops, 12 phone, 13 forced colours, reduced motion.
+   Pictures of its own: desk-view-*, case, case-n and case-tape-*. */
+
+/* ---------- 1. The desk: night and day, damp and dry (from room 5), wide and upright. Only the one that shows is loaded. ---------- */
+:root[data-look="room"]{--msc-desk:url(img/desk-view-damp-night.webp)}
+:root[data-look="room"][data-rm-dry]{--msc-desk:url(img/desk-view-dry-night.webp)}
+:root[data-look="room"][data-theme="light"]{--msc-desk:url(img/desk-view-damp-day.webp)}
+:root[data-look="room"][data-theme="light"][data-rm-dry]{--msc-desk:url(img/desk-view-dry-day.webp)}
+@media (max-width:999px){
+  :root[data-look="room"]{--msc-desk:url(img/desk-view-damp-night-tall.webp)}
+  :root[data-look="room"][data-rm-dry]{--msc-desk:url(img/desk-view-dry-night-tall.webp)}
+  :root[data-look="room"][data-theme="light"]{--msc-desk:url(img/desk-view-damp-day-tall.webp)}
+  :root[data-look="room"][data-theme="light"][data-rm-dry]{--msc-desk:url(img/desk-view-dry-day-tall.webp)}
+}
+:root[data-look="room"] .ms{isolation:auto;background:none}
+/* it stands still behind the whole window, the header lies over its upper edge */
+:root[data-look="room"] .ms::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:#24170D var(--msc-desk) 50% 0/cover no-repeat}
+:root[data-look="room"]:not([data-room]) .ms::before{background-image:none}
+/* the wall of the other pages is behind it: a visit that begins here does not load it */
+:root[data-look="room"][data-route="mission"] body::before{background-image:none}
+/* checkpoint, final exam: written over the title with the pen */
+:root[data-look="room"] .ms-tag{display:block;margin:0 0 -1px;padding:0;border-radius:0;box-shadow:none;color:var(--rm-pen);font:400 22px/1.2 var(--f-hand);letter-spacing:0}
+/* Level 0: nobody is on the phone yet. The request is the note Tono left, so it is his note paper and his hand, without the red phone. */
+:root[data-look="room"] .msc-note{--msc-slip-c:#EFDCA6}
+:root[data-look="room"] .msc-note .ticket{--ground:#EFDCA6}
+:root[data-look="room"] .msc-note .tk-avatar{display:none}
+:root[data-look="room"] .msc-note .tk-top .msc-hand{color:var(--rm-pen);font:400 22px/1.1 var(--f-hand)}
+
+/* The case the monitor stands on, by day and by night. The frame of the monitor and its colour come from base.css. */
+:root[data-look="room"]{--msc-casing:url(img/case.webp);--u-msc-casing:#CDB384}
+:root[data-look="room"][data-theme="dark"]{--msc-casing:url(img/case-n.webp);--u-msc-casing:#D2A570}
+@media (min-width:1000px){
+  /* ---------- 2. Laptop: places and heights ---------- */
+  :root[data-look="room"]{--msc-s:clamp(376px,35vw,610px);--msc-w:min(100vw - 484px,clamp(560px,52vw,880px));--msc-gap:clamp(22px,2.6vw,54px);--msc-l:calc((100vw - var(--msc-s) - var(--msc-w) - var(--msc-gap))*.5);--msc-in:22px}
+  /* The right half from top to bottom: air, the slip, the computer (rim, status, glass, jaw, foot, case), then the place in front of it
+     (--msc-low at least), where the tables lie and the paper comes out. mission.js counts how many lines the glass gets (--msc-lines) and
+     how tight everything has to be: .msc-f1 to .msc-f5, each takes a little from every part. Without the script the window decides. */
+  :root[data-look="room"] .ms{--msc-lines:7;--msc-top:16px;--msc-rim:24px;--msc-bar:36px;--msc-lh:26px;--msc-pad:11px;--msc-jaw:32px;--msc-foot:9px;--msc-case:72px;--msc-key:48px;--msc-tape:64px;--msc-over:10px;--msc-low:150px;
+    --msc-font:15px;--msc-pt:12px;--msc-th:33px;--msc-row:28px;--msc-pf:36px;--msc-pe:24px;--msc-glass:calc(var(--msc-lines)*var(--msc-lh) + 2*var(--msc-pad));
+    grid-template-columns:calc(var(--msc-l) + var(--msc-s) + var(--msc-gap)*.5) minmax(0,1fr)}
+  :root[data-look="room"] .ms.msc-f1{--msc-top:14px;--msc-rim:22px;--msc-bar:34px;--msc-lh:24px;--msc-pad:9px;--msc-jaw:26px;--msc-foot:8px;--msc-case:66px;--msc-key:46px;--msc-tape:56px;--msc-pt:9px;--msc-th:28px;--msc-row:25px;--msc-pf:32px;--msc-pe:6px}
+  :root[data-look="room"] .ms.msc-f2{--msc-top:12px;--msc-rim:20px;--msc-bar:0px;--msc-pad:8px;--msc-jaw:20px;--msc-foot:7px;--msc-case:62px;--msc-key:44px;--msc-tape:48px;--msc-pt:8px;--msc-th:27px;--msc-row:25px;--msc-pf:30px;--msc-pe:6px}
+  :root[data-look="room"] .ms.msc-f3{--msc-top:10px;--msc-rim:18px;--msc-pad:7px;--msc-jaw:17px;--msc-foot:6px;--msc-case:58px;--msc-key:42px;--msc-tape:42px;--msc-over:9px;--msc-pe:4px}
+  :root[data-look="room"] .ms.msc-f4{--msc-top:8px;--msc-rim:15px;--msc-lh:23px;--msc-pad:6px;--msc-jaw:14px;--msc-foot:5px;--msc-case:54px;--msc-key:40px;--msc-tape:38px;--msc-over:8px;--msc-pt:6px;--msc-th:26px;--msc-row:24px;--msc-pf:28px;--msc-pe:2px}
+  :root[data-look="room"] .ms.msc-f5{--msc-top:6px;--msc-rim:12px;--msc-lh:22px;--msc-pad:5px;--msc-jaw:12px;--msc-case:51px;--msc-key:38px;--msc-tape:36px;--msc-pt:5px;--msc-th:25px;--msc-pf:27px;--msc-pe:0px}
+  :root[data-look="room"] .ms-learn{padding:0 calc(var(--msc-gap)*.5) 0 var(--msc-l)}
+  /* the shadow of the sheet sticks out a little: no scroll bar for that */
+  :root[data-look="room"] .ms-learn{overflow-x:hidden}
+  :root[data-look="room"] .ms-do{padding:0 var(--msc-l) 0 calc(var(--msc-gap)*.5)}
+  :root[data-look="room"] .ms-learn-in{max-width:none;margin:0;padding:12px 0 40px}
+  :root[data-look="room"] .ms:not(.is-quiz) :is(.ms-stage,.ms-upper,.ms-upper-in){display:contents}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-do{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(var(--msc-low),1fr);padding-top:var(--msc-top)}
+  /* a window too low for all of it: the right half scrolls */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-do.msc-scrolls{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(244,235,214,.5) transparent}
+
+  /* ---------- 3. The level on the wall, the lesson on its sheet ---------- */
+  :root[data-look="room"] :is(.ms-where,.msc-row){--ground:#0B2A24;--text:#F4EBD6;--text-2:#E8DFC7;--text-3:#DCD3B9;--hair:rgba(244,235,214,.3);--hair-2:rgba(244,235,214,.5);--verd:#8ED6A4;--medal-rest:#B9C4AC;--focus:#FFF6DF;--code-bg:rgba(20,12,4,.42);color:var(--text)}
+  :root[data-look="room"] .ms-where{align-items:center;height:26px;font-size:15px}
+  :root[data-look="room"] .ms-where-t{margin-left:-5px;padding-left:5px;flex:1 1 0;flex-direction:row;flex-wrap:wrap;gap:0 16px;height:22px;line-height:22px;overflow:hidden}
+  :root[data-look="room"] .ms-lv{max-width:100%;margin:0 -5px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  :root[data-look="room"] .ms-lv:focus-visible{outline-offset:-2px;border-radius:4px}
+  :root[data-look="room"] .ms-nav-a{height:26px;padding:0 6px;box-shadow:none;font-size:14px;color:var(--text)}
+  :root[data-look="room"] .ms-nav-a:hover{box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+  :root[data-look="room"] .msc-row{display:flex;align-items:center;gap:12px;height:30px}
+  :root[data-look="room"] .ms-dots{flex:1 1 0;min-width:0;flex-wrap:nowrap;margin:0 0 0 -5px}
+  :root[data-look="room"] .ms-dot{flex:0 1 24px;min-width:0;height:30px}
+  :root[data-look="room"] .ms-prog{flex:none;margin:0;padding:0;border:0;font-size:14px;color:var(--text-2)}
+  :root[data-look="room"] .msc-sheet{margin-top:12px;padding:26px 32px 34px}
+  :root[data-look="room"] .ms-head{margin-top:0}
+  :root[data-look="room"] .ms-teach{margin-top:14px;font-size:17.5px}
+  :root[data-look="room"] .msc-sheet code.msc-long{white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  :root[data-look="room"] .msc-sheet table.plain{font-size:15.5px}
+  :root[data-look="room"] .msc-sheet table.plain :is(td,th){padding-inline:0 9px}
+  :root[data-look="room"] .msc-sheet table.plain code.msc-long,:root[data-look="room"] .msc-sheet table.plain code{padding-inline:4px;font-size:14px;white-space:normal;overflow-wrap:normal}
+  /* a table wider than the sheet scrolls in its own box. Nothing here may change the width of that box, or it measures itself again without end. */
+  :root[data-look="room"] .msc-sheet .rich-frame{margin-block:.72em}
+  :root[data-look="room"] .msc-sheet .rich-tbl{overflow-x:auto;scrollbar-width:none}
+  :root[data-look="room"] .msc-sheet .rich-tbl table.plain{margin-block:0}
+  :root[data-look="room"] .msc-sheet .rich-frame.can-scroll{padding-bottom:42px}
+  :root[data-look="room"] .msc-sheet .rich-frame .lg-morecols[hidden]{display:none}
+  :root[data-look="room"] .is-quiz .ms-q-code .codeblock pre{white-space:pre-wrap;overflow-wrap:anywhere}
+  :root[data-look="room"] .msc-sheet .ms-ex-mc code.ms-ex-sql{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+
+  /* ---------- 4. The request: a slip taped to the top of the monitor, the sample of the answer beside it ---------- */
+  /* a longer request scrolls on its slip, or the query would lose its place */
+  :root[data-look="room"] .ms-ticket{grid-row:1;z-index:5;max-height:var(--msc-slip,calc((100dvh - var(--topbar-h))*.3));display:grid;grid-template-rows:minmax(0,1fr);margin:0 24px calc(var(--msc-over)*-1)}
+  :root[data-look="room"] .ms-ticket>.tk-main{min-height:0;overflow:auto;scrollbar-width:none}
+  :root[data-look="room"] .ms-ticket>.tk-main[data-more]{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent calc(100% - 14px));mask-image:linear-gradient(#000 calc(100% - 44px),transparent calc(100% - 14px))}
+  :root[data-look="room"] .ms-ticket::after{content:"";position:absolute;inset:auto 0 calc(var(--msc-tape)*-.39);height:var(--msc-tape);pointer-events:none;background:url(img/case-tape-left.webp) 5% 0/auto 100% no-repeat,url(img/case-tape-right.webp) 95% 0/auto 100% no-repeat}
+  :root[data-look="room"] .ms-ticket .tk-main{padding:14px 20px 28px}
+  :root[data-look="room"] .ms-ticket.stub-open{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  :root[data-look="room"] .ms-ticket .tk-stub{border:0;padding:0}
+  :root[data-look="room"] .ms-ticket.stub-open .tk-stub{min-height:0;padding:10px 18px 26px 4px;overflow:auto;scrollbar-width:none}
+  :root[data-look="room"] .ms-ticket .ms-stub-t{min-height:28px;padding:4px 2px;font-size:15px}
+  :root[data-look="room"] .ms-ticket .ms-stub-b{padding:0}
+  :root[data-look="room"] .ms-ticket.stub-open:not(:has(.tk-stub .has-more)) .tk-wanted{display:none}
+  /* closed, its button stands in the same corner as the sample itself, on the line of the name */
+  :root[data-look="room"] .ms-ticket.has-stub:not(.stub-open) .tk-stub{position:absolute;right:18px;top:11px}
+  :root[data-look="room"] .ms-ticket.has-stub:not(.stub-open) .ms-stub-t{width:auto}
+  :root[data-look="room"] .ms-ticket.has-stub:not(.stub-open) .tk-top{flex-wrap:nowrap;padding-right:222px;text-wrap:balance}
+  /* The mark comes when the mission is done. Its place is free from the start, so nothing moves: below the sample, at the end of the
+     line with the columns, or in the lower margin between the two tapes. Without a sample it stands on the line of the name. */
+  :root[data-look="room"] .ms-ticket .tk-closed{right:18px;top:13px;bottom:auto}
+  :root[data-look="room"] .ms-ticket.has-stub .tk-closed.tk-closed{right:20px;top:auto;bottom:25px}
+  :root[data-look="room"] .ms:not(.msc-f1,[data-type="order"]) .ms-ticket.has-stub:not(.stub-open) .tk-wanted::after{content:"";flex:0 0 156px;height:27px;margin-top:-1px}
+  :root[data-look="room"] .ms-ticket:has(>.tk-closed)>.tk-main[data-more]{-webkit-mask-image:linear-gradient(#000 calc(100% - 68px),transparent calc(100% - 44px));mask-image:linear-gradient(#000 calc(100% - 68px),transparent calc(100% - 44px))}
+  /* a request that brings a table: words and table side by side */
+  :root[data-look="room"] .ms-ticket.has-stub:not(.stub-open) .tk-task .rich:has(>table){columns:2;column-gap:26px}
+  :root[data-look="room"] .ms-ticket.has-stub:not(.stub-open) .tk-task .rich:has(>.msc-words){columns:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px}
+  :root[data-look="room"] .ms-ticket .tk-task .rich>table{align-self:start;min-width:190px;margin-block:2px 4px;break-inside:avoid}
+  :root[data-look="room"] .ms-ticket .tk-task table.plain code{font-size:14px}
+  :root[data-look="room"] .ms-ticket:has(.tk-task table) .tk-wanted{display:none}
+  /* Tighter: the columns wait behind the button with the sample, and name and words run on in one paragraph around the phone. */
+  :root[data-look="room"] .msc-f1 .ms-ticket .tk-main{padding:10px 20px 21px}
+  :root[data-look="room"] .msc-f1 .ms-ticket .tk-task{font-size:15.5px;line-height:1.4}
+  :root[data-look="room"] .msc-f1 .ms-ticket .tk-wanted{display:none}
+  :root[data-look="room"] .msc-f1 .ms-ticket.stub-open .tk-stub{padding:6px 18px 20px 4px}
+  :root[data-look="room"] .msc-f1 .ms-ticket .tk-task table.plain :is(td,th){padding-block:1px;line-height:1.3}
+  :root[data-look="room"] .msc-f1 .ms-ticket.has-stub:not(.stub-open) .tk-stub{top:6px}
+  :root[data-look="room"] .msc-f1 .ms-ticket.msc-runs .tk-main{font-size:15.5px;line-height:1.4}
+  :root[data-look="room"] .msc-f1 .ms-ticket.msc-runs .tk-top{display:contents}
+  :root[data-look="room"] .msc-f1 .ms-ticket.msc-runs .tk-top>span:last-child::after{content:":\00a0 "}
+  :root[data-look="room"] .msc-f1 .ms-ticket.msc-runs :is(.tk-task,.tk-task>.rich,.tk-task>.rich>p:first-child){display:inline}
+  :root[data-look="room"] .msc-f1 .ms-ticket.msc-runs .tk-avatar{float:left;width:46px;height:35px;margin:-1px 9px 0 -5px}
+  :root[data-look="room"] .msc-f1 .ms-ticket.msc-runs.has-stub .tk-main::before{content:"";float:right;width:222px;height:16px}
+  :root[data-look="room"] .msc-f1 .ms-ticket .tk-closed.tk-closed{right:calc(5% + 34px);top:auto;bottom:1px;padding-right:26px;background-size:21px 19px;font-size:21px}
+  :root[data-look="room"] .ms .ms-ticket:has(.msc-words) .tk-closed.tk-closed{right:auto;left:calc(5% + 54px)}
+  :root[data-look="room"] .msc-f1 .ms-ticket:has(>.tk-closed)>.tk-main[data-more]{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent calc(100% - 16px));mask-image:linear-gradient(#000 calc(100% - 44px),transparent calc(100% - 16px))}
+  :root[data-look="room"] .msc-f1 .ms-ticket .tk-task :is(ul,ol){columns:2;column-gap:30px}
+  :root[data-look="room"] .msc-f1 .ms-ticket .tk-task li{margin:0;break-inside:avoid}
+  :root[data-look="room"] .msc-f3 .ms-ticket .tk-main{padding:8px 18px 19px}
+  :root[data-look="room"] .msc-f3 .ms-ticket.has-stub:not(.stub-open) .tk-stub{top:4px}
+  :root[data-look="room"] .msc-f4 .ms-ticket .tk-main{padding:6px 18px 17px}
+  :root[data-look="room"] .msc-f4 .ms-ticket :is(.tk-task,.tk-main){line-height:1.36}
+  :root[data-look="room"] .msc-f4 .ms-ticket.has-stub:not(.stub-open) .tk-stub{top:2px}
+  :root[data-look="room"] .msc-f5 .ms-ticket .tk-main{padding-bottom:14px}
+  /* in the lowest windows a table or a list on the slip has its lines closer, so that the answer below gets one more row */
+  :root[data-look="room"] .msc-f5 .ms-ticket .tk-task table.plain :is(td,th){padding-block:0;line-height:1.24}
+  :root[data-look="room"] .msc-f5 .ms-ticket .tk-task table.plain code{padding:0;background:none}
+  :root[data-look="room"] .msc-f5 .ms-ticket:has(.tk-task :is(ul,ol)) :is(.tk-main,.tk-task){font-size:15px;line-height:1.28}
+  /* Tono's note hangs by its own two strips of tape */
+  :root[data-look="room"] .msc-note .ms-ticket::before{inset:-14px;border-image:url(img/note.webp) 166 fill/48px stretch;background:linear-gradient(#EFDCA8,#EFDCA8) 50%/calc(100% - 36px) calc(100% - 36px) no-repeat}
+  :root[data-look="room"] .msc-note .ms-ticket::after{content:none}
+  :root[data-look="room"] .msc-note .ms-ticket .tk-main{padding-left:28px}
+  :root[data-look="room"] .msc-note .ms-ticket.has-stub:not(.stub-open) .tk-stub{right:26px}
+  :root[data-look="room"] .msc-f1.msc-note .ms-ticket.msc-runs.has-stub .tk-main::before{width:238px}
+
+  /* ---------- 5. The computer: the monitor, and the flat case it stands on. The keys are on the case. It keeps its size when the paper comes. ---------- */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-dock{grid-row:3;z-index:3;max-width:none;margin:0;padding:0}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-mc{isolation:isolate;box-sizing:border-box;height:calc(var(--msc-rim) + var(--msc-bar) + var(--msc-glass) + var(--msc-jaw) + var(--msc-foot) + var(--msc-case));padding:var(--msc-rim) calc(var(--msc-rim) + var(--msc-in)) 0;border:0;border-image:none;border-radius:0;background:none;box-shadow:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-mc::before{content:"";position:absolute;z-index:-1;inset:0 var(--msc-in) calc(var(--msc-case) + var(--msc-foot));box-sizing:border-box;border:1px solid transparent;padding:calc(var(--msc-rim) - 4px) calc(var(--msc-rim) - 4px) calc(var(--msc-jaw) - 4px);border-image:var(--rm-frame) 168 168 232/calc(var(--msc-rim)*1.615) calc(var(--msc-rim)*1.615) calc(var(--msc-jaw)*1.381)/.5px stretch;border-radius:14px;background:var(--rm-glass) center/cover content-box no-repeat,linear-gradient(var(--mc),var(--mc)) content-box no-repeat,linear-gradient(var(--rm-plastic-flat),var(--rm-plastic-flat)) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat border-box;box-shadow:0 5px 6px rgba(0,0,0,.5)}
+  /* badge and knobs, where the jaw is high enough */
+  :root[data-look="room"] .ms:not(.is-quiz,.msc-f2) .ms-mc::after{content:"";position:absolute;inset:auto calc(var(--msc-in) + 30px) calc(var(--msc-case) + var(--msc-foot) + var(--msc-jaw)*.5 - 11px);height:21px;pointer-events:none;background:url(img/badge.webp) 0 50%/auto 18px no-repeat,url(img/knobs.webp) 100% 50%/auto 21px no-repeat}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-mc>.ms-keys{position:relative;z-index:-2;flex:none;align-items:flex-start;height:var(--msc-case);min-height:0;margin:calc(var(--msc-jaw) + var(--msc-foot)) calc(-1*(var(--msc-rim) + var(--msc-in))) 0;padding:calc((var(--msc-case) - var(--msc-key))*.2) 20px 0;border:0 solid transparent;border-image:var(--msc-casing) 60 150 56 fill/30px 75px 28px/30px 17px 28px stretch;background:linear-gradient(var(--u-msc-casing),var(--u-msc-casing)) 50%/calc(100% - 8px) calc(100% - 14px) no-repeat}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-keys>*{flex-shrink:0}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-keys :is(.key,.key.big){min-height:var(--msc-key)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-keys .ghost{min-height:calc(var(--msc-key) - 4px)}
+  :root[data-look="room"] .ms-keys .ms-enter{line-height:calc(var(--msc-key) - 4px)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-keys .key.big{flex-shrink:1;font-size:17px;padding-inline:22px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-keys :is(.key,.key.canary):focus-visible{outline-offset:1px}
+  :root[data-look="room"] .ms-keys .ms-enter{margin-right:6px}
+  /* the status: on the glass over the query, or, where every line counts, on the case between the keys */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-mc>.ms-bar{flex:none;height:var(--msc-bar);min-height:0;padding-block:0}
+  :root[data-look="room"] .ms-keys>.ms-bar{flex:1 1 0;min-width:0;height:calc(var(--msc-key) - 5px);min-height:0;gap:9px;padding:0 4px 0 8px;border:0;background:none}
+  :root[data-look="room"] .ms-keys>.ms-bar :is(.ms-status,.ms-note){color:#2A2015;font-size:15px;line-height:1.16}
+  :root[data-look="room"] .ms-keys>.ms-bar~.sp,:root[data-look="room"] .ms-keys>.ms-bar .ms-note:not(:has(button)){display:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-edbox{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden;--ed-max-h:none}
+  :root[data-look="room"] .ms:not(.is-quiz) :is(.ms-edhost,.ms-edhost>.ed){flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-edhost>.ed{--ed-font:var(--msc-font);--ed-lh:var(--msc-lh);--ed-pad-y:var(--msc-pad)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-edhost .ed-scroll{flex:1 1 0;min-height:0;max-height:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-edhost :is(.ed-grid,.ed-code){min-height:100%}
+  /* more of the query above or below: its outermost line fades, and what would be cut in half is not drawn at all */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-edhost :is([data-above],[data-below]){--a:0;--b:0;-webkit-mask-image:linear-gradient(rgba(0,0,0,calc(1 - var(--a))) calc(var(--msc-pad)*.9),rgba(0,0,0,calc(1 - var(--a)*.55)) var(--msc-pad),#000 calc(var(--msc-pad) + var(--msc-lh)*1.1),#000 calc(100% - var(--msc-pad) - var(--msc-lh)*1.1),rgba(0,0,0,calc(1 - var(--b)*.55)) calc(100% - var(--msc-pad)),rgba(0,0,0,calc(1 - var(--b))) calc(100% - var(--msc-pad)*.9));mask-image:linear-gradient(rgba(0,0,0,calc(1 - var(--a))) calc(var(--msc-pad)*.9),rgba(0,0,0,calc(1 - var(--a)*.55)) var(--msc-pad),#000 calc(var(--msc-pad) + var(--msc-lh)*1.1),#000 calc(100% - var(--msc-pad) - var(--msc-lh)*1.1),rgba(0,0,0,calc(1 - var(--b)*.55)) calc(100% - var(--msc-pad)),rgba(0,0,0,calc(1 - var(--b))) calc(100% - var(--msc-pad)*.9))}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-edhost [data-above]{--a:1}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-edhost [data-below]{--b:1}
+  /* the line under it takes the place of whole lines, so none is cut in half */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-under{flex:none;box-sizing:border-box;min-height:calc(2*var(--msc-lh));padding-block:3px;line-height:1.25}
+  :root[data-look="room"] .ms[data-type="order"] .ms-under{min-height:var(--msc-lh)}
+  /* from here on its words fit on one line, so it hides only one */
+  @media (min-width:1200px){:root[data-look="room"] .ms:not(.is-quiz) .ms-under{min-height:var(--msc-lh);padding-block:0}}
+
+  /* ----- Lines to put in order: the strips lie between the request and the glass, each as long as its line, and keep their place to the end. Where that is
+     too much for the window, they lie in front of the computer (.msc-front), and the paper comes out over what is left of them. ----- */
+  :root[data-look="room"] .ms[data-type="order"]{--msc-lh:46px;--msc-pad:9px}
+  :root[data-look="room"] .ms[data-type="order"].msc-f1{--msc-lh:42px;--msc-pad:7px}
+  :root[data-look="room"] .ms[data-type="order"].msc-f3{--msc-lh:39px;--msc-pad:5px}
+  :root[data-look="room"] .ms[data-type="order"].msc-f4{--msc-lh:36px;--msc-pad:4px}
+  :root[data-look="room"] .ms[data-type="order"].msc-f5{--msc-lh:34px;--msc-pad:3px}
+  :root[data-look="room"] .ms-builtbox{max-height:none;padding:var(--msc-pad) 0;overflow:visible}
+  :root[data-look="room"] .ms[data-type="order"] .ms-edhost{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--mc-hair) transparent}
+  :root[data-look="room"] .ms[data-type="order"] :is(.ms-line,.ms-line-empty){height:var(--msc-lh);min-height:0;padding-block:0}
+  :root[data-look="room"] .ms[data-type="order"].msc-f1 .ms-line code{padding-block:5px}
+  :root[data-look="room"] .ms[data-type="order"].msc-f4 .ms-line code{padding-block:3px}
+  :root[data-look="room"] .ms[data-type="order"].msc-f1 .ms-line-empty span:last-child:not(:empty){padding-block:4px}
+  :root[data-look="room"] .ms[data-type="order"]:not(.msc-front) .ms-ticket{margin-bottom:0}
+  :root[data-look="room"] .ms[data-type="order"]:not(.msc-front) .ms-ticket::after{content:none}
+  :root[data-look="room"] .ms[data-type="order"]:not(.msc-front) .ms-ticket .tk-main{padding-bottom:18px}
+  :root[data-look="room"] .ms[data-type="order"]:not(.msc-front) .ms-ticket .tk-closed.tk-closed{bottom:7px}
+  :root[data-look="room"] .ms-ticket .ms-sub{margin:9px 0 0;font-size:19px}
+  :root[data-look="room"] .msc-f1 .ms-ticket .ms-sub{margin-top:5px;font-size:18px}
+  :root[data-look="room"] .ms-tilewrap{grid-row:2;position:relative;z-index:4;box-sizing:border-box;min-height:var(--msc-strips,auto);margin:0;padding:15px 24px 13px}
+  :root[data-look="room"] .ms-tiles{flex-flow:row wrap;align-content:flex-start;gap:12px 20px;min-height:0;padding-top:0}
+  :root[data-look="room"] .ms-tiles .ms-tile.ms-tile{width:auto;max-width:100%;margin-left:0}
+  :root[data-look="room"] .ms-tiles-e:not([hidden]){padding:9px 16px;background:#EFEAD7;color:#23231F;box-shadow:var(--shadow-mini);border-radius:2px;font-size:15px}
+  :root[data-look="room"] .msc-f1 .ms-tilewrap{padding-block:14px 12px}
+  :root[data-look="room"] .msc-f3 .ms-tilewrap{padding-block:11px 9px}
+  :root[data-look="room"] .msc-f1 .ms-tiles{gap:8px 14px}
+  :root[data-look="room"] .msc-f1 .ms-tiles .ms-tile.ms-tile{min-height:42px;padding-block:6px}
+  :root[data-look="room"] .msc-f4 .ms-tiles{gap:6px 12px}
+  :root[data-look="room"] .msc-f4 .ms-tiles .ms-tile.ms-tile{min-height:37px;padding-block:3px}
+  :root[data-look="room"] .msc-f4 .ms-tiles-e.ms-tiles-e:not([hidden]){padding-block:5px}
+  /* to measure the place they need, all of them stand there for a moment */
+  :root[data-look="room"] .ms-tiles.msc-all .ms-tile[hidden]{display:block!important}
+  :root[data-look="room"] .ms-tiles.msc-all .ms-tiles-e{display:none}
+  :root[data-look="room"] .msc-low>.ms-tilewrap{padding:0 0 16px}
+  :root[data-look="room"] .msc-front .msc-low::after{content:none}
+  @container do (max-width:230px){:root[data-look="room"] .msc-front .msc-low .ms-tables{display:none}}
+
+  /* ---------- 6. In front of the computer: the card with the tables, until the paper comes ---------- */
+  :root[data-look="room"] :is(.msc-low,.ms-upper-in>.ms-tables){grid-area:4/1;position:relative;z-index:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(244,235,214,.5) transparent}
+  :root[data-look="room"] .ms-upper-in>.ms-tables{margin:18px 24px 12px}
+  :root[data-look="room"] .msc-low{container:do/inline-size;padding:18px 24px 30px}
+  :root[data-look="room"] .msc-low .ms-tables{padding:9px 18px 12px}
+  :root[data-look="room"] .msc-low .ms-tables-h{margin-bottom:0}
+  :root[data-look="room"] .msc-low .tbl-n{margin:0;min-height:36px}
+  :root[data-look="room"] .msc-low .cols{margin:0 -10px}
+  @container do (max-width:532px){:root[data-look="room"] .msc-low .ms-tables-h small{display:none}}
+  @container do (max-width:360px){:root[data-look="room"] .msc-low :is(.ms-tables-h small,.tbl-d,.ms-peekb){display:none}}
+  /* more below: the card goes on under the edge of the desk, where it gets less light */
+  :root[data-look="room"] .msc-low::after{content:"";position:sticky;display:block;bottom:-30px;height:30px;margin:0 0 -30px;pointer-events:none;background:linear-gradient(rgba(226,219,193,0),#E2DBC1 80%);opacity:0;transition:opacity .15s}
+  :root[data-look="room"][data-theme="light"] .msc-low::after{background:linear-gradient(rgba(237,230,205,0),#EDE6CD 80%)}
+  :root[data-look="room"] .msc-low[data-more]::after{opacity:1}
+  /* tighter: no line of its own for the heading, the card begins with the name of the table */
+  :root[data-look="room"] .msc-f2 .msc-low{padding-top:13px}
+  :root[data-look="room"] .msc-f2 .msc-low .ms-tables{padding:4px 18px 10px}
+  :root[data-look="room"] .msc-f2 .msc-low .ms-tables:has(.ms-tables-b:not([hidden])>.tbl-c)>.ms-tables-h{position:absolute;z-index:1;right:18px;top:8px;height:36px}
+  :root[data-look="room"] .msc-f2 .msc-low .ms-tables:has(.ms-tables-b:not([hidden])>.tbl-c)>.ms-tables-h>:not(.plain){display:none}
+  :root[data-look="room"] .msc-f2 .msc-low .tbl-c:first-child .tbl-n{padding-right:84px}
+  :root[data-look="room"] .msc-f2 .msc-low .tbl-d{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :root[data-look="room"] .msc-f2 .msc-low .tbl-n{flex-wrap:nowrap}
+  :root[data-look="room"] .msc-f2 .msc-low .col{min-height:26px;padding-block:2px}
+  :root[data-look="room"] .msc-f4 .msc-low{padding-top:10px}
+  @container do (max-width:320px){
+    :root[data-look="room"] .msc-low .ms-tables:has(.tbl-c)>.ms-tables-h>.plain{display:none}
+    :root[data-look="room"] .msc-f2 .msc-low .ms-tables:has(.ms-tables-b:not([hidden])>.tbl-c)>.ms-tables-h{display:none}
+    :root[data-look="room"] .msc-f2 .msc-low .tbl-c:first-child .tbl-n{padding-right:0}
+  }
+  /* while the paper lies there the card is put away */
+  :root[data-look="room"] .ms:has(.ms-tray:not([hidden],.lowered,.has-slip)) .msc-low{visibility:hidden}
+
+  /* ---------- 7. The paper: it comes out of the slot in the case ---------- */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-tray{grid-area:4/1;position:relative;inset:auto;z-index:4;width:auto;max-width:none;min-height:0;margin:calc(var(--msc-case)*-.19) 0 0;padding:0 34px var(--msc-pe);justify-content:flex-start;clip-path:inset(0 -60px -80px)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet{max-height:100%}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet::before{inset:0 0 auto;z-index:9;height:15px;background:linear-gradient(rgba(16,9,2,.72),rgba(16,9,2,0))}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.is-fan::before{inset-inline:5px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet::after{content:"";position:absolute;inset:100% 5px auto;height:18px;mix-blend-mode:normal;opacity:1;pointer-events:none;background:url(img/fan-tear.webp) 0 0/600px 18px repeat-x}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet:not(.is-fan)::after{inset-inline:0}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet :is(.ledger,.lg){--row:var(--msc-row)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg th{height:var(--msc-th)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-results{flex:0 1 auto}
+  @container (max-width:500px){
+    :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-foot:has(>.ms-cmp)>:is(.tlink,.sp){display:none}
+    :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-foot:has(>.ms-cmp)>.ms-copy-w{display:block;margin-left:auto}
+    :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-foot:has(>.ms-cmp):has(>.lg-morecols){column-gap:8px}
+    :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-foot:has(>.lg-morecols) .ms-cmp button{padding-inline:6px}
+  }
+  /* only whole rows, and the first light of the next one */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-results:not(.many) .lg-scroll{max-height:var(--msc-rows,none)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-results.many .lg-scroll{max-height:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-foot{flex-wrap:nowrap;height:var(--msc-pf);min-height:0;padding-block:5px 0}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-foot>.lg-morecols{height:calc(var(--msc-pf) - 2px);padding-bottom:4px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-count{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-foot>:is(.tlink,.seg){flex:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg-foot .tlink{min-height:24px;font-size:14px;white-space:nowrap}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .ms-cmp{margin-block:-2px -3px;padding-block:1px 4px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .ms-cmp button{height:30px;padding-inline:9px;font-size:14px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet:not(.msc-side) .lg-foot>:is(.ms-cmp,.lg-morecols){translate:0 -3px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet:not(.msc-side,.msc-tight) .validation{align-self:start}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .ms-band-t.ms-band-t{max-height:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet:not(:has(.ledger)) :is(.vband,.ms-band-t.ms-band-t){flex:0 1 auto;min-height:0;max-height:100%}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet:not(:has(.ledger)) .vband{grid-template-rows:minmax(0,1fr)}
+  :root[data-look="room"] .ms:not(.is-quiz) :is(.ms-slip-b,.ms-band-t){scrollbar-width:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-band-t{background:none}
+  :root[data-look="room"] .ms:not(.is-quiz) :is(.ms-slip-b,.ms-band-t)[data-more]{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),rgba(0,0,0,.25));mask-image:linear-gradient(#000 calc(100% - 26px),rgba(0,0,0,.25))}
+  /* smaller words on a tighter paper */
+  :root[data-look="room"] .msc-f1 .ms-sheet .vband-title{font-size:27px}
+  :root[data-look="room"] .msc-f2 .ms-sheet .vband-title{font-size:24px;line-height:1.1}
+  :root[data-look="room"] .msc-f1 .ms-sheet :is(.ms-win,.vband-body,.vband-tips){font-size:15.5px;line-height:1.38}
+  :root[data-look="room"] .msc-f2 .ms-sheet :is(.ms-win,.vband-body,.vband-tips){font-size:15px;line-height:1.36}
+  :root[data-look="room"] .ms.msc-f1 .ms-sheet .vband{padding:var(--msc-pt) 16px 2px 14px}
+  /* The stamp lies in the upper right corner of the words, and the words run around it. */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet:is(.msc-side,.msc-tight)[data-state="pass"] .ms-band-t::before{content:"";float:right;width:106px;height:44px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet:is(.msc-side,.msc-tight)[data-state="pass"] .validation.validation{position:absolute;right:2px;top:calc(var(--msc-pt) - 4px);width:112px;min-height:58px;margin:0}
+  :root[data-look="room"] .ms.msc-f2 .ms-sheet.msc-side[data-state="pass"] .validation.validation,:root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.msc-tight[data-state="pass"] .validation.validation{width:98px;min-height:51px}
+  /* beside the rows and in a tight head the letters NOT YET step back: the title says what is wrong */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet:is(.msc-side,.msc-tight) .validation.validation:has(>.not-yet){display:none}
+  /* words beside the rows, the foot under both */
+  :root[data-look="room"] .ms-sheet.msc-side{display:grid;grid-template-columns:var(--msc-words,250px) minmax(0,1fr);grid-template-rows:minmax(0,auto) auto}
+  :root[data-look="room"] .ms-sheet.msc-side :is(.ms-results,.ms-results>.ledger){display:contents}
+  :root[data-look="room"] .ms-sheet.msc-side .lg-frame{grid-area:1/2;padding-top:var(--msc-pt)}
+  :root[data-look="room"] .ms-sheet.msc-side .lg-foot{grid-area:2/1/auto/span 2}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.msc-side .vband{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:0;padding:var(--msc-pt) 10px 0 14px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.msc-side .ms-band-t{align-self:stretch;flex:0 1 auto;min-height:0}
+  :root[data-look="room"] .ms-sheet.msc-side .lg :is(th,td){padding-inline:8px}
+  :root[data-look="room"] .ms-sheet.msc-side .lg .rn{display:none}
+  :root[data-look="room"] .ms:not(.msc-f1) .ms-sheet.msc-side .vband-title{font-size:29px;line-height:1.1}
+  :root[data-look="room"] .ms-sheet:is(.msc-side,.msc-tight) .ms-pbline,:root[data-look="room"] .msc-f3 .ms-sheet .ms-pbline,:root[data-look="room"] .msc-f2 .ms-sheet:is(.msc-side,.msc-tight) .ms-meta{display:none}
+  /* a tight head over a wide table: the title and the first words share a line */
+  :root[data-look="room"] .ms:not(.is-quiz,.msc-f1) .ms-sheet.msc-tight{--msc-th:28px;--msc-row:26px;--msc-pf:32px}
+  :root[data-look="room"] .ms:not(.is-quiz,.msc-f1) .ms-tray:has(>.msc-tight){padding-bottom:8px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.msc-tight .vband{display:block;padding:var(--msc-pt) 12px 2px 14px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.msc-tight .ms-band-t.ms-band-t{max-height:var(--msc-head,74px)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.msc-tight[data-state="pass"] .ms-band-t{min-height:44px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.msc-tight .ms-band-t[data-more]{-webkit-mask-image:linear-gradient(#000 calc(100% - 11px),rgba(0,0,0,.2));mask-image:linear-gradient(#000 calc(100% - 11px),rgba(0,0,0,.2))}
+  :root[data-look="room"] .ms-sheet.msc-tight :is(.vband-title,.vband-body,.vband-body .rich,.vband-body .rich>p,.vband-tips,.vband-tips li,.vband-tips .rich){display:inline}
+  :root[data-look="room"] .ms-sheet.msc-tight :is(.vband-tips,.vband-tips li+li,.vband-body .rich>p+p)::before{content:" "}
+  :root[data-look="room"] .ms .ms-sheet.msc-tight .vband-title{margin-right:9px;font-size:24px;line-height:1}
+  :root[data-look="room"] .ms-sheet.msc-tight :is(.ms-meta,.vband-line){display:none}
+  /* two short results side by side */
+  :root[data-look="room"] .ms-sheet.msc-beside .ms-results.many{flex-direction:row;gap:26px}
+  :root[data-look="room"] .ms-sheet.msc-beside .ms-results.many>.ledger{flex:1 1 auto;margin:0}
+  :root[data-look="room"] .ms-sheet.msc-beside .ms-results.many .lg .rn{display:none}
+  /* what is wrong and what helps run on in one paragraph */
+  :root[data-look="room"] .msc-f2 .ms-sheet.msc-side :is(.vband-body,.vband-body .rich,.vband-tips,.vband-tips li){display:inline}
+  :root[data-look="room"] .msc-f2 .ms-sheet.msc-side :is(.vband-tips,.vband-tips li+li)::before{content:" "}
+  /* The request is in view above, so its line on the paper is not needed. What is left of it is the way to the tables: the corner of
+     their card, which looks out from under the paper. */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .ms-pin{position:absolute;z-index:1;top:30px;left:calc(100% - 4px);width:78px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet.is-fan .ms-pin{left:calc(100% - 9px)}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-tray:not(.lowered) .ms-pin>:not(.ms-pin-low){display:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-tray:not(.lowered) .ms-pin-low{display:block;width:100%;min-height:58px;padding:10px 6px 10px 11px;border:0 solid transparent;border-image:url(img/card.webp) 120 fill/34px/9px stretch;clip-path:inset(-10px -10px -10px 4px);background:linear-gradient(90deg,rgba(40,28,10,.42),rgba(40,28,10,0) 9px) 4px 0/100% 100% no-repeat,linear-gradient(#EDE6CD,#EDE6CD) 50%/calc(100% - 4px) calc(100% - 4px) no-repeat;color:#23231F;text-align:left;white-space:normal;font-size:14px;line-height:1.22;text-decoration:none}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-tray:not(.lowered) .ms-pin-low:focus-visible{outline-offset:-6px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-pin-low:hover{text-decoration:underline;text-underline-offset:3px}
+  :root[data-look="room"] .ms-tray.has-slip .ms-pin.ms-pin{display:none}
+  /* pulled out: the card lies there again, the head of the paper waits at the edge of the desk */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-tray.lowered{translate:0 calc(100% - 52px);clip-path:none}
+  :root[data-look="room"] .ms:has(.ms-tray.lowered) .msc-low{padding-bottom:72px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-tray.lowered :is(.vband,.ms-band-t,.ms-results){visibility:hidden}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-tray.lowered .ms-pin{inset:9px 46px auto 44px;width:auto}
+
+  /* ---------- 8. Help and hints: notes taped to the case, beside what they talk about ---------- */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-tray.has-slip{margin:6px 0 0;padding:0 0 16px 46px;width:calc(var(--msc-note-w,60%) - 8px);clip-path:none}
+  :root[data-look="room"] .ms:has(.ms-tray.has-slip:not([hidden],.lowered)) .msc-low{padding-left:calc(var(--msc-note-w,60%) + 22px)}
+  /* the key for the repair comes right after what is wrong, tips and the words of the database after it */
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-slip-b{display:flex;flex-direction:column}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-slip-b>*{flex:none}
+  :root[data-look="room"] .ms-slip-b>:is(h3,.rich){order:0}
+  :root[data-look="room"] .ms-slip-b>.help-act:has(.fixbtn){order:1}
+  :root[data-look="room"] .ms-slip-b>.ms-sliptips{order:2}
+  :root[data-look="room"] .ms-slip-b>:is(.help-sub,.help-raw){order:3}
+  :root[data-look="room"] .ms-slip-b>.help-act:not(:has(.fixbtn)){order:4}
+  :root[data-look="room"] .ms.msc-f2 .ms-slip{font-size:15.5px;line-height:1.4}
+  :root[data-look="room"] .ms.msc-f2 .ms-slip.ms-slip.ms-slip h3{font-size:22px}
+  :root[data-look="room"] .ms.msc-f2 .ms-slip-b{padding:8px 26px 11px 30px}
+  :root[data-look="room"] .ms.msc-f2 .ms-slip-b[data-more]{-webkit-mask-image:linear-gradient(#000 calc(100% - 13px),rgba(0,0,0,.2));mask-image:linear-gradient(#000 calc(100% - 13px),rgba(0,0,0,.2))}
+  :root[data-look="room"] .ms.msc-f4 .ms-tray.has-slip{margin-top:4px;padding-bottom:7px}
+  :root[data-look="room"] .ms.msc-f2 .ms-slip .help-act{margin-top:7px}
+  :root[data-look="room"] .ms.msc-f2 .ms-slip .ms-sliptips{margin-top:6px;font-size:15.5px}
+  :root[data-look="room"] .ms-do .ms-hints{grid-area:4/1;align-self:start;position:relative;z-index:6;box-sizing:border-box;width:calc(var(--msc-note-w,60%) - 54px);max-width:none;max-height:calc(100% - 26px);margin:8px 0 0 46px}
+  :root[data-look="room"] .ms:has(.ms-do .ms-hints:not([hidden])) .msc-low{padding-left:calc(var(--msc-note-w,60%) + 22px)}
+  /* no room for the card beside them, or two notes at once: it is put away */
+  :root[data-look="room"] .ms.msc-alone:has(:is(.ms-tray.has-slip:not([hidden],.lowered),.ms-do .ms-hints:not([hidden]))) .msc-low,:root[data-look="room"] .ms:has(.ms-tray.has-slip:not([hidden],.lowered)):has(.ms-do .ms-hints:not([hidden])) .msc-low{visibility:hidden}
+  :root[data-look="room"] .ms:has(.ms-tray.has-slip:not([hidden],.lowered)) .ms-do .ms-hints{justify-self:end;width:calc(100% - var(--msc-note-w,60%) - 24px);margin:8px 22px 0 0}
+  /* both of them in a narrow window: smaller words, and the key for the repair may take two lines */
+  :root[data-look="room"] .ms.msc-alone:has(.ms-do .ms-hints:not([hidden])) .ms-tray.has-slip{padding-left:22px}
+  :root[data-look="room"] .ms.msc-alone:has(.ms-do .ms-hints:not([hidden])) .ms-slip{--pt-s:.7;padding:0;font-size:15px;line-height:1.36}
+  :root[data-look="room"] .ms.msc-alone:has(.ms-do .ms-hints:not([hidden])) .ms-slip-b{padding:15px 17px 12px 20px}
+  :root[data-look="room"] .ms.msc-alone:has(.ms-do .ms-hints:not([hidden])) .ms-slip h3{font-size:21px}
+  :root[data-look="room"] .ms.msc-alone:has(.ms-do .ms-hints:not([hidden])) .ms-slip .fixbtn{flex-wrap:wrap;gap:3px 7px;max-width:100%;padding-inline:12px;font-size:14px;line-height:1.25}
+  /* on a result it lies on the words, never on the rows or on the names of the columns */
+  :root[data-look="room"] .ms:has(.ms-sheet.msc-hinted):has(.ms-tray:not([hidden],.lowered,.has-slip)) .ms-do .ms-hints{align-self:end;width:calc(var(--msc-hint-w,300px) - 20px);max-height:calc(100% - var(--msc-pt) - 30px);margin:0 0 8px 42px}
+  :root[data-look="room"] .ms:has(.ms-sheet.msc-hinted.is-fan):has(.ms-tray:not([hidden],.lowered,.has-slip)) .ms-do .ms-hints{margin-left:58px}
+  :root[data-look="room"] .ms-sheet.msc-hinted .lg-foot.lg-foot{grid-area:2/2;justify-content:flex-start}
+  @media (max-width:1799px){:root[data-look="room"] .ms-sheet.msc-hinted .lg-foot:has(>.ms-cmp):not(.is-wide)>.lg-count{display:none}}
+  :root[data-look="room"] .ms-sheet.msc-hinted .lg-foot>:is(.tlink,.sp,.ms-copy-w),:root[data-look="room"] .ms-sheet.msc-hinted .lg-foot.is-wide>.ms-cmp{display:none}
+  :root[data-look="room"] .msc-f2 .ms-do .ms-hints{gap:5px;padding:3px 19px 9px}
+  :root[data-look="room"] .msc-f2 .ms-do .ms-hint{font-size:15.5px;line-height:1.36}
+
+  /* ---------- 9. Questions: the slip and the cards lie on the desk, no computer is needed ---------- */
+  :root[data-look="room"] .ms.is-quiz .ms-do{display:flex;flex-direction:column}
+  :root[data-look="room"] .is-quiz .ms-stage{flex:0 1 auto;display:flex;flex-direction:column;overflow:visible}
+  :root[data-look="room"] .is-quiz .ms-upper{position:relative;inset:auto;flex:0 1 auto;min-height:0;scrollbar-width:none}
+  :root[data-look="room"] .is-quiz .ms-upper[data-more]{-webkit-mask-image:linear-gradient(#000 calc(100% - 12px),transparent);mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}
+  :root[data-look="room"] .is-quiz .ms-upper-in{max-width:none;margin:0;padding:calc(var(--msc-top) + 8px) 24px 14px}
+  :root[data-look="room"] .is-quiz .ms-quiz{gap:18px}
+  :root[data-look="room"] .is-quiz .ms-q .tk-main{padding:16px 20px 18px}
+  :root[data-look="room"] .is-quiz .ms-q .tk-task{font-size:18px}
+  /* short answers lie two by two where the window is low */
+  :root[data-look="room"] .ms-choices.msc-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:13px 16px}
+  /* the lamp and its word stand on a small label, the key for the way on beside it */
+  :root[data-look="room"] .is-quiz .ms-dock{max-width:none;margin:0;padding:6px 24px 20px}
+  :root[data-look="room"] .is-quiz .ms-mc.ms-mc{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:0;border:0;border-image:none;background:none;box-shadow:none}
+  :root[data-look="room"] .is-quiz .ms-mc>.ms-bar{flex:none;min-height:44px;padding:4px 20px 5px 14px;border:0 solid transparent;border-image:url(img/label-2x.webp) 60 fill/15px/2px stretch;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 30px) calc(100% - 28px) no-repeat,linear-gradient(#88816A,#88816A) 50%/calc(100% - 11px) calc(100% - 10px) no-repeat}
+  :root[data-look="room"] .is-quiz .ms-mc>.ms-bar b{color:#1D2925;font-size:16px}
+  :root[data-look="room"] .is-quiz .ms-mc>.ms-keys{flex:0 1 auto;min-width:0;min-height:0;padding:0}
+  :root[data-look="room"] .is-quiz .ms-mc>.ms-keys .key:focus-visible{box-shadow:0 0 0 6px #F4EBD6}
+  :root[data-look="room"] .is-quiz :is(.ms-enter,.ms-pin){display:none}
+  /* the paper with the answer comes up over the last card, a little wider than it */
+  :root[data-look="room"] .is-quiz .ms-tray{position:relative;inset:auto;z-index:5;flex:none;width:auto;max-width:none;margin:-4px 0 26px;padding:0 19px;filter:drop-shadow(0 -3px 4px rgba(20,11,2,.34))}
+  :root[data-look="room"] .is-quiz .ms-upper[data-more]:has(~.ms-tray:not([hidden])){margin-bottom:-22px;-webkit-mask-image:none;mask-image:none}
+  :root[data-look="room"] .is-quiz .ms-sheet .ms-band-t{max-height:none}
+  :root[data-look="room"] .is-quiz.msc-f1 .ms-sheet .vband{padding-bottom:6px}
+  :root[data-look="room"] .is-quiz.msc-f2 .ms-pbline{display:none}
+  :root[data-look="room"] .is-quiz .ms-sheet::after{content:"";position:absolute;inset:100% 5px auto;height:18px;mix-blend-mode:normal;opacity:1;pointer-events:none;background:url(img/fan-tear.webp) 0 0/600px 18px repeat-x}
+  :root[data-look="room"] .is-quiz .ms-sheet:not(.is-fan)::after{inset-inline:0}
+
+  /* ---------- 10. A review: the computer stands where it always stands. On the empty place of the lesson lies one card. ---------- */
+  :root[data-look="room"] .rv-host{--ms-h:calc(100dvh - var(--topbar-h) - env(safe-area-inset-top,0px))}
+  :root[data-look="room"] .ms.is-review .ms-do{grid-column:2}
+  :root[data-look="room"] .ms.is-review{grid-template-columns:calc(var(--msc-l) + var(--msc-s) + var(--msc-gap)*.5) minmax(0,1fr)}
+  :root[data-look="room"] .rv-strip{--ground:#EEE6CE;--text:#23231F;--text-2:#42463B;--text-3:#575D4C;--hair:rgba(50,42,20,.3);--verd:#1F6B4C;--help:#B4552A;--term:#0E4638;--term-line:rgba(14,70,56,.5);--focus:#0B3F34;color:var(--text);
+    position:absolute;z-index:2;isolation:isolate;left:var(--msc-l);top:calc(var(--topbar-h) + env(safe-area-inset-top,0px) + 82px);width:calc(var(--msc-s)*.72);min-width:300px;flex-wrap:wrap;gap:12px 18px;padding:20px 26px 18px;border:0;background:none}
+  :root[data-look="room"] .rv-strip::before{content:"";position:absolute;z-index:-1;inset:-17px;border:0 solid transparent;border-image:url(img/card.webp) 120 fill/60px stretch;background:linear-gradient(#EDE6CD,#EDE6CD) 50%/calc(100% - 44px) calc(100% - 44px) no-repeat;pointer-events:none;filter:var(--rm-paper-dim)}
+  :root[data-look="room"] .rv-pos{font:600 27px/1.1 var(--f-display);letter-spacing:.006em}
+  :root[data-look="room"] .rv-strip .sp{flex:1 0 100%;height:0;margin-top:-12px}
+  :root[data-look="room"] .rv-giveup{font-size:16px}
+}
+/* Only if the script did not run: the window alone decides, everything keeps the height it needs, and the right half scrolls. */
+@media (min-width:1000px){
+  :root[data-look="room"] .ms:not(.msc-f0){--msc-low:270px}
+  :root[data-look="room"] .ms:not(.is-quiz,.msc-f0) .ms-do{overflow-y:auto;scrollbar-width:thin}
+  :root[data-look="room"] .ms:not(.is-quiz,.msc-f0) .ms-mc:has(>.ms-hints:not([hidden])){height:auto}
+  :root[data-look="room"] .ms:not(.is-quiz,.msc-f0) .ms-mc:has(>.ms-hints:not([hidden]))>.ms-edbox{flex:none;height:var(--msc-glass)}
+  :root[data-look="room"] .ms:not(.msc-f0) .ms-mc>.ms-hints{width:auto;max-height:none;margin:17px 16px 10px}
+}
+@media (min-width:1000px) and (max-height:859px){:root[data-look="room"] .ms:not(.msc-f0){--msc-lines:6;--msc-top:10px;--msc-rim:18px;--msc-bar:32px;--msc-lh:24px;--msc-pad:7px;--msc-jaw:17px;--msc-foot:6px;--msc-case:58px;--msc-key:42px;--msc-tape:42px;--msc-th:27px;--msc-row:25px;--msc-pf:30px;--msc-pe:4px}}
+@media (min-width:1000px) and (max-height:679px){:root[data-look="room"] .ms:not(.msc-f0){--msc-lines:5;--msc-lh:23px}}
+@media (min-width:1000px) and (max-height:859px){:root[data-look="room"] .ms[data-type="order"]:not(.msc-f0){--msc-lh:40px}}
+
+/* ---------- 11. Big screens, and narrow laptops ---------- */
+/* a big screen: everything to read and to write is one step larger, and both halves are wider */
+@media (min-width:1800px) and (min-height:950px){
+  :root[data-look="room"]{--msc-s:clamp(620px,33vw,800px);--msc-w:clamp(980px,51vw,1180px);--msc-gap:clamp(54px,3.4vw,90px)}
+  :root[data-look="room"] .ms{--msc-font:17px;--msc-top:20px;--msc-rim:27px;--msc-bar:40px;--msc-lh:30px;--msc-pad:13px;--msc-jaw:36px;--msc-foot:10px;--msc-case:78px;--msc-key:53px;--msc-tape:70px;--msc-pt:14px;--msc-th:37px;--msc-row:31px;--msc-pf:40px;--msc-pe:26px}
+  :root[data-look="room"] .ms.msc-f1:not(.msc-f2){--msc-font:16.5px;--msc-top:18px;--msc-rim:24px;--msc-bar:36px;--msc-lh:28px;--msc-pad:11px;--msc-jaw:32px;--msc-foot:9px;--msc-case:72px;--msc-key:49px;--msc-tape:60px;--msc-pt:11px;--msc-th:32px;--msc-row:28px;--msc-pf:36px;--msc-pe:12px}
+  :root[data-look="room"] .ms.msc-f2{--msc-font:16px;--msc-lh:26px}
+  :root[data-look="room"] .ms[data-type="order"].msc-f1:not(.msc-f2){--msc-lh:44px;--msc-pad:8px}
+  :root[data-look="room"] .ms-where{font-size:16px}
+  :root[data-look="room"] .msc-sheet{padding:32px 42px 42px}
+  :root[data-look="room"] .msc-sheet .ms-head h1{font-size:38px}
+  :root[data-look="room"] .ms-teach{font-size:18.5px}
+  :root[data-look="room"] .msc-sheet .ms-ex-mc code.ms-ex-sql{font-size:16px}
+  :root[data-look="room"] .msc-sheet .ms-ex-en{font-size:16.5px}
+  :root[data-look="room"] .msc-sheet .ledger.compact .lg{font-size:15.5px}
+  :root[data-look="room"] .ms:not(.msc-f2) .ms-ticket :is(.tk-task,.tk-main){font-size:17.5px}
+  :root[data-look="room"] .ms:not(.msc-f2) .ms-ticket .tk-top{font-size:16px}
+  :root[data-look="room"] .ms:not(.msc-f2) .ms-ticket .ledger.compact .lg{font-size:15px}
+  :root[data-look="room"] .msc-low :is(.col,.col code,.tbl-d){font-size:16px}
+  :root[data-look="room"] .msc-low .col{min-height:31px;padding-block:5px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg{font-size:16px}
+  :root[data-look="room"] .ms:not(.is-quiz,.msc-f2) .ms-sheet :is(.ms-win,.vband-body,.vband-tips){font-size:17px}
+  :root[data-look="room"] .is-quiz .ms-q .tk-task{font-size:19px}
+}
+/* and once more on the largest */
+@media (min-width:2400px) and (min-height:1200px){
+  :root[data-look="room"]{--msc-s:800px;--msc-w:1240px}
+  :root[data-look="room"] .ms{--msc-font:19px;--msc-lh:34px;--msc-pad:16px;--msc-row:36px;--msc-th:42px;--msc-pf:44px}
+  :root[data-look="room"] .ms-teach{font-size:20.5px}
+  :root[data-look="room"] .msc-sheet .ms-ex-mc code.ms-ex-sql{font-size:17.5px}
+  :root[data-look="room"] .msc-sheet .ms-ex-en{font-size:18px}
+  :root[data-look="room"] .ms:not(.msc-f2) .ms-ticket :is(.tk-task,.tk-main){font-size:19.5px}
+  :root[data-look="room"] .msc-low :is(.col,.col code,.tbl-d){font-size:17.5px}
+  :root[data-look="room"] .msc-low .col{min-height:36px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-sheet .lg{font-size:18px}
+  :root[data-look="room"] .ms:not(.is-quiz,.msc-f2) .ms-sheet :is(.ms-win,.vband-body,.vband-tips){font-size:19px}
+}
+@media (min-width:1000px) and (max-width:1419px){
+  :root[data-look="room"] .ms:not(.msc-f1) .ms-ticket.stub-open .ms-stub-b{padding-bottom:27px}
+  :root[data-look="room"] .msc-sheet{padding-inline:26px}
+  :root[data-look="room"] .msc-sheet .ms-ex-feed{margin-inline:-14px}
+  :root[data-look="room"] .ms-keys>.ms-bar~.ms-enter.ms-enter{display:none}
+}
+@media (min-width:1000px) and (max-width:1599px){
+  :root[data-look="room"] .ms-keys>.ms-bar{min-width:124px}
+  /* a long name on the key for the way on takes two lines before it is cut */
+  :root[data-look="room"] .ms-run.is-next .ms-run-l{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.1;text-align:left}
+}
+@media (min-width:1000px) and (max-width:1199px){
+  :root[data-look="room"] .ms-keys>.ms-bar~.ms-run .kbd{display:none}
+}
+@media (min-width:1000px) and (max-width:1279px){
+  :root[data-look="room"] .ms-ticket:has(.tk-task table)>.tk-closed{display:none}
+}
+@media (min-width:1000px) and (max-width:1099px){
+  :root[data-look="room"] .ms-ticket .tk-more.is-wide{flex-wrap:wrap;gap:4px 10px}
+  :root[data-look="room"] .ms-ticket .ms-sub{font-size:17px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-mc>.ms-keys{padding-inline:16px;gap:7px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-keys .key:not(.big){padding-inline:13px}
+  :root[data-look="room"] .ms:not(.is-quiz) .ms-keys .ghost{padding-inline:5px}
+  :root[data-look="room"] .ms-keys>.ms-bar .ms-status{font-size:14px;line-height:1.14}
+  :root[data-look="room"] .ms-where{gap:6px;font-size:14px}
+  :root[data-look="room"] .ms-nav-a{padding:0 3px}
+}
+
+/* ---------- 12. Phone: the same three steps. The bar and the steps stand on the wall, everything else lies on the desk. ---------- */
+@media (max-width:999px){
+  :root[data-look="room"] .msc-row{display:none}
+  :root[data-look="room"] :is(.ms-mbar,.ms-segs,.rv-strip){--term:#FFCB8C;--term-line:rgba(255,203,140,.6);--text:#F4EBD6;--text-2:#E8DFC7;--text-3:#DCD3B9;--hair:rgba(244,235,214,.26);--focus:#FFF6DF;color:var(--text);background:none}
+  /* the number on its little glass, the name in the letters of the sign */
+  :root[data-look="room"] .ms-mtitle{gap:9px;padding-left:3px}
+  :root[data-look="room"] .ms-mid{padding:5px 6px 4px;border-radius:4px;background:#24190E;box-shadow:inset 1px 1px 2px #000,0 0 0 2px #B79F7C;color:#FFCB8C;font-weight:600}
+  :root[data-look="room"] :is(.ms-mname,.rv-pos){font:600 18px/1.2 var(--f-display);letter-spacing:.006em}
+  :root[data-look="room"] .ms-saldo small{font-size:14px}
+  :root[data-look="room"] .ms-mprog{margin:0 14px;height:3px;border-radius:2px}
+  :root[data-look="room"] .ms-mprog::after{border-radius:2px;background:#E8DFC7}
+  :root[data-look="room"] .ms-segs{padding:3px 8px 1px;border:0}
+  :root[data-look="room"] .ms-seg{color:var(--text)}
+  :root[data-look="room"] .ms-seg:disabled{color:var(--text-2);opacity:.7}
+  /* the step you are in: its name on a card in a metal holder, as in the header */
+  :root[data-look="room"] .ms-seg[aria-selected="true"]{isolation:isolate;color:#1D2925}
+  :root[data-look="room"] .ms-seg[aria-selected="true"]::after{z-index:-1;inset:3px 8px 5px;height:auto;border:0 solid transparent;border-radius:0;border-image:url(img/label-2x.webp) 60 fill/9px/3px 4px stretch;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 16px) calc(100% - 16px) no-repeat,linear-gradient(#88816A,#88816A) 50%/calc(100% - 2px) calc(100% - 3px) no-repeat}
+  /* held sideways: nothing under the camera */
+  :root[data-look="room"] :is(.ms-learn,.ms-do,.ms-segs){padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+  :root[data-look="room"] .ms-segs{padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px))}
+
+  /* learn */
+  :root[data-look="room"] .ms-learn-in{padding:12px 14px 34px}
+  :root[data-look="room"] .msc-sheet{padding:22px 20px 26px}
+  :root[data-look="room"] .ms-tag{font-size:24px}
+  :root[data-look="room"] .ms-teach{margin-top:0}
+  :root[data-look="room"] .msc-sheet :is(.ms-ex-mc,.ms-ex-feed){margin-inline:0}
+  :root[data-look="room"] .msc-sheet .ms-ex-line{padding-inline:10px}
+
+  /* task: the slip has its edges, the monitor stands on the case with the keys. In level 0 it is Tono's note with its two strips of tape. */
+  :root[data-look="room"] .ms{--msc-slip-c:#EFE4AC}
+  :root[data-look="room"] .ms.msc-note{--msc-slip-c:#EFDCA6}
+  :root[data-look="room"] .ms-do,:root[data-look="room"] .ms[data-step="result"] .ms-do{background:none}
+  :root[data-look="room"] .ms:not(.is-quiz):not([data-type="order"]) .ms-upper,:root[data-look="room"] .ms[data-type="order"] .ms-ticket{--ground:var(--msc-slip-c);border:0 solid transparent;border-image:url(img/slip.webp) 60 176 176 116 fill/15px 44px 44px 29px/10px round stretch;background:linear-gradient(var(--msc-slip-c),var(--msc-slip-c)) 50%/calc(100% - 9px) calc(100% - 9px) no-repeat}
+  :root[data-look="room"] .ms:not(.is-quiz):not([data-type="order"]) .ms-upper{margin:9px 13px 4px}
+  :root[data-look="room"] .ms[data-type="order"] .ms-ticket{margin:9px 13px 0}
+  :root[data-look="room"] .msc-note.ms:not(.is-quiz):not([data-type="order"]) .ms-upper,:root[data-look="room"] .msc-note.ms[data-type="order"] .ms-ticket{margin-top:15px;border-image:url(img/note.webp) 166 fill/48px/13.9px stretch}
+  :root[data-look="room"] .ms:not(.is-quiz):not([data-type="order"]) .ms-upper.is-clamped::after{background:linear-gradient(transparent,var(--msc-slip-c))}
+  :root[data-look="room"] .ms-do.req-open .ms-upper.ms-upper{background-color:var(--msc-slip-c)}
+  :root[data-look="room"] .ms-ticket .tk-main{padding:11px 14px 12px}
+  :root[data-look="room"] .ms-ticket.has-stub .tk-stub{padding:8px 14px 12px}
+  :root[data-look="room"] .ms-ticket .tk-task table.plain code{font-size:14px}
+  :root[data-look="room"] .ms-chips{padding:12px 17px 10px;gap:14px}
+  :root[data-look="room"] .ms-dock{padding:0 5px}
+  :root[data-look="room"] .is-quiz .ms-upper{background:none}
+  /* order: the slip, then the strips */
+  :root[data-look="room"] .ms[data-type="order"] .ms-upper{background:none}
+  :root[data-look="room"] .ms-ticket .ms-sub{margin:7px 0 0;font-size:18.5px}
+  :root[data-look="room"] .ms-tilewrap{padding:14px 13px 10px}
+  :root[data-look="room"] .ms-tiles-e:not([hidden]){padding:9px 14px;background:#EFEAD7;color:#23231F;box-shadow:var(--shadow-mini);border-radius:2px}
+  /* with the keyboard up: one line of the slip, its code in ink on paper */
+  :root[data-look="room"] .ms-req1{--code-bg:rgba(60,42,14,.11);--code-fg:#5A2F08;border-bottom:0;background:var(--msc-slip-c);color:#42463B}
+  :root[data-look="room"] .ms-req1 b{color:#23231F}
+  :root[data-look="room"] .ms-req1 code{font-size:14px}
+  :root[data-look="room"] .ms-slip{width:auto}
+
+  /* result: the paper lies on the desk */
+  :root[data-look="room"] .ms:not(.is-quiz)[data-step="result"] .ms-tray{padding:0 7px}
+  :root[data-look="room"] .msc-note .ms-sheet .ms-pin{background:var(--msc-slip-c)}
+
+  /* the bottom bar is the front of the case */
+  :root[data-look="room"] .ms-keys,:root[data-look="room"][data-theme="dark"] .ms-keys{border:0;background:linear-gradient(var(--u-msc-casing),var(--u-msc-casing)) 0 100%/100% env(safe-area-inset-bottom,0px) no-repeat,var(--u-msc-casing) var(--msc-casing) 50% -35px/936px auto no-repeat;box-shadow:0 -2px 5px rgba(0,0,0,.45)}
+  /* what goes on under the monitor ends softly */
+  :root[data-look="room"] .ms[data-type="order"] .ms-upper{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
+}
+/* narrow: the sheet gives its margins to the lines of code */
+@media (max-width:430px){
+  :root[data-look="room"] .ms-learn-in{padding-inline:8px}
+  :root[data-look="room"] .msc-sheet{padding-inline:17px}
+}
+/* a phone on its side */
+@media (max-width:999px) and (max-height:500px){
+  :root[data-look="room"] .ms:not(.is-quiz):not([data-type="order"]) .ms-upper{margin:3px 13px 0}
+  /* the name runs on into the words, so that whole lines of the request are in view */
+  :root[data-look="room"] .ms-ticket .tk-main{padding-top:5px}
+  :root[data-look="room"] .ms-ticket .tk-avatar{display:none}
+  :root[data-look="room"] .ms-ticket .tk-top{float:left;margin:0 7px 0 0;font-size:16px;line-height:1.45}
+  :root[data-look="room"] .ms-ticket .tk-top>span:last-child::after{content:":"}
+  :root[data-look="room"] .ms-chips{padding-block:8px 6px}
+  :root[data-look="room"] .ms-seg[aria-selected="true"]::after{inset-block:3px}
+  :root[data-look="room"] .ms-learn-in{padding-top:6px}
+}
+/* wide enough for the slip at the left and its strips at the right, so that no strip is out of sight */
+@media (min-width:600px) and (max-width:999px) and (max-height:449px){
+  :root[data-look="room"] .ms[data-type="order"] .ms-upper-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  :root[data-look="room"] .ms[data-type="order"] .ms-upper-in>.ms-chips{grid-column:1}
+  :root[data-look="room"] .ms[data-type="order"] .ms-upper-in>.ms-tilewrap{grid-area:1/2/span 2;padding-block:8px}
+  :root[data-look="room"] .ms[data-type="order"] .ms-tiles{gap:6px}
+  :root[data-look="room"] .ms[data-type="order"] .ms-tile{min-height:44px;padding-block:6px}
+  /* what to do is the last line on the slip: it has to be in view without scrolling */
+  :root[data-look="room"] .ms[data-type="order"] .ms-ticket{margin-top:4px}
+  :root[data-look="room"] .msc-note.ms[data-type="order"] .ms-ticket{margin-top:11px}
+  :root[data-look="room"] .ms[data-type="order"] .ms-ticket :is(.tk-task,.tk-top){line-height:1.34}
+  :root[data-look="room"] .ms[data-type="order"] .ms-ticket .ms-sub{margin-top:3px;font-size:15.5px;line-height:1.16}
+  :root[data-look="room"] .ms[data-type="order"] .ms-upper{-webkit-mask-image:linear-gradient(#000 calc(100% - 11px),transparent);mask-image:linear-gradient(#000 calc(100% - 11px),transparent)}
+  /* and so has the first empty line on the glass */
+  :root[data-look="room"] .ms[data-type="order"] .ms-builtbox{padding-block:1px}
+  :root[data-look="room"] .ms[data-type="order"] .ms-line-empty{min-height:30px;padding-block:0}
+  :root[data-look="room"] .ms[data-type="order"] .ms-line-empty span:last-child:not(:empty){padding:2px 14px}
+}
+
+/* and with the bars of the browser it is lower still: the line of the status waits, so that the request has its own line. A key that stands in it (Undo, Try again) lies on the glass. */
+@media (max-width:999px) and (min-height:313px) and (max-height:389px){
+  :root[data-look="room"] .ms:not(.is-quiz,[data-type="order"],.kb-up) .ms-bar:not(:has(.ms-note button)){display:none}
+  :root[data-look="room"] .ms:not(.is-quiz,[data-type="order"],.kb-up) .ms-bar:has(.ms-note button){position:absolute;z-index:3;right:15px;bottom:13px;min-height:0;padding:0 8px 0 12px;border:0;background:var(--mc)}
+  :root[data-look="room"] .ms:not(.is-quiz,[data-type="order"],.kb-up) .ms-bar:has(.ms-note button) .ms-note-w{display:none}
+  :root[data-look="room"] .ms:not(.is-quiz,[data-type="order"],.kb-up) .ms-dock{min-height:90px}
+  :root[data-look="room"] .ms:not(.is-quiz,[data-type="order"],.kb-up,:has(.ms-slip)) .ms-dock{min-height:calc(90px - env(safe-area-inset-bottom,0px))}
+  :root[data-look="room"] .ms:not(.is-quiz,[data-type="order"]) .ms-chips{padding-block:3px}
+}
+
+:root[data-look="room"] .ms .rich code.msc-tiny{white-space:nowrap}
+
+/* ---------- 13. Forced colours, reduced motion. How a mission is printed stands in parts.css. ---------- */
+@media (prefers-reduced-motion:reduce){:root[data-look="room"] .msc-low::after{transition:none}}
+@media (forced-colors:active){
+  /* no pictures: solid ground and one line around everything that lies on top of something */
+  :root[data-look="room"] :is(.ms,.ms:not(.is-quiz) .ms-mc,.msc-sheet,.ms-ticket,.ms-q,.ms-tables,.rv-strip,.ms-sheet)::before,:root[data-look="room"] :is(.ms-ticket,.ms:not(.is-quiz) .ms-mc,.msc-low,.ms-sheet,.ms-slip,.ms-seg[aria-selected="true"])::after{content:none!important}
+  :root[data-look="room"] :is(.msc-sheet,.ms-ticket,.ms-q,.is-quiz .ms-mc>.ms-bar,.ms-keys,.ms-tables,.ms-hints,.ms-slip,.ms-sheet,.ms-pin-low,.rv-strip,.ms-mid){border:1px solid CanvasText!important;border-image:none!important;background:Canvas!important}
+  :root[data-look="room"] .ms-seg[aria-selected="true"]{outline:2px solid Highlight;outline-offset:-5px;color:CanvasText}
+  :root[data-look="room"] .ms .ms-keys.ms-keys .key:not(.canary){border:1px solid ButtonText;border-image:none;background:none;color:ButtonText}
+  /* no fading letters */
+  :root[data-look="room"] .ms :is([data-more],[data-above],[data-below]){-webkit-mask-image:none!important;mask-image:none!important}
+  :root[data-look="room"] .msc-f1 .tk-closed.tk-closed{display:none}
+  :root[data-look="room"] .ms-dot i{border:1.5px solid CanvasText}
+  :root[data-look="room"] .ms-dot.on i{background:CanvasText}
+  :root[data-look="room"] .ms-dot.cur i{outline:2px solid Highlight;outline-offset:2px}
+}

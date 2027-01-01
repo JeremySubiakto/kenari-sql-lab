@@ -1,0 +1,602 @@
+/* Parts inside the pages: what appears on several pages or inside a mission. Only the thing itself, never where it stands.
+   Sections: 1 marks and tokens, 2 choices, 3 lines to put in order, 4 help and hints, 5 the result, 6 tables of rows,
+   7 tables you need, 8 demos, 9 the house speaks: words, short messages, drawers, 10 phone, 11 print, forced colours, reduced motion.
+   Pictures of its own: strip-a, -b, -c (one line cut out of a printed page) and fan-top (upper edge of printer paper). */
+
+/* ---------- 1. Marks of a pen, the hyphens of a printer ---------- */
+:root[data-look="room"]{
+  --pt-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M2.1 18.8L2.6 19.4L3.1 20.3L3.6 21.1L4.6 22.1L5 23.4L5.9 24.2L6.5 25.4L6.9 26.8L7.7 28.5L8.7 30.1L10.3 31.8L13.1 32.3L15 30.8L16.1 29.1L17.2 27L17.8 24.7L18.9 23L19.6 21.2L20.7 19.4L21.8 17.8L23.2 16L24.3 14.2L25.6 12.8L27.2 11.1L28.6 9.9L30.7 8.2L32.8 6.7L34.7 5.1L36.3 4.1L37.6 3.2L36.7 1.9L35.3 2.4L33.4 3.3L31.3 4.7L29.2 6L26.9 7.3L25 8.8L23.1 10.3L21.5 11.9L20.2 13.7L18.8 15.3L17.4 17.1L16.2 19L15 20.9L14.1 23.1L13 25.2L12 26.8L11.7 27.7L11.9 27.7L12.9 27.6L12.9 27.5L12.1 26.4L11 24.8L10.2 23.2L9.2 21.9L8 20.7L7 19.7L6.2 19L5.1 18.1L4.6 17.5L4 17.1Z'/%3E%3C/svg%3E");
+  --pt-cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M4.4 5.3L5.4 6L6.5 7.2L8 8.6L9.5 10.3L11.4 11.9L13.2 13L14.4 14.5L16.1 16.1L18 17.6L19.6 19.1L21.1 20.6L23 21.9L25 23.8L27.1 25.5L29.6 27L31.5 28.6L33.4 29.9L34.5 30.9L35.4 30L34.3 28.9L32.6 27.2L31 25.4L28.7 23.5L26.8 21.8L24.9 20L23.1 18.5L21.4 16.9L19.8 15.1L18.4 13.7L16.6 12.3L15 11L13.4 9.3L11.6 8.1L9.7 6.7L8.1 5.4L6.5 4.5L5.6 3.9ZM33.4 2.6L32.2 3.3L30.9 4.7L29.4 6.1L27.4 7.6L25.8 9.4L23.8 10.9L22.2 12.5L20.6 13.9L19 15.6L17.2 17.1L15.4 18.7L14 20.4L12.3 22L10.3 24.1L8.6 26.1L7.1 27.9L5.9 29.3L4.9 30.4L6 31.4L7.3 30.7L8.8 29.3L10.5 27.7L12.5 26L14.5 24.1L16.1 22.7L17.8 21L19.5 19.6L21.2 17.7L22.7 16.3L24.3 14.7L25.9 13L27.7 11.3L29.4 9.7L30.9 7.7L32.6 6.1L33.8 4.8L34.4 3.5Z'/%3E%3C/svg%3E");
+  --pt-ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 56'%3E%3Cpath d='M14.6 11.5L18.3 10.1L23.4 8L28.7 6.5L32.6 6.2L36.5 6.8L39.7 7.6L42.9 9.7L46 12.3L48.6 15.4L50.8 19.5L52.8 23.9L53.9 28L54 31.9L52.9 35.9L51.5 39.2L48.6 42L44.6 44.5L40.6 46.3L36.4 47.2L32.4 47.8L28.2 47.4L24.6 47L21.3 45.8L18.1 44.2L15 42.3L11.9 39.6L9.6 36.8L8 33.7L6.7 30.1L6.5 26.4L7.5 22.9L9.4 19L12 15.1L15.5 11.8L19.1 9L23.1 6.7L27.2 5.5L31.8 5.4L35.2 5.3L35.1 3.8L31.9 4L27.2 3.8L22.4 4.9L18 7L13.9 10.3L10.1 13.6L7.2 17.3L5 21.9L3.6 26.1L3.8 30.7L5.4 34.7L7.2 38.7L10 41.9L13.3 44.5L16.6 46.9L20.2 48.4L24 49.7L28.1 50.4L32.3 50.6L36.9 49.9L41.5 48.7L46 46.9L50.2 44.2L53.5 41L55.6 37L57 32.3L57 27.7L55.8 22.6L53.7 18.1L50.8 13.8L47.9 10.5L44.6 7.3L41 5.4L36.7 4.1L32.6 3.8L28 4.6L23.1 6.2L17.7 8.6L13.9 10.4Z'/%3E%3C/svg%3E");
+  --pt-done:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M2.500 12.200c1.700 1.600 3.200 3.700 4.700 6.800C10.500 12 15.200 6.300 21.800 2.200' fill='none' stroke='%231B2A5C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --pt-dash:repeating-linear-gradient(90deg,var(--paper-ink) 0 5px,rgba(35,39,31,0) 5px 8.7px);
+  /* one flat colour under a picture in nine pieces: at half pixels the wall would shine through between them */
+  --pt-card:linear-gradient(#EEE6CE,#EEE6CE) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat;
+  --pt-c0:linear-gradient(#EFEAD7,#EFEAD7);
+  --pt-n0:linear-gradient(#EFDCA6,#EFDCA6);
+  /* a strip has uneven edges: its middle, and a bar under each of the four joints, which runs on to the very edge */
+  --pt-strip:var(--pt-c0) 50%/calc(100% - 12px) calc(100% - 4px) no-repeat,var(--pt-c0) 19px 50%/4px calc(100% - 1px) no-repeat,var(--pt-c0) calc(100% - 39px) 50%/4px calc(100% - 1px) no-repeat,var(--pt-c0) 50% 12px/calc(100% - 3px) 4px no-repeat,var(--pt-c0) 50% calc(100% - 12px)/calc(100% - 3px) 4px no-repeat;
+  --pt-note:linear-gradient(#EFDCA6,#EFDCA6) 50%/calc(100% - 10px) calc(100% - 10px) no-repeat;
+  --pt-note-now:#E4D19B;      /* the middle of the taped note at night */
+}
+:root[data-look="room"][data-theme="light"]{--pt-note-now:#EFDCA6}
+/* code that was printed and cut out: ink on paper, wherever it lies */
+:root[data-look="room"] :is(.ms-tile,.ms-line code){--sx-kw:#0C4A3B;--sx-id:#23231F;--sx-fn:#7A2E12;--sx-str:#4D5A06;--sx-num:#1C4C80;--sx-com:#625E49;--sx-pun:#565443;--mc-text:#23231F;color:#23231F}
+:root[data-look="room"] :is(.ms-tile,.ms-line code) :is(.t-kw,.t-fn){font-weight:600}
+
+/* code in a sentence: never below the smallest size of reading */
+:where(:root[data-look="room"] .ms) code{font-size:max(14px,.88em)}
+/* the heading over a part */
+:root[data-look="room"] .ms-sub{font:600 21px/1.2 var(--f-display);letter-spacing:.012em}
+
+/* ---------- 2. The choices of a question: index cards ---------- */
+:root[data-look="room"] .ms-choices{gap:13px}
+:root[data-look="room"] .ms-choice,:root[data-look="room"] .ms-choice.is-wrong,:root[data-look="room"] .ms-choice.is-right{border:1px solid transparent;border-image:url(img/card.webp) 120 fill/36px/9px stretch;border-radius:6px;background:var(--pt-card);box-shadow:none;transition:translate .12s ease}
+:root[data-look="room"] .ms-choice-b{gap:14px;min-height:56px;padding:9px 20px 9px 14px;border-radius:6px}
+:root[data-look="room"] .ms-choice-b:hover{background:none}
+:root[data-look="room"] .ms-choice-b:focus-visible{outline:3px solid var(--focus);outline-offset:-5px}
+@media (hover:hover){:root[data-look="room"] .ms-choice:not(.is-wrong,.is-right,.is-other):has(>.ms-choice-b:hover){translate:0 -2px}}
+:root[data-look="room"] .ms-choice:not(.is-wrong,.is-right,.is-other):has(>.ms-choice-b:active){translate:0 1px}
+/* the letter, in marker */
+:root[data-look="room"] .ms-choice-l,:root[data-look="room"] .ms-choice:is(.is-wrong,.is-right) .ms-choice-l{position:relative;width:34px;height:34px;padding-top:4px;border-radius:0;background:none;box-shadow:none;color:var(--rm-ink);font:700 29px/1 var(--f-hand)}
+:root[data-look="room"] .ms-choice:is(.is-wrong,.is-right) .ms-choice-l::after,:root[data-look="room"] .ms-choice.is-right .ms-choice-l::before{content:"";position:absolute;pointer-events:none;-webkit-mask:var(--pt-m) center/contain no-repeat;mask:var(--pt-m) center/contain no-repeat;background:var(--pt-c)}
+/* as on a paper questionnaire: the wrong letter is crossed out and its card lies in the shade, the right one has a ring and a tick */
+:root[data-look="room"] .ms-choice.is-wrong .ms-choice-l::after{--pt-m:var(--pt-cross);--pt-c:var(--help);inset:-4px -6px}
+:root[data-look="room"] .ms-choice.is-right .ms-choice-l::after{--pt-m:var(--pt-ring);--pt-c:var(--verd);inset:-7px -9px -7px -8px}
+:root[data-look="room"] .ms-choice.is-right .ms-choice-l::before{--pt-m:var(--pt-tick);--pt-c:var(--verd);left:11px;top:39px;width:28px;height:24px}
+:root[data-look="room"] .ms-choice:is(.is-wrong,.is-other){filter:brightness(.9)}
+:root[data-look="room"] .ms-choice:is(.is-wrong,.is-other) .ms-choice-b{color:var(--text-2)}
+:root[data-look="room"] .ms-choice.is-right .ms-choice-b{color:var(--text);font-weight:600}
+/* why: written on the same card, under the answer */
+:root[data-look="room"] .ms-why{margin:-5px 20px 15px 62px;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--text);font-size:16px;line-height:1.45}
+:root[data-look="room"] .ms-why code{background:var(--code-bg);color:var(--code-fg)}
+:root[data-look="room"] .ms-q>.tk-closed{margin:0 16px 14px}
+@media (max-width:999px){:root[data-look="room"] .ms-q>.tk-closed{margin:9px 0 6px}}
+/* a finished mission: somebody has ticked the slip off with the pen */
+:root[data-look="room"] .ms .tk-closed{padding:0 30px 0 0;box-shadow:none;color:var(--rm-pen);background:var(--pt-done) 100% 30%/24px 22px no-repeat;font:400 25px/1 var(--f-hand);letter-spacing:0;rotate:-4deg}
+
+/* ---------- 3. Lines to put in order: strips cut out of a printed page. On the glass they keep their paper. ---------- */
+:root[data-look="room"] .ms-tiles{gap:10px;padding-top:2px}
+:root[data-look="room"] .ms-tile,:root[data-look="room"] .ms-line code{border:1px solid transparent;border-image:url(img/strip-a.webp) 56 110 56 70 fill/28px 55px 28px 35px/13px stretch;border-radius:3px;background:var(--pt-strip);box-shadow:none}
+:root[data-look="room"] :is(.ms-tile:nth-child(3n+2),.ms-built li:nth-child(3n+2) code){border-image-source:url(img/strip-b.webp)}
+:root[data-look="room"] :is(.ms-tile:nth-child(3n),.ms-built li:nth-child(3n) code){border-image-source:url(img/strip-c.webp)}
+:root[data-look="room"] .ms-tile{width:calc(100% - 14px);min-height:48px;padding:10px 20px 10px 17px;transition:translate .12s ease}
+:root[data-look="room"] .ms-tile:nth-child(2n){margin-left:9px}
+:root[data-look="room"] .ms-tile:nth-child(3n+1){margin-left:4px}
+:root[data-look="room"] .ms-tile:hover{background:var(--pt-strip)}
+@media (hover:hover){:root[data-look="room"] .ms-tile:hover{translate:3px -2px}}
+:root[data-look="room"] .ms-tile:active{translate:0 1px}
+:root[data-look="room"] .ms-tile code{color:inherit;font-size:16px}
+:root[data-look="room"] .ms-tile:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+:root[data-look="room"] .ms-builtbox{padding:9px 0 10px}
+:root[data-look="room"] :is(.ms-line,.ms-line-empty){gap:13px;min-height:46px;padding:4px 16px 4px 12px}
+:root[data-look="room"] .ms-line:hover{background:none}
+:root[data-look="room"] .ms-line code{flex:0 1 auto;min-width:120px;padding:7px 24px 7px 14px;color:#23231F;font-size:15.5px;line-height:1.4;transition:translate .12s ease}
+@media (hover:hover){:root[data-look="room"] .ms-line:hover code{translate:4px -1px}}
+:root[data-look="room"] .ms-line:focus-visible{outline-offset:-2px;border-radius:5px}
+:root[data-look="room"] .ms-line-n{color:var(--mc-text-2);font-size:15px}
+:root[data-look="room"] .ms-line-empty span:last-child{color:var(--mc-text-2);font-size:15px}
+:root[data-look="room"] .ms-line-empty span:last-child:not(:empty){padding:8px 16px;border:1.5px dashed rgba(255,190,110,.5);border-radius:3px;box-shadow:none}
+/* the strip the database got stuck on sticks out */
+:root[data-look="room"] .ms-built .is-stuck code{translate:16px 0}
+
+/* ---------- 4. Help and hints: notes taped up beside what they talk about ---------- */
+:root[data-look="room"] .helpslip{--ground:#EFDCA6;--pt-s:1;padding:32px 30px 22px;font-size:16.5px;line-height:1.45}
+:root[data-look="room"] .helpslip::before,:root[data-look="room"] .helpslip.ms-slip::before{display:none}
+/* --pt-s is the size of the picture, tape and all. Its own yellow lies under it, 1px inside the solid edge, and under each joint a bar that runs on to the edge. */
+:root[data-look="room"] .helpslip::after{--j:calc(83px*var(--pt-s) - 2px);--e:calc(100% - 50px*var(--pt-s));inset:calc(-24px*var(--pt-s));border-image:url(img/note.webp) 166 fill/calc(83px*var(--pt-s)) stretch;background:var(--pt-n0) 50%/calc(100% - 53px*var(--pt-s)) calc(100% - 53px*var(--pt-s)) no-repeat,var(--pt-n0) var(--j) 50%/4px var(--e) no-repeat,var(--pt-n0) calc(100% - var(--j)) 50%/4px var(--e) no-repeat,var(--pt-n0) 50% var(--j)/var(--e) 4px no-repeat,var(--pt-n0) 50% calc(100% - var(--j))/var(--e) 4px no-repeat}
+:root[data-look="room"] .helpslip h3{margin-bottom:3px;font-size:25px}
+:root[data-look="room"] .helpslip code.bad{color:var(--help);box-shadow:inset 0 -2px 0 var(--help)}
+:root[data-look="room"] .help-act{gap:10px 16px;margin-top:12px}
+:root[data-look="room"] .help-act:not(:has(.fixbtn)){margin-top:4px}
+:root[data-look="room"] .help-sub,:root[data-look="room"] .ms-sliptips{margin-top:8px;padding-top:0;border-top:0;font-size:16px;color:var(--text)}
+:root[data-look="room"] .help-raw{margin-top:10px;font-size:14px;color:var(--text-2)}
+/* tape needs air on every side */
+:root[data-look="room"] .helpslip:not(.ms-slip){margin:24px 22px 26px}
+:root[data-look="room"] .ms-slip{padding:0}
+:root[data-look="room"] .ms-slip .ms-pin{--text-2:#33362C;min-height:38px;margin:4px 42px 0;padding:0;border-bottom:1px solid rgba(74,54,14,.28);background:none}
+:root[data-look="room"] .ms-slip-b{padding:12px 30px 18px}
+
+:root[data-look="room"] .ms-hints,:root[data-look="room"] dialog.ms-hintsheet{--ground:#EFDCA6;--ground-2:#EFDCA6;--hair:rgba(74,54,14,.28);--hair-2:rgba(50,42,20,.5);--text:#23231F;--text-2:#42463B;--text-3:#5A5340;--term:#0E4638;--term-line:rgba(14,70,56,.5);--code-bg:rgba(60,42,14,.11);--code-fg:#5A2F08;--focus:#0B3F34;color:var(--text)}
+:root[data-look="room"] .ms-hints{gap:8px;max-width:calc(100% - 36px);margin:19px 18px 12px;padding:8px 21px 13px;border:1px solid transparent;border-image:url(img/note.webp) 166 fill/48px/13.9px stretch;background:var(--pt-note)}
+:root[data-look="room"] .ms-hints-h{top:-8px;margin:-8px 0 0;padding:5px 0;background:#EFDCA6;color:var(--text)}
+:root[data-look="room"] .ms-hints-h b{font:600 21px/1.1 var(--f-display);letter-spacing:.012em}
+:root[data-look="room"] .ms-hint{font-size:16.5px;color:var(--text)}
+:root[data-look="room"] .ms-hint .n{font:600 19px/1 var(--f-display);color:var(--text-2)}
+:root[data-look="room"] .ms-hint code{white-space:normal;overflow-wrap:anywhere}
+:root[data-look="room"] :is(.mc .ms-hints,.ms-hintsheet .ms-hints) code{background:var(--code-bg);color:var(--code-fg)}
+:root[data-look="room"] :is(.mc .ms-hints,.ms-hintsheet .ms-hints) button.plain{color:var(--term);text-decoration-color:var(--term-line);font-size:15px}
+:root[data-look="room"] :is(.mc .ms-hints,.ms-hintsheet .ms-hints) .ghost{color:var(--text);box-shadow:inset 0 0 0 1.5px rgba(50,42,20,.5)}
+:root[data-look="room"] :is(.mc .ms-hints,.ms-hintsheet .ms-hints) .ghost:hover{box-shadow:inset 0 0 0 1.5px currentColor;background:var(--code-bg)}
+:root[data-look="room"] .ms-answer{padding-top:0;border-top:0}
+/* a long answer scrolls between the heading and its key, and its lower edge says that there is more */
+:root[data-look="room"] .ms-hints:has(.ms-answer>.codeblock){overflow:hidden}
+:root[data-look="room"] .ms-answer:has(>.codeblock){flex:0 1 auto;min-height:0}
+:root[data-look="room"] .ms-answer .codeblock{display:flex;flex:0 1 auto;min-height:44px;background:#F7ECCB;box-shadow:0 -1px 0 rgba(50,42,20,.34),0 1px 0 rgba(50,42,20,.34);border-radius:0}
+:root[data-look="room"] .ms-answer .codeblock pre{flex:1 1 auto;min-width:0;overflow:auto;background:linear-gradient(rgba(247,236,203,0),#F7ECCB 70%) bottom/100% 18px no-repeat local,radial-gradient(farthest-side at 50% 100%,rgba(74,54,14,.34),rgba(74,54,14,0)) bottom/100% 8px no-repeat scroll}
+:root[data-look="room"] .ms-answer>.ghost{flex:none}
+/* beside the computer every line counts: there the key stands in the line of the heading, if the note is wide enough for it */
+@media (min-width:1000px){
+  :root[data-look="room"] .ms-hints{container:hints/inline-size}
+  :root[data-look="room"] .ms-answer .codeblock pre{padding-right:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+  :root[data-look="room"] .ms-answer>.ghost{max-width:100%;min-height:30px;padding:3px 11px;font-size:15px;line-height:1.2;white-space:normal;text-align:left}
+  @container hints (min-width:276px){:root[data-look="room"] .ms:not([data-type="order"]) .ms-answer:has(>.codeblock)>.ghost{position:absolute;z-index:2;top:3px;left:74px}}
+  @container hints (min-width:345px){:root[data-look="room"] .ms-answer:has(>.codeblock)>.ghost{position:absolute;z-index:2;top:3px;left:74px}}
+}
+@media (min-width:1000px) and (max-height:940px){:root[data-look="room"] .ms-answer .codeblock pre{padding-block:7px;line-height:1.5}}
+/* the way to try again takes the colour of the line it stands in, on the glass or on the plastic */
+:root[data-look="room"] .mc :is(.ms-tables,.ms-choice,.ms-hints) button.plain{color:var(--term);text-decoration-color:var(--term-line)}
+:root[data-look="room"] .mc :is(.ms-tables,.ms-choice,.ms-hints) :focus-visible{outline-color:#0B3F34}
+/* the words beside the status hide in small windows, but never a key among them */
+:root[data-look="room"] .ms .ms-note:has(button):not([hidden]){display:block}
+:root[data-look="room"] .ms-note:has(button){color:var(--mc-text)}
+:root[data-look="room"] .ms-bar .ms-note.ms-note .plain{color:inherit;text-decoration-color:currentColor;font-size:15px;font-weight:600}
+/* one line from the computer itself stays on the glass */
+:root[data-look="room"] .ms-under{border-top-color:var(--mc-hair);background:none;font-size:16px}
+
+/* ---------- 5. The result: it comes out of the machine as long as what is printed on it ---------- */
+:root[data-look="room"] .ms-sheet::before{content:"";position:absolute;inset:auto 0 100%;height:18px;pointer-events:none;background:url(img/fan-top.webp) 0 100%/600px 18px repeat-x}
+:root[data-look="room"] .ms-sheet.is-fan::before{inset-inline:5px}
+@media (min-width:1000px){:root[data-look="room"] .ms-sheet{max-height:calc(100% - 13px)}}
+/* the request on top is a strip of the caller's own yellow slip */
+:root[data-look="room"] .ms-sheet .ms-pin{margin:3px 8px 0;border-bottom:0;background:#EFE4AC;box-shadow:var(--shadow-mini)}
+:root[data-look="room"] .ms-pin{font-size:14.5px}
+:root[data-look="room"] :is(.ms-pin-text,.ms-req1) code{padding:0;font-size:14px;background:none;color:var(--code-fg)}
+:root[data-look="room"] .ms-pin .tlink{font-size:14.5px}
+:root[data-look="room"] .vband,:root[data-look="room"] .ms-sheet .vband{padding:14px 16px 8px 14px;border-bottom:0;font-size:16px;line-height:1.42}
+:root[data-look="room"] .vband-title{font-size:26px}
+:root[data-look="room"] .ms-sheet[data-state="pass"] .vband-title{font-size:34px}
+/* a long verdict scrolls: only its lower edge says so */
+:root[data-look="room"] .ms-band-t{background:linear-gradient(rgba(239,234,215,0),var(--paper) 70%) bottom/100% 16px no-repeat local,radial-gradient(farthest-side at 50% 100%,var(--paper-rule-2),rgba(35,49,43,0)) bottom/100% 7px no-repeat scroll}
+:root[data-look="room"] .vband[data-state="near"] .vband-title::before{content:none}
+:root[data-look="room"] .vband-body{margin-top:3px;color:var(--paper-ink)}
+:root[data-look="room"] .vband-tips{margin-top:7px;padding-top:0;border-top:0}
+:root[data-look="room"] .ms-results.many>.ledger+.ledger{margin-top:12px;border-top:0}
+:root[data-look="room"] .vband-line{font-size:14px;color:var(--paper-ink-2)}
+:root[data-look="room"] .ms-win{font-size:17px}
+:root[data-look="room"] .ms-meta{margin-top:7px;padding-top:0;border-top:0}
+:root[data-look="room"] .ms-meta .tlink{font-size:14.5px}
+:root[data-look="room"] .ms-change{gap:0;margin-top:7px;padding:0;background:none;font-size:15px;color:var(--paper-ink-2)}
+:root[data-look="room"] .ms-change>span:first-child{display:none}
+/* the place for the stamp waits empty */
+:root[data-look="room"] .validation:not(.stamped){border-color:transparent}
+/* not yet: plain big letters. The stamp is only for DONE. */
+:root[data-look="room"] .validation:has(>.not-yet),:root[data-look="room"] .ms-sheet .validation:has(>.not-yet){width:auto;min-height:0;align-self:center;padding:0 4px 4px 14px;border:0}
+:root[data-look="room"] .not-yet,:root[data-look="room"] .ms-sheet .not-yet{font:700 42px/1 var(--f-display);letter-spacing:.035em;color:var(--paper-ink)}
+/* a low window: the head gives its height to the rows */
+@media (min-width:1000px) and (max-height:820px){
+  :root[data-look="room"] .ms-sheet .ms-pin{min-height:31px;padding-block:3px}
+  :root[data-look="room"] .ms-sheet .vband{padding:8px 16px 3px 14px;font-size:15.5px;line-height:1.38}
+  :root[data-look="room"] .vband-title{font-size:23px}
+  :root[data-look="room"] .ms-sheet[data-state="pass"] .vband-title{font-size:27px}
+  :root[data-look="room"] .vband-body{margin-top:1px}
+  :root[data-look="room"] :is(.vband-tips,.ms-meta,.ms-change){margin-top:4px}
+  :root[data-look="room"] .ms-win{font-size:16px}
+  :root[data-look="room"] .not-yet.not-yet{font-size:34px}
+  :root[data-look="room"] .ms-sheet .validation:not(:has(>.not-yet)){min-height:78px}
+}
+:root[data-look="room"] :is(.lg-foot,.ms-sheet .lg-foot,.ledger.compact .lg-foot){padding-top:8px;border-top:0;background:var(--pt-dash) 12px 5px/calc(100% - 24px) 1.5px no-repeat}
+
+:root[data-look="room"] .ms-copy{font-size:15px}
+:root[data-look="room"] .ms-copy-m{padding:6px;border-radius:2px;background:#EEE6CE;box-shadow:var(--shadow-menu)}
+:root[data-look="room"] .ms-copy-i{font-size:16px}
+
+/* the target is what the caller wants: while it shows, the rows stand on the caller's yellow paper */
+:root[data-look="room"] .ms-sheet[data-showing="target"] .lg-frame{--paper:#EFE4AC;--paper-band:#DDD28C;background:var(--paper);box-shadow:none}
+
+/* ---------- 6. Tables of rows, as a database prints them: hyphens under every column name, green bars, no lines ---------- */
+:root[data-look="room"] .lg{font-size:15px}
+:root[data-look="room"] .ledger .lg th{height:33px;font-size:14.5px;box-shadow:none;background:var(--pt-dash) 12px calc(100% - 1px)/calc(100% - 24px) 1.5px no-repeat,var(--paper)}
+:root[data-look="room"] .ledger .lg .rn{border-right:0;padding:0 8px 0 6px;color:var(--paper-ink-3);font-size:14px}
+:root[data-look="room"] .ledger .lg th.rn{background-position:6px calc(100% - 1px),0 0;background-size:calc(100% - 14px) 1.5px,auto;font-weight:500}
+:root[data-look="room"] .lg-title{padding:9px 12px 2px;border-bottom:0;font:600 16px/1.2 var(--f-body);color:var(--paper-ink)}
+:root[data-look="room"] .lg-count{font-size:15px}
+:root[data-look="room"] .null{padding:0 6px;font-size:14px;line-height:19px;border-radius:2px;color:var(--paper-ink-2)}
+:root[data-look="room"] .lg-morecols{flex:none;height:34px;right:10px;bottom:4px;padding:0 13px 5px;border:1px solid transparent;border-image:url(img/key-dark.webp) 40 52 70 52 fill/11px 14px 18px/3px 6px 7px stretch;border-radius:5px;background:var(--u-key-dark);box-shadow:none;font-size:14px}
+:root[data-look="room"] .ledger.compact .lg{font-size:14px}
+:root[data-look="room"] .ledger.compact .lg th{height:28px;font-size:14px;background-position:7px calc(100% - 1px),0 0;background-size:calc(100% - 14px) 1.5px,auto}
+:root[data-look="room"] .ledger.compact .lg .rn{padding:0 6px 0 5px}
+:root[data-look="room"] .ledger.compact .lg-count{font-size:14px}
+:root[data-look="room"] .ledger.compact .lg-foot{min-height:36px;padding:10px 12px 5px}
+
+/* The way to the other columns: in the line under the rows (parts.js puts it there), right where they are cut off. A full line gets a second one. */
+:root[data-look="room"] :is(.lg-foot,.tk-more)>.lg-morecols{position:relative;right:auto;bottom:auto;margin-left:auto}
+:root[data-look="room"] .is-wide>.lg-morecols[hidden]{display:inline-flex!important;visibility:hidden}
+:root[data-look="room"] .lg-foot.is-wide{flex-wrap:wrap}
+:root[data-look="room"] .lg-foot.is-wide:not(:has(>.ms-cmp))>.sp{flex:none}
+:root[data-look="room"] .lg-foot.is-wide>.sp:last-child{display:none}
+@container (max-width:479px){:root[data-look="room"] .lg-foot.is-wide:not(:has(>.ms-copy-w))>.sp{flex:1 0 100%}}
+:root[data-look="room"] .lg-foot.lg-only:not(.is-wide),:root[data-look="room"] .ledger.is-bare .rn{display:none}
+@media (min-width:1000px){:root[data-look="room"] .ledger.is-close .lg :is(th,td){padding-inline:6px}:root[data-look="room"] .ledger.compact.is-close .lg :is(th,td){padding-inline:4px}}
+:root[data-look="room"] .tk-more.is-wide{display:flex;align-items:center;gap:10px}
+:root[data-look="room"] .rich-frame.can-scroll{padding-bottom:42px}
+:root[data-look="room"] :is(.lg-frame:has(+.has-more),.ledger:has(+.has-more) .lg-frame)::after{content:"";position:absolute;z-index:5;inset:0 0 0 auto;width:30px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--paper))}
+
+/* ---------- 7. Tables you need: the index card of each table ---------- */
+:root[data-look="room"] .ms-tables-b,:root[data-look="room"] .ms-alltables{gap:16px}
+:root[data-look="room"] .tbl-c{position:relative;isolation:isolate;overflow:visible;padding:3px 6px 8px;border-radius:6px;background:none;box-shadow:none}
+:root[data-look="room"] .tbl-c::before{content:"";position:absolute;z-index:-1;inset:0;border:1px solid transparent;border-image:url(img/card.webp) 120 fill/40px/10.6px stretch;background:var(--pt-card);pointer-events:none}
+
+/* on a card or sheet of its own a table needs no second one */
+:root[data-look="room"] :is(.rm-sheet,.rm-card,.rm-slip,.rm-note,.rm-paper) .tbl-c{padding:0;border-radius:0}
+:root[data-look="room"] :is(.rm-sheet,.rm-card,.rm-slip,.rm-note,.rm-paper) .tbl-c::before{content:none}
+:root[data-look="room"] .tbl-n{min-height:44px;margin:0 10px;padding:4px 0 3px;border-bottom:1px solid var(--hair);background:none}
+:root[data-look="room"] .tbl-n code{font-size:17px}
+:root[data-look="room"] .tbl-d{font-size:15px}
+:root[data-look="room"] .ms-peekb{height:auto;min-height:36px;padding:0;box-shadow:none;border-radius:2px;color:var(--term);font-size:15px;font-weight:400;text-decoration:underline;text-decoration-color:var(--term-line);text-underline-offset:4px}
+:root[data-look="room"] .ms-peekb:hover{background:none;text-decoration-color:currentColor}
+:root[data-look="room"] .ms-peek{margin:8px 10px 6px;padding:0;border-bottom:0;background:none}
+:root[data-look="room"] .cols{padding:5px 0 0}
+:root[data-look="room"] .col{min-height:28px;padding:3px 10px;font-size:15px}
+:root[data-look="room"] .col code{font-size:15px}
+:root[data-look="room"] .col.want{box-shadow:none;background:var(--canary-wash)}
+:root[data-look="room"] .use-this{font-size:14px;line-height:1.1;padding:3px 7px 4px}
+:root[data-look="room"] .tk-more{font-size:14.5px}
+
+/* ---------- 8. Demos: a fresh white card with something to try. Keys above, a piece of printer paper below. ---------- */
+:root[data-look="room"] .demo{gap:14px;padding:15px 17px 19px;font-size:16.5px;--d-mark:#D3E2BD;--d-mark-2:#B2CD9C}
+:root[data-look="room"] .demo::before{filter:brightness(1.035) saturate(.8);background:#EEE6CE content-box;padding:22px}
+/* on another paper the baked shadow is lighter than on the wall */
+:root[data-look="room"] :is(.rm-sheet,.rm-card,.rm-paper) .demo::before{opacity:.8}
+:root[data-look="room"] .demo-kicker{font:400 21px/1.2 var(--f-hand);letter-spacing:0;color:var(--rm-pen)}
+:root[data-look="room"] .demo-title{font-size:25px;text-wrap:balance}
+:root[data-look="room"] .demo-lede{margin-top:3px;font-size:16px;line-height:1.42;color:var(--text)}
+:root[data-look="room"] .demo-sql{border-radius:0}
+:root[data-look="room"] .demo-sql pre{padding:9px 0;font-size:14px}
+:root[data-look="room"] .dl.off{opacity:.9}
+/* keys: two or three to choose from, or one to press */
+:root[data-look="room"] .demo .demo-seg{margin:0 0 -2px;padding:2px 0 9px;background:none}
+:root[data-look="room"] .demo .demo-seg button{height:auto;min-height:46px;padding:2px 6px 8px;font-size:15px}
+:root[data-look="room"] .demo .demo-seg button[aria-pressed="true"]{padding:4px 6px 6px}
+:root[data-look="room"] .demo .demo-key{min-height:50px;font-size:16px}
+:root[data-look="room"] .ix-ctl .demo-key{padding-inline:12px}
+:root[data-look="room"] .an-map{gap:12px 14px;margin-top:2px}
+:root[data-look="room"] .an-map-head{margin-bottom:-4px;font-size:15px}
+:root[data-look="room"] .an-pair,:root[data-look="room"] .an-pair[aria-pressed="true"]{gap:0 6px;min-height:46px;padding:2px 12px 9px;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/16px 21px 28px/5px 9px 12px stretch;border-radius:7px;background:var(--u-key);box-shadow:none;color:#4A3C27;font-size:15px}
+:root[data-look="room"] .an-pair b,:root[data-look="room"] .an-pair[aria-pressed="true"] b{color:#2A2015}
+:root[data-look="room"] .an-pair span::after,:root[data-look="room"] .an-pair[aria-pressed="true"] span::after{color:#5C4C34}
+:root[data-look="room"] :is(.an-pair:active,.an-pair[aria-pressed="true"]){border-image-source:url(img/key-down.webp);padding:5px 12px 6px}
+:root[data-look="room"] .an-pair[aria-pressed="true"] b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+:root[data-look="room"] .d-pips{display:none}
+:root[data-look="room"] .d-step{font:500 15px/1 var(--f-body)}
+/* the piece of printer paper */
+:root[data-look="room"] .demo-sheet{padding:2px 4px 5px;border-radius:1px;background:var(--paper);box-shadow:var(--shadow-mini);font-size:15px}
+:root[data-look="room"] .d-t{font-size:14.5px}
+:root[data-look="room"] .d-t th{height:32px;font-size:14px;box-shadow:none;background:var(--pt-dash) 8px calc(100% - 1px)/calc(100% - 16px) 1.5px no-repeat}
+:root[data-look="room"] .d-t th:empty,:root[data-look="room"] .d-t th:has(.vh),:root[data-look="room"] .fo-sheet:not([data-mode="join"]) th.fo-act{background:none}
+:root[data-look="room"] .d-t td{height:28px;border-bottom:0}
+:root[data-look="room"] .d-foot{min-height:38px;padding:9px 8px 3px;border-top:0;background:var(--pt-dash) 8px 4px/calc(100% - 16px) 1.5px no-repeat}
+:root[data-look="room"] .d-count{font-size:14.5px}
+:root[data-look="room"] .d-foot-note{font-size:15px}
+/* a row, a column, a table: the words are embossed label tape */
+:root[data-look="room"] .an-tag{padding:3px 7px 4px;border-radius:1px;background:#2B3B34;color:#F3EBD3;font-size:14px;line-height:1.05;box-shadow:1px 1px 2px rgba(0,0,0,.35)}
+:root[data-look="room"] .an-labels td{height:28px}
+:root[data-look="room"] .an-t .rn,:root[data-look="room"] .an-t th.rn{box-shadow:none;font-size:14px}
+:root[data-look="room"] .an-tabs{margin-top:4px;padding:0 4px;border-top:1.5px solid var(--paper-ink);font-size:14px}
+:root[data-look="room"] .an-tabs span{margin-right:3px;padding:5px 10px 7px;border-radius:0 0 5px 5px;background:rgba(60,42,14,.1);box-shadow:none}
+:root[data-look="room"] .an-tabs .on{background:var(--paper-hi);box-shadow:1px 2px 3px rgba(40,30,8,.35)}
+/* the seven lines of a query are strips that change places */
+:root[data-look="room"] .or-box{--h:62px;padding:2px 0 4px;background:none;box-shadow:none;border-radius:0;--sx-kw:#0C4A3B;--sx-fn:#7A2E12;--sx-str:#4D5A06;--sx-num:#1C4C80;--sx-pun:#565443;--mc-text:#23231F}
+:root[data-look="room"] .or-line,:root[data-look="room"] .or-line.hot{grid-template-columns:22px minmax(0,1fr);column-gap:20px;padding:0 12px 0 0;background:none}
+:root[data-look="room"] .or-line::before{content:"";position:absolute;z-index:-1;inset:4px 0 4px 30px;border:0 solid transparent;border-image:url(img/strip-a.webp) 56 110 56 70 fill/28px 55px 28px 35px/13px stretch;opacity:.62}
+:root[data-look="room"] .or-line:nth-child(3n+2)::before{border-image-source:url(img/strip-b.webp)}
+:root[data-look="room"] .or-line:nth-child(3n)::before{border-image-source:url(img/strip-c.webp)}
+:root[data-look="room"] .or-n,:root[data-look="room"] .or-line.hot .or-n{width:22px;height:auto;background:none;color:var(--text-2);font:600 20px/1 var(--f-display)}
+:root[data-look="room"] .or-line .or-sql{font-size:14.5px}
+:root[data-look="room"] .or-line .or-sql :is(.t-kw,.t-fn){font-weight:600}
+:root[data-look="room"] .or-note,:root[data-look="room"] .or-line.hot .or-note{font-size:14.5px;color:var(--text-2)}
+:root[data-look="room"] .or-line.hot .or-n{color:var(--text)}
+:root[data-look="room"] .or-line.hot .or-sql{font-weight:600}
+:root[data-look="room"] [data-mode="run"] .or-name{color:inherit;box-shadow:inset 0 -2px 0 var(--sx-kw)}
+@container demo (min-width:560px){
+  :root[data-look="room"] .or-box{--h:48px}
+  :root[data-look="room"] .or-line,:root[data-look="room"] .or-line.hot{grid-template-columns:22px minmax(0,1fr) auto}
+}
+/* rows you can move are bits of paper */
+:root[data-look="room"] :is(.jn-chip,.gp-chip){background:var(--paper-hi);box-shadow:1px 1.5px 3px rgba(40,30,8,.34);border-radius:1px;font-size:14px}
+:root[data-look="room"] [data-step="0"] .gp-chip{background:none;box-shadow:none}
+:root[data-look="room"] .jn-chip.off{opacity:.74;box-shadow:none}
+:root[data-look="room"] .jn-name{font-size:14px}
+:root[data-look="room"] .jn-gap{font-size:14px}
+:root[data-look="room"] .jn-result-title{margin-top:4px;border-top:0;font-size:15px}
+:root[data-look="room"] .jn-t .jn-note{font-size:14.5px}
+:root[data-look="room"] .gp-rawhead,:root[data-look="room"] .gp-pile-name,:root[data-look="room"] .wn-head{box-shadow:none;font-size:14px;background:var(--pt-dash) 8px calc(100% - 1px)/calc(100% - 16px) 1.5px no-repeat}
+:root[data-look="room"] .gp-pile+.gp-pile{border-left:0}
+:root[data-look="room"] .gp-pile-name{font-size:15px}
+:root[data-look="room"] .gp-total-n{font-size:14.5px}
+:root[data-look="room"] .gp-total-l{font-size:14px}
+:root[data-look="room"] .wn-row{font-size:14.5px}
+:root[data-look="room"] .wn-head{font-size:14px}
+:root[data-look="room"] .wn-stage::before{background:none}
+:root[data-look="room"] .wn-body{background:none;box-shadow:none}
+:root[data-look="room"] .wn-tag{padding:3px 7px 4px;border-radius:1px;background:#2B3B34;color:#F3EBD3;font-size:14px;line-height:1.05}
+:root[data-look="room"] .wn-stage{--top:27px;--hd:30px}
+/* the same little lamp as on the computer: dark, amber while nothing is final, green once it is */
+:root[data-look="room"] .tx-top{min-height:36px;padding:4px 6px;border-bottom:0}
+:root[data-look="room"] .tx-lamp{gap:8px;font:600 15px/1.2 var(--f-body)}
+:root[data-look="room"] .tx-lamp.tx-lamp::before{width:22px;height:22px;border-radius:0;box-shadow:none;background:url(img/lamp-off.webp) center/contain no-repeat}
+:root[data-look="room"] [data-state="open"] .tx-lamp.tx-lamp::before{background:url(img/lamp-amber.webp) center/contain no-repeat}
+:root[data-look="room"] [data-state="commit"] .tx-lamp.tx-lamp::before{background:url(img/lamp-green.webp) center/contain no-repeat}
+:root[data-look="room"] .tx-t .tx-flag{font-size:14.5px}
+:root[data-look="room"] .demo .tx-ctl .demo-key{min-height:60px;padding:3px 8px 12px}
+:root[data-look="room"] .tx-ctl .demo-key b{font-size:15px}
+:root[data-look="room"] .tx-ctl .demo-key span{font-size:15px;color:#4A3C27}
+:root[data-look="room"] .fo-says{border-top:0;background:var(--pt-dash) 8px 2px/calc(100% - 16px) 1.5px no-repeat;padding-top:12px}
+:root[data-look="room"] .fo-says-l,:root[data-look="room"] .fo-sum,:root[data-look="room"] .fo-mark span{font-size:14.5px}
+:root[data-look="room"] .ix-strip{border-bottom:0}
+:root[data-look="room"] .ix-strip-l{font-size:15px}
+:root[data-look="room"] .ix-key{padding:4px 7px 5px;font-size:14px;background:var(--paper-hi);box-shadow:1px 1.5px 3px rgba(40,30,8,.34)}
+:root[data-look="room"] .ix-key.on{background:#1C4F41;color:#F3EBD3}
+:root[data-look="room"] .ix-sheet:not([data-mode="search"]) .ix-keys{opacity:.8}
+:root[data-look="room"] .demo .ix-legend{font-size:14.5px}
+:root[data-look="room"] .ix-scores{border-top:0;background:var(--pt-dash) 8px 0/calc(100% - 16px) 1.5px no-repeat}
+:root[data-look="room"] .ix-score+.ix-score{border-left:0}
+:root[data-look="room"] .ix-l{font-size:15px}
+:root[data-look="room"] .ix-v,:root[data-look="room"] .ix-unit,:root[data-look="room"] .ix-word{font-size:14.5px}
+
+/* a low laptop window: what there is to press, and what it changes, come into view together */
+@media (min-width:1000px) and (max-height:760px){
+  :root[data-look="room"] .demo{gap:10px;padding-top:9px}
+  :root[data-look="room"] .demo-head{flex-flow:row wrap;align-items:baseline;gap:0 11px}
+  :root[data-look="room"] .demo-lede{flex:1 0 100%;margin-top:0}
+  :root[data-look="room"] .an-map{gap:8px 14px;margin-top:0}
+  :root[data-look="room"] .an-pair.an-pair{min-height:42px}
+}
+
+/* ---------- 9. The house speaks ---------- */
+/* a word on a card, held up in front of the page: it lies higher than anything else, so its shadow is wider */
+:root[data-look="room"] .pop{background:var(--pt-card);padding:15px 20px 17px;border-radius:5px;box-shadow:3px 9px 18px rgba(24,18,4,.4);font-size:16.5px;line-height:1.45}
+:root[data-look="room"] .pop::before{content:none}
+:root[data-look="room"] .pop-table :is(th,td){font-size:14.5px}
+:root[data-look="room"] .pop-t{margin-bottom:4px;font:600 22px/1.15 var(--f-display);letter-spacing:.012em}
+:root[data-look="room"] .toast{padding:14px 26px 15px 20px;background:var(--pt-strip);box-shadow:none;border:1px solid transparent;border-image:url(img/strip-a.webp) 56 110 56 70 fill/28px 55px 28px 35px/13px stretch;filter:drop-shadow(0 0 4px rgba(48,32,8,.5));font-size:16px}
+/* every list of tables is a drawer of the card cabinet: steel, the name in a label holder, one card per table */
+:root[data-look="room"] dialog:has(.ms-alltables,.ms-tsheet){--ground:#668C74;--ground-3:#668C74;--text:#0A1411;--text-2:#0A1411;--text-3:#0A1411;--hair:rgba(6,28,20,.34);--hair-2:rgba(6,28,20,.6);--term:#0A1411;--term-line:rgba(10,20,17,.6);--code-bg:rgba(6,28,20,.12);--focus:#FFF6DF;color:var(--text)}
+/* the steel is a picture of its own under the drawer: at night only the steel goes dark, not what is in it */
+:root[data-look="room"] dialog:has(.ms-alltables,.ms-tsheet)::before{content:"";position:absolute;z-index:-1;border:0 solid transparent;pointer-events:none}
+:root[data-look="room"][data-theme="dark"] dialog:has(.ms-alltables,.ms-tsheet){--ground:#3D5546;--ground-3:#3D5546;--text:#F1E8CF;--text-2:#F1E8CF;--text-3:#E4DCC2;--hair:rgba(241,232,207,.24);--hair-2:rgba(241,232,207,.5);--term:#F1E8CF;--term-line:rgba(241,232,207,.55);--code-bg:rgba(6,14,10,.3)}
+:root[data-look="room"][data-theme="dark"] dialog:has(.ms-alltables,.ms-tsheet)::before{filter:brightness(.6) saturate(.95)}
+/* the thing stands still, what is in it scrolls */
+:root[data-look="room"] dialog[open]:has(.ms-alltables,.ms-tsheet,.ms-poslist){display:flex;flex-direction:column;overflow:hidden}
+:root[data-look="room"] dialog:has(.ms-alltables,.ms-tsheet,.ms-poslist) .dlg-h{flex:none;position:static;border-bottom:0;background:none}
+:root[data-look="room"] dialog:has(.ms-alltables,.ms-tsheet,.ms-poslist) .dlg-b{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(6,28,20,.45) transparent}
+:root[data-look="room"] .dlg-x:focus-visible{outline-offset:-4px;border-radius:7px}
+:root[data-look="room"] dialog.modal:has(.ms-alltables){isolation:isolate;border:0;border-image:none;padding:28px;background:none}
+:root[data-look="room"] dialog.modal:has(.ms-alltables)::before{inset:0;border-image:url(img/drawer-plain.webp) 80 fill/40px stretch;background:linear-gradient(#648D74,#648D74) 50%/calc(100% - 36px) calc(100% - 36px) no-repeat}
+:root[data-look="room"] dialog:has(.ms-alltables,.ms-tsheet) .dlg-h{padding:4px 0 12px}
+:root[data-look="room"] dialog:has(.ms-alltables,.ms-tsheet) .dlg-h h2{padding:5px 14px 4px;border:9px solid transparent;border-image:url(img/label-2x.webp) 60 fill/15px stretch;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 34px) calc(100% - 34px) no-repeat border-box,linear-gradient(#8E856D,#8E856D) 50%/calc(100% - 15px) calc(100% - 15px) no-repeat border-box;color:#1D2925}
+:root[data-look="room"] dialog:has(.ms-alltables,.ms-tsheet) .dlg-b{padding:4px 6px 14px}
+
+:root[data-look="room"] :is(.ms-alltables,.ms-tsheet) h3{margin-top:10px;font:600 21px/1.16 var(--f-display);letter-spacing:.012em}
+:root[data-look="room"] .ms-links{gap:5px;padding:14px 18px;border:1px solid transparent;border-image:url(img/card.webp) 120 fill/40px/10.6px stretch;background:var(--pt-card);--code-bg:none;--code-fg:#23231F}
+:root[data-look="room"] .ms-links code{padding:0;font-size:14.5px}
+:root[data-look="room"] .skip{min-height:48px;padding:11px 20px 21px;border:1px solid transparent;border-image:url(img/key-yellow.webp) 40 52 70 52 fill/20px 26px 35px/7px 12px 16px stretch;border-radius:9px;background:var(--u-key-yellow);color:#2A2015}
+
+/* ---------- 10. Phone ---------- */
+@media (max-width:999px){
+  /* a demo is a part of the lesson's sheet: no card of its own, so it has the whole width */
+  :root[data-look="room"] .demo{padding:0}
+  :root[data-look="room"] .demo::before{content:none}
+  :root[data-look="room"] .rich .demo-host{margin-block:22px 26px}
+  /* the note keeps its tape, a little smaller */
+  :root[data-look="room"] .ms-slip{width:auto;margin:22px 11px 12px;border-radius:0}
+  :root[data-look="room"] .fixbtn{flex-wrap:wrap;max-width:100%}
+  :root[data-look="room"] .helpslip{--pt-s:.75}
+  :root[data-look="room"] .helpslip:not(.ms-slip){margin:20px 15px 18px;padding:24px 20px 16px}
+  :root[data-look="room"] .ms-slip .ms-pin{min-height:44px;margin:0 30px}
+  :root[data-look="room"] .ms-slip-b{margin-bottom:9px;padding:9px 20px 9px}
+  :root[data-look="room"] :is(.ms-slip-b,.ms-slip .ms-pin-text,.ms-slip .ms-pin-full){background:linear-gradient(rgba(228,209,155,0),var(--pt-note-now) 70%) bottom/100% 18px no-repeat local,radial-gradient(farthest-side at 50% 100%,rgba(74,54,14,.34),rgba(74,54,14,0)) bottom/100% 8px no-repeat scroll}
+  :root[data-look="room"] .ms-slip .help-act{margin:12px 0 4px}
+  :root[data-look="room"] .ms-slip .help-act:not(:has(.fixbtn)){order:7;margin:0}
+  /* the built query: each line on one line, so more of them are in view */
+  :root[data-look="room"] .ms-line{gap:10px;padding:4px 10px 4px 8px}
+  :root[data-look="room"] .ms-line code{padding:7px 16px 7px 12px;font-size:15px}
+  :root[data-look="room"] .ms-built .is-stuck code{translate:10px 0}
+  :root[data-look="room"] .ms-slip .help-act:not(:has(.fixbtn)) .tlink{margin-left:0}
+  :root[data-look="room"] .ms-req-more.plain{color:#0E4638;text-decoration-color:rgba(14,70,56,.5)}
+  :root[data-look="room"] .ms-do:not(.req-open) .ms-req-more{align-items:flex-end;padding-bottom:3px}
+  :root[data-look="room"] .is-quiz .ms-upper{background:none}
+  :root[data-look="room"] .ms-keys .key.big{min-width:104px}
+  /* a finished mission has four things in this row: Start over goes into two lines before a key is cut */
+  :root[data-look="room"] .ms-keys .ms-over{flex:0 1 auto;white-space:normal;line-height:1.15;text-align:left}
+  :root[data-look="room"] .ms-keys .ms-model{flex:0 1 108px;white-space:normal;line-height:1.2;text-align:left}
+  /* hints: only the note comes up, no box around it. It stops above the keys it talks about. */
+  :root[data-look="room"] dialog.ms-hintsheet{bottom:calc(66px + env(safe-area-inset-bottom,0px));overflow:visible;max-height:none;border:0;border-radius:0;background:none;box-shadow:none}
+  :root[data-look="room"] .ms-hintsheet .ms-hints{max-width:none;max-height:min(58vh,560px);margin:0 14px 14px;padding:10px 22px 18px;border-image-width:58px;border-image-outset:16.8px}
+  :root[data-look="room"] .ms-hintsheet .ms-hints-h{top:-10px;margin:-10px 0 0;padding:6px 0 2px;border-bottom:0}
+  :root[data-look="room"] .ms-hints-h b{font-size:24px}
+  :root[data-look="room"] .ms-hint{font-size:17px}
+
+  /* what comes up from below is a thing as well. Settings: the enamel plate. A word: its card, with a key to put it away. */
+  :root[data-look="room"] dialog.sheet:has(.sheet-group){inset:auto 0 10px;width:calc(100% - 12px);max-width:560px;border:26px solid transparent;border-image:url(img/plate.webp) 90 fill/33px stretch;border-radius:0;background:linear-gradient(#DED6C4,#DED6C4) 50%/calc(100% - 22px) calc(100% - 22px) no-repeat border-box;box-shadow:none}
+  :root[data-look="room"] dialog.sheet:has(.sheet-group) .dlg-h{padding:0 0 8px 6px}
+  :root[data-look="room"] dialog.sheet:has(.sheet-group) .dlg-b{padding:14px 6px 4px}
+  /* the plate stands still, what is on it scrolls, and a shade at its lower edge says that there is more */
+  :root[data-look="room"] dialog.sheet[open]:has(.sheet-group):not(:has(.sp-lib)){display:flex;flex-direction:column;max-height:calc(100dvh - 20px);overflow:hidden}
+  :root[data-look="room"] dialog.sheet:has(.sheet-group):not(:has(.sp-lib)) .dlg-h{flex:none;position:static}
+  :root[data-look="room"] dialog.sheet .dlg-b:has(.sheet-group):not(:has(.sp-lib)){flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;background:linear-gradient(rgba(222,214,196,0),#DED6C4 70%) bottom/100% 20px no-repeat local,radial-gradient(farthest-side at 50% 100%,rgba(18,58,49,.45),rgba(18,58,49,0)) bottom/100% 9px no-repeat scroll}
+  :root[data-look="room"] .dlg-b:not(:has(.sp-lib)) .sheet-group .menu-row{break-inside:avoid}
+  :root[data-look="room"] .sheet-group:last-child{margin-bottom:0}
+  :root[data-look="room"] dialog.term-sheet{inset:auto 0 18px;width:calc(100% - 30px);max-width:560px;border:1px solid transparent;border-image:url(img/card.webp) 120 fill/52px/14.7px stretch;border-radius:8px;background:var(--pt-card);box-shadow:none}
+  :root[data-look="room"] .term-sheet .dlg-h{padding:12px 10px 0 20px;border:0}
+  :root[data-look="room"] .term-sheet.term-sheet .dlg-h h2{font:600 28px/1.1 var(--f-display);letter-spacing:.008em}
+  :root[data-look="room"] .term-sheet .dlg-b{padding:4px 20px 14px}
+  :root[data-look="room"] .term-sheet .dlg-a{padding:4px 20px 20px;border:0}
+  :root[data-look="room"] .term-sheet .dlg-a .ghost{min-height:52px;padding:1px 19px 11px;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/20px 26px 35px/7px 12px 16px stretch;border-radius:9px;background:var(--u-key);box-shadow:none;color:#2A2015;font-weight:600}
+  :root[data-look="room"] .term-sheet .dlg-a .ghost:active{border-image-source:url(img/key-down.webp);padding:5px 19px 7px}
+  :root[data-look="room"] dialog.sheet:has(.ms-tsheet){inset:auto 0 8px;width:calc(100% - 8px);max-width:560px;isolation:isolate;padding:19px;border:0;border-image:none;border-radius:0;background:none;box-shadow:none}
+  :root[data-look="room"] dialog.sheet:has(.ms-tsheet)::before{inset:0;border-image:url(img/drawer-plain.webp) 80 fill/34px stretch;background:linear-gradient(#648D74,#648D74) 50%/calc(100% - 30px) calc(100% - 30px) no-repeat}
+  :root[data-look="room"] .ms-tsheet{gap:18px}
+  :root[data-look="room"] .ms-tsheet-l{margin-bottom:-4px;font-weight:500;color:var(--text)}
+  :root[data-look="room"] .ms-tsheet>.plain{color:var(--text);font-size:16px;font-weight:600}
+  /* the missions of a level: a page out of its binder, ticked off by hand */
+  :root[data-look="room"] dialog.sheet:has(.ms-poslist){--ground-3:#F1EAD1;--text:#23231F;--text-2:#42463B;inset:auto 0 14px;width:calc(100% - 16px);max-width:560px;border:1px solid transparent;border-radius:0;border-image:url(img/page.webp) 270 170 270 130 fill/135px 85px 135px 65px/20px stretch;background:linear-gradient(#F1EAD1,#F1EAD1) 45px 4px/calc(100% - 50px) calc(100% - 8px) no-repeat;box-shadow:none}
+  :root[data-look="room"] dialog.sheet:has(.ms-poslist) .dlg-h{padding:14px 10px 4px 54px}
+  :root[data-look="room"] dialog.sheet:has(.ms-poslist) .dlg-b{margin-bottom:20px;padding:4px 18px 6px 54px}
+  :root[data-look="room"] .ms-posrow{grid-template-columns:20px auto minmax(0,1fr) auto;gap:12px;min-height:50px;padding:6px 0;font-size:16.5px}
+  :root[data-look="room"] .ms-posmark,:root[data-look="room"] .ms-posrow.on .ms-posmark,:root[data-look="room"] .ms-posrow.cur .ms-posmark{position:relative;width:16px;height:16px;border-radius:1px;background:none;box-shadow:inset 0 0 0 1.5px var(--text-2)}
+  :root[data-look="room"] .ms-posmark svg{display:none}
+  :root[data-look="room"] .ms-posrow.on .ms-posmark::after{content:"";position:absolute;inset:-9px -13px 1px -3px;-webkit-mask:var(--pt-tick) center/contain no-repeat;mask:var(--pt-tick) center/contain no-repeat;background:var(--verd)}
+  :root[data-look="room"] .ms-posid{font-size:15px}
+  :root[data-look="room"] .ms-posrow em{font:400 19px/1.1 var(--f-hand);color:var(--rm-pen)}
+  :root[data-look="room"] dialog.modal{border-width:26px;border-image-width:32px}
+  :root[data-look="room"] dialog.modal .dlg-h{padding:4px 0 8px 6px}
+  :root[data-look="room"] dialog.modal .dlg-b{padding:14px 6px 16px}
+  :root[data-look="room"] dialog.modal .dlg-a{padding:14px 6px 8px}
+  :root[data-look="room"] dialog.modal .codeblock pre{padding:12px 11px;font-size:14px}
+
+  /* the result: the paper ends where the print ends, torn off, and the wall goes on below it */
+  :root[data-look="room"] .ms[data-step="result"] .ms-do{background:none}
+  :root[data-look="room"] .ms[data-step="result"] .ms-tray{justify-content:flex-start}
+  :root[data-look="room"] .ms-sheet{flex:0 1 auto;max-height:calc(100% - 26px);margin-top:10px;background:var(--paper)}
+  :root[data-look="room"] .ms-sheet::after{content:"";position:absolute;z-index:1;inset:100% 0 auto;height:18px;opacity:1;mix-blend-mode:normal;pointer-events:none;background:url(img/fan-tear.webp) 0 0/600px 18px repeat-x}
+  :root[data-look="room"] .ms-sheet.is-fan::after{inset-inline:5px}
+  :root[data-look="room"] .ms-results{flex:0 1000 auto}
+  /* under a question it comes up from behind the keys */
+  :root[data-look="room"] .is-quiz .ms-sheet{max-height:none}
+  :root[data-look="room"] .is-quiz .ms-sheet::after{content:none}
+  :root[data-look="room"] .ms-sheet .ms-pin{margin:4px 10px 0}
+  :root[data-look="room"] .ms-sheet .vband{padding:14px 14px 8px 16px;font-size:16.5px}
+  :root[data-look="room"] .vband-title{font-size:25px}
+  :root[data-look="room"] .ms-sheet[data-state="pass"] .vband-title{font-size:32px}
+  /* only the title makes room for the big words, the text below has the whole width */
+  :root[data-look="room"] .ms-sheet .validation:has(>.not-yet){z-index:1;grid-area:1/2;align-self:start;padding:1px 2px 2px 8px;background:var(--paper)}
+  :root[data-look="room"] .ms-sheet .vband:has(>.validation>.not-yet)>.ms-band-t{grid-area:1/1/auto/-1}
+  :root[data-look="room"] .ms-sheet .vband:has(>.validation>.not-yet) .vband-title{padding-right:116px}
+  :root[data-look="room"] .ms-sheet .not-yet{padding:0;box-shadow:none;rotate:none;font-size:30px;line-height:1}
+  :root[data-look="room"] .ms-sheet .lg-foot,:root[data-look="room"] .ms-foot0{padding:10px 14px 2px 16px}
+  :root[data-look="room"] .ms-sheet .lg-count{font-size:14.5px}
+  :root[data-look="room"] .ms-band-i{margin-bottom:6px}
+
+  /* the card of a table: its name, the way to look inside, below them what it holds */
+  :root[data-look="room"] .tbl-n{gap:0 12px;min-height:52px;padding:2px 0 7px}
+  :root[data-look="room"] .tbl-d{order:3;flex:1 0 100%}
+  :root[data-look="room"] .ms-peekb{min-height:44px;margin-left:auto}
+  :root[data-look="room"] .col{min-height:44px}
+}
+@media (max-width:379px){:root[data-look="room"] .ms.is-cleared[data-step="task"] .ms-keys .ms-over{flex:0 0 min-content}}
+/* the smallest phones: the keys come closer together */
+@media (max-width:359px){
+  :root[data-look="room"] .helpslip h3{font-size:22px}
+  :root[data-look="room"] .ms-keys{gap:6px;padding-inline:10px}
+  :root[data-look="room"] .ms-keys .key:not(.canary){padding-inline:9px}
+  :root[data-look="room"] .ms-keys .key.big{min-width:90px;padding-inline:8px}
+}
+/* a phone on its side: every line counts, so the note lies flat and the big words stand above their text */
+@media (max-width:999px) and (max-height:500px){
+  :root[data-look="room"] .ms-slip{margin:0}
+  :root[data-look="room"] .ms-slip::after{inset:0;border-image:none;background:#EFDCA6}
+  :root[data-look="room"] .ms-slip .ms-pin{margin:0 14px}
+  :root[data-look="room"] .ms-slip-b{margin-bottom:0;padding:6px 14px 8px}
+  :root[data-look="room"] .ms-sheet{margin-top:8px;max-height:calc(100% - 16px)}
+  :root[data-look="room"] .vband-title{font-size:22px}
+}
+@media (max-width:999px) and (max-height:600px){
+  :root[data-look="room"] .dlg-b:not(:has(.sp-lib)) .sheet-group{margin-bottom:4px}
+  :root[data-look="room"] .dlg-b:not(:has(.sp-lib)) .sheet-group .menu-row{min-height:45px}
+}
+/* settings on a phone on its side: two columns */
+@media (min-width:560px) and (max-width:999px) and (max-height:500px){
+  :root[data-look="room"] dialog.sheet:has(.sheet-group):not(:has(.sp-lib)){max-width:min(800px,100% - 12px)}
+  :root[data-look="room"] dialog.sheet:has(.sheet-group):not(:has(.sp-lib)) .dlg-h{padding-bottom:4px}
+  :root[data-look="room"] dialog.sheet .dlg-b:has(.sheet-group):not(:has(.sp-lib)){columns:2;column-gap:34px;padding-top:8px}
+  :root[data-look="room"] .dlg-b:not(:has(.sp-lib)) .sheet-group{margin:0}
+  :root[data-look="room"] .dlg-b:not(:has(.sp-lib)) .sheet-group .menu-row{min-height:44px}
+}
+@media (max-width:999px) and (max-height:449px){
+  :root[data-look="room"] .ms-sheet:has(.ledger) .validation:has(>.not-yet){order:-1;margin:0;padding:2px 0 3px}
+  :root[data-look="room"] .ms-sheet:has(.ledger) .vband:has(>.validation>.not-yet) .vband-title{padding-right:0}
+  :root[data-look="room"] .ms-sheet:has(.ledger)[data-state="pass"] .validation{margin:0 4px 2px 10px}
+}
+/* ----- Narrow demos. On a phone they are 322, 292 or 252px wide (390, 360, 320). The letters keep their 14px, so the air goes first. ----- */
+@container demo (max-width:419px){
+  :root[data-look="room"] .or-line,:root[data-look="room"] .or-line.hot{grid-template-columns:15px minmax(0,1fr);column-gap:17px;padding-right:4px}
+  :root[data-look="room"] .or-line::before{left:22px}
+  :root[data-look="room"] .or-n,:root[data-look="room"] .or-line.hot .or-n{width:15px}
+  :root[data-look="room"] .or-line .or-sql{font-size:14px}
+  :root[data-look="room"] .wn-stage[data-mode="over"] .wn-row{grid-template-columns:.86fr .86fr 1.28fr .66fr}
+  :root[data-look="room"] :is(.wn-row,.d-t){font-size:14px}
+  :root[data-look="room"] .wn-c{padding:0 4px}
+  :root[data-look="room"] .tx-t :is(th,td){padding:0 5px}
+  :root[data-look="room"] :is(.tx-c0,.tx-c1){width:21%}
+  :root[data-look="room"] .tx-c2{width:35%}
+  :root[data-look="room"] .tx-t th.tx-flag{width:23%}
+}
+@container demo (max-width:319px){
+  :root[data-look="room"] .or-line,:root[data-look="room"] .or-line.hot{grid-template-columns:12px minmax(0,1fr);column-gap:12px}
+  :root[data-look="room"] .or-line::before{left:15px}
+  :root[data-look="room"] .or-n,:root[data-look="room"] .or-line.hot .or-n{width:12px}
+  :root[data-look="room"] .or-line .or-sql{letter-spacing:-.02em}
+  :root[data-look="room"] :is(.tx-c0,.tx-c1){width:28%}
+  :root[data-look="room"] .tx-c2{width:44%}
+}
+/* here the names of columns are too long for typewriter letters */
+@container demo (max-width:285px){
+  :root[data-look="room"] .or-box{--h:76px}
+  :root[data-look="room"] .or-line .or-sql{letter-spacing:0;white-space:pre-wrap}
+  :root[data-look="room"] :is(.d-t th,.wn-head,.jn-name){font-family:var(--f-body)}
+  :root[data-look="room"] .gp-ctl .gp-go{padding-inline:12px}
+}
+/* ---------- 11. Print, forced colours, reduced motion ---------- */
+@media print{
+  /* A mission on paper, black on white: title, lesson, request, query, and what came back. On the sheet of a printer there are no three steps
+     and nothing scrolls, so every box of the page is an ordinary one, as high as what is in it. */
+  :root[data-look="room"]:is([data-route="mission"],[data-reviewing]),:root[data-look="room"]:is([data-route="mission"],[data-reviewing]) :is(body,#view){display:block!important;height:auto!important;min-height:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
+  :root[data-look="room"]:is([data-route="mission"],[data-reviewing]) :is(.top,.tabbar,.skip,.toast,.pop,.rv-strip,.rm-wall-dry,.ed-keybar,.ed-ac){display:none!important}
+  :root[data-look="room"] .ms :is(.ms-back,.ms-mdown,.ms-saldo,.ms-mprog,.ms-segs,.ms-where,.msc-row,.ms-head,.ms-ex-t,.demo-seg,.demo-ctl,.tk-avatar,.tk-closed,.tk-stub,.tk-wanted,.ms-req1,.ms-req-more,.ms-chips,.ms-tables,.msc-low,.ms-bar,.ms-keys,.ms-hints,.ms-under,.ms-line-empty,.ed-g,.ed-ta,.ed-cur,.ms-pin,.validation,.help-act,.ms-meta,.ms-band-more,.ms-cmp,.ms-copy-w,.lg-morecols,.tlink){display:none!important}
+  :root[data-look="room"] .ms,:root[data-look="room"] .ms *,:root[data-look="room"] .ms *::before,:root[data-look="room"] .ms *::after{border-color:#777!important;border-image:none!important;background:none!important;color:#000!important;-webkit-text-stroke:0!important;box-shadow:none!important;filter:none!important;animation:none!important;transition:none!important;-webkit-mask:none!important;mask:none!important}
+  :root[data-look="room"] .ms :not(.an-pair span)::before,:root[data-look="room"] .ms :not(.an-pair span)::after,:root[data-look="room"] .ms::before{content:none!important}
+  :root[data-look="room"] .ms.ms.ms,:root[data-look="room"] .ms :is(.ms-mbar,.ms-mbar-row,.ms-mhead,.ms-mtitle,.ms-learn,.ms-learn-in,.msc-sheet,.ms-ex-feed,.ms-do,.ms-upper,.ms-upper-in,.ms-ticket,.ms-q,.tk-main,.ms-quiz,.ms-choices,.ms-tilewrap,.ms-tiles,.ms-dock,.ms-mc,.ms-edbox,.ms-edhost,.ms-builtbox,.ed,.ed-scroll,.ed-grid,.ed-code,.ms-tray:not([hidden]),.ms-sheet,.ms-slip,.ms-slip-b,.vband,.ms-band-t,.ms-results,.ledger,.lg-frame,.lg-scroll,.lg-wrap){display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;flex:none!important;border:0!important;border-radius:0!important;container:none!important;transform:none!important;translate:none!important;clip-path:none!important;visibility:visible!important}
+  /* on a phone the result stands before the query in the document */
+  :root[data-look="room"] .ms.ms .ms-do{display:flex!important;flex-direction:column}
+  :root[data-look="room"] .ms.ms .ms-stage{display:contents!important}
+  :root[data-look="room"] .ms :is(.ms-dock,.ms-tray){order:1}
+  :root[data-look="room"] .ms .ms-tray{order:2}
+  :root[data-look="room"] .ms.ms{font:400 11pt/1.45 var(--f-body)}
+  :root[data-look="room"] .ms.ms .ms-mtitle{font:600 21pt/1.15 var(--f-display)}
+  :root[data-look="room"] .ms .ms-mtitle span{font:inherit;white-space:normal;padding:0!important}
+  :root[data-look="room"] .ms.ms .ms-mid{margin-right:.45em}
+  :root[data-look="room"] .ms.ms :is(.ms-teach,.tk-task,.tk-top,.ms-choice-b,.ms-why,.vband-body,.vband-tips,.ms-win,.ms-slip-b,.ms-other,.ms-ex-en){font-size:11pt;line-height:1.45}
+  :root[data-look="room"] .ms.ms :is(.ms-ex-sql,.ed-hl,.ms-line code,.ms-tile code,.codeblock pre){font-size:10pt;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;padding:0!important}
+  :root[data-look="room"] .ms.ms :is(.ms-learn-in,.ms-ticket,.ms-q,.ms-mc,.ms-sheet,.ms-slip,.ms-tilewrap){margin-top:11pt!important;padding-top:8pt!important;border-top:1px solid #777!important}
+  :root[data-look="room"] .ms.ms .ms-learn-in{margin-top:6pt!important}
+  :root[data-look="room"] .ms.ms .ms-dock:not(:has(.ed-hl,.ms-line)){display:none!important}
+  :root[data-look="room"] .ms.ms .ms-ex-mc{margin:0!important;padding:0!important;border:0!important}
+  :root[data-look="room"] .ms.ms :is(.ms-ex-line,.ms-line,.ms-tile,.ms-choice,.ms-choice-b){min-height:0;margin:0;padding:3pt 0!important;border:0!important}
+  :root[data-look="room"] .ms.ms .ms-sub{margin:10pt 0 2pt}
+  :root[data-look="room"] .ms.ms :is(code,.lg-title,.lg-foot,.null,.tk-top){padding:0!important}
+  :root[data-look="room"] .ms.ms .vband-title{font-size:16pt!important}
+  :root[data-look="room"] .ms.ms .rich>*+*{margin-top:5pt}
+  :root[data-look="room"] .ms.ms .lg-foot{min-height:0;margin-top:3pt}
+  :root[data-look="room"] .ms.ms .lg{width:100%;font-size:9pt}
+  :root[data-look="room"] .ms.ms .lg :is(th,td){height:auto!important;padding:2pt 8pt 2pt 0!important;font-size:9pt;white-space:normal}
+  :root[data-look="room"] .ms.ms .lg th{position:static;border-bottom:1px solid #000!important;vertical-align:bottom}
+  :root[data-look="room"] .ms.ms .lg td{border-bottom:1px solid #ccc!important}
+  :root[data-look="room"] .ms.ms .lg td.num{white-space:nowrap}
+  :root[data-look="room"] .ms.ms .lg:has(th:nth-child(10)) :is(th,td){padding-right:5pt!important;font-size:7.5pt}
+  :root[data-look="room"] .ms.ms :is(.ms-ex-line,.ms-choice,.lg tr,.demo-sheet,.codeblock){break-inside:avoid}
+  :root[data-look="room"] .ms.ms :is(.ms-sub,.vband-title,.ms-mtitle,.tk-top,.demo-head,.lg tr:nth-last-child(-n+2)){break-after:avoid}
+}
+@media (forced-colors:active){
+  /* base.css gives papers, pop-ups and dialogs a solid ground and one line around them. Here: the parts it does not know. */
+  :root[data-look="room"] :is(.ms-tile,.ms-line code,.skip,.lg-morecols,.an-pair,.ms-links,.ms-copy-m,.ms-answer .ghost){border:1px solid CanvasText!important;border-image:none!important;background:Canvas!important}
+  :root[data-look="room"] :is(.validation,.ms-tables .tbl-c,dialog.ms-hintsheet){border:0!important}
+  :root[data-look="room"] dialog.ms-hintsheet{padding:0;background:none!important}
+  :root[data-look="room"] dialog:has(.ms-alltables,.ms-tsheet) .dlg-h h2{padding:0;border:0;border-image:none;background:none}
+  :root[data-look="room"] :is(.ms-choice.is-right,.an-pair[aria-pressed="true"]){outline:2px solid Highlight;outline-offset:-4px}
+  /* a wrong letter is struck through, the right one keeps its tick */
+  :root[data-look="room"] .ms-choice:is(.is-wrong,.is-other){filter:none}
+  :root[data-look="room"] .ms-choice .ms-choice-l::after{content:none!important}
+  :root[data-look="room"] .ms-choice.is-wrong .ms-choice-l{text-decoration:line-through;text-decoration-thickness:3px}
+  :root[data-look="room"] .ms-choice-l::before,:root[data-look="room"] .ms-posrow .ms-posmark::after{forced-color-adjust:none;background:CanvasText!important}
+  :root[data-look="room"] .ms-posrow .ms-posmark{border:1px solid CanvasText}
+  :root[data-look="room"] .ms .tk-closed{background:none}
+  :root[data-look="room"] .pips i{border:1px solid ButtonText}
+  :root[data-look="room"] .pips i.on{forced-color-adjust:none;background:ButtonText!important}
+  :root[data-look="room"] :is(.ledger .lg th,.d-t th){border-bottom:1.5px solid CanvasText}
+}
+/* on a phone something to try lies on the sheet itself, without a card */
+@media (forced-colors:active) and (max-width:999px){:root[data-look="room"] .demo.demo{border:0!important}}
+@media (prefers-reduced-motion:reduce){
+  :root[data-look="room"] :is(.ms-choice,.ms-tile,.ms-line code){transition:none}
+}

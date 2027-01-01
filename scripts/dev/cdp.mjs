@@ -26,7 +26,10 @@ export async function launch() {
   const proc = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
     '--remote-debugging-port=0', `--user-data-dir=${dir}`, 'about:blank'], { stdio: 'ignore' });
   const portFile = join(dir, 'DevToolsActivePort');
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
+  /* A check that is broken off takes its browser and its profile folder with it. */
+  process.once('exit', () => { proc.kill(); try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch { /* still in use */ } });
+  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => process.exit(1));
+  for (let i = 0; i < 300 && !existsSync(portFile); i++) await sleep(100);
   const [port, path] = readFileSync(portFile, 'utf8').trim().split('\n');
   const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });

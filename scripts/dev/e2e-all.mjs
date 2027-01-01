@@ -6,10 +6,10 @@
  *   node --no-warnings scripts/dev/e2e-all.mjs phone
  *
  * desktop (1366x625): tries a wrong answer, runs the starter, then solves the mission.
- * phone (390x720, touch, Android): follows the steps. Learn, then Try it, then Task, then the help path: every hint,
+ * phone (390x720, touch, Android): follows the steps. Learn, then Task, then the help path: every hint,
  *   Show the answer, Put it in the editor, Run, then Result. Checks that the page stays locked, Run is in view on Task,
  *   the Result step opens with rows, stamp and Next in view, and a wrong answer never flashes NOT YET on a pass.
- * Both follow Next from Mission 0.1 to the finished passbook, including every rank-up. Only the last rank-up may link to Kenari Excel Lab.
+ * Both follow Next from Mission 0.1 to the finished list, including every rank-up. Only the last rank-up may link to Kenari Excel Lab.
  */
 import { launch, BASE, sleep, OUT } from './cdp.mjs';
 import { writeFileSync } from 'node:fs';
@@ -45,7 +45,7 @@ const settled = () => p.ev(`(()=>{
   const status = (document.querySelector('.ms-status')?.textContent || '').toLowerCase();
   if (busy || /running|printing|warming/.test(status)) return 'busy';
   if (document.querySelector('.ms-slip-b')) return 'error';
-  /* Only a real wrong answer counts as a verdict. A pass band, or one still on its way to a pass, is not one, whatever its Teller validation label says. */
+  /* Only a real wrong answer counts as a verdict. A pass band, or one still on its way to a pass, is not one. */
   if (document.querySelector('.ms-sheet:not([data-state="pass"]) .vband')) return 'verdict';
   const u = document.querySelector('.ms-under');
   if (u && !u.hidden && u.textContent.trim()) return 'under';
@@ -73,7 +73,7 @@ const phoneState = () => p.ev(`(()=>{
   const tabs=[...document.querySelectorAll('.ms-seg')].filter(t=>t.offsetParent!==null).map(t=>t.textContent.trim());
   /* .lg-morecols is left out: it is 24px to look at, with a 44px hit area from its ::after on touch. */
   /* half a pixel of room: the stamp shakes the paper for a moment */
-  const small=[...document.querySelectorAll('.ms-seg,.ms-keys button,.ms-keys a,.ms-chip,.ms-cmp button,.ms-copy,.ms-band-more,.ms-req-more,.ms-toast .tlink,.sp-libseg button')].filter(b=>b.offsetParent!==null&&(b.getBoundingClientRect().height<43.5||b.getBoundingClientRect().width<39.5)).map(b=>b.textContent.trim());
+  const small=[...document.querySelectorAll('.ms-seg,.ms-keys button,.ms-keys a,.ms-chip,.ms-cmp button,.ms-copy,.ms-band-more,.ms-req-more,.ms-note button,.sp-libseg button')].filter(b=>b.offsetParent!==null&&(b.getBoundingClientRect().height<43.5||b.getBoundingClientRect().width<39.5)).map(b=>b.textContent.trim());
   return {step:ms&&ms.dataset.step,locked:de.scrollHeight<=innerHeight+1&&scrollY===0,tabs,rowsShown,rowCount,small,notYet:!!document.querySelector('.ms-sheet[data-state="pass"] .not-yet')};
 })()`);
 const clickByText = (text) => p.ev(`(()=>{const el=[...document.querySelectorAll('button')].find(x=>x.offsetParent!==null&&x.textContent.trim().startsWith(${JSON.stringify(text)})); if(!el) return false; el.click(); return true;})()`);
@@ -107,10 +107,10 @@ for (let i = 0; i < ids.length; i++) {
     if (st.tabs.join() !== want) await problem(id, 'wrong step tabs', st);
     if (st.step !== 'learn') await problem(id, 'a fresh mission did not open on Learn', st);
     if (st.small.length) await problem(id, 'tap target under 44px', st);
-    if (!(await p.ev(`(()=>{const b=document.querySelector('.ms-try'); if(!b||b.offsetParent===null) return false; b.click(); return true;})()`))) await problem(id, 'no Try it key on Learn');
+    if (!(await p.ev(`(()=>{const b=document.querySelector('.ms-try'); if(!b||b.offsetParent===null) return false; b.click(); return true;})()`))) await problem(id, 'no key to the task on Learn');
     await sleep(240);
     const st2 = await phoneState();
-    if (st2.step !== 'task') await problem(id, 'Try it did not open the task step', st2);
+    if (st2.step !== 'task') await problem(id, 'the key did not open the task step', st2);
     if (st2.small.length) await problem(id, 'tap target under 44px on task', st2);
     if (L.type !== 'quiz') {
       const l1 = await layout();
@@ -200,7 +200,7 @@ for (let i = 0; i < ids.length; i++) {
     if (st3.rowCount != null && st3.rowsShown < Math.min(5, st3.rowCount)) await problem(id, 'fewer than 5 rows in view after pass', st3);
     if (st3.small.length) await problem(id, 'tap target under 44px on result', st3);
     const left = await p.ev(`document.querySelector('.ms-saldo b').textContent`);
-    if (String(left) !== String(await p.ev(`Kenari.State.doneCount()`))) await problem(id, 'mission bar Saldo did not tick', { left });
+    if (String(left) !== String(await p.ev(`Kenari.State.doneCount()`))) await problem(id, 'the number in the mission bar did not tick', { left });
   }
   await sleep(380);
   await clickRun();

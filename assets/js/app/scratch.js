@@ -197,10 +197,9 @@ ORDER BY o.bucket;`;
     const statusB = el('b', { text: 'Ready to run' });
     const statusNote = el('span', { class: 'mc-note' });
     const growBtn = el('button', {
-      type: 'button', class: 'sp-grow', 'aria-pressed': 'false', html: ICON_GROW + '<span>Bigger editor</span>',
+      type: 'button', class: 'sp-grow', html: ICON_GROW + '<span>Bigger editor</span>',
       onClick: () => {
         const big = work.classList.toggle('big');
-        growBtn.setAttribute('aria-pressed', big ? 'true' : 'false');
         growBtn.querySelector('span').textContent = big ? 'Bigger results' : 'Bigger editor';
         ed.refresh();
       }
@@ -226,7 +225,7 @@ ORDER BY o.bucket;`;
       edHost,
       el('div', { class: 'mc-act' }, saveBtn, clearBtn, exampleBtn, el('span', { class: 'sp' }), runBtn));
 
-    /* ---------- Printout ---------- */
+    /* ---------- What comes back ---------- */
     const out = el('div', { class: 'sp-out', 'aria-label': 'Results' });
 
     /* ---------- Practice data ---------- */
@@ -270,7 +269,7 @@ ORDER BY o.bucket;`;
     const rail = el('aside', { class: 'sp-rail', 'aria-label': 'Reference, history and saved queries' },
       el('div', { class: 'seg sp-tabs', role: 'group', 'aria-label': 'Choose a panel' }, tabBtns.tables, tabBtns.history, tabBtns.saved),
       railBody,
-      el('p', { class: 'sp-worknote', text: WORK_NOTE }));
+      el('div', { class: 'sp-worknote', text: WORK_NOTE }));
 
     /* ---------- Phone: Query, Result and Tables tabs, with a fixed Run ---------- */
     const PANES = [['query', 'Query', consoleBox], ['result', 'Result', out], ['tables', 'Tables', rail]];
@@ -396,9 +395,8 @@ ORDER BY o.bucket;`;
 
     /** A query opens at its first line, whatever was selected before. */
     function toTop() {
-      const area = edHost.querySelector('.ed-ta');
       const box = edHost.querySelector('.ed-scroll');
-      if (area) area.setSelectionRange(0, 0);
+      ed.select(0, 0);
       if (box) { box.scrollTop = 0; box.scrollLeft = 0; }
     }
     function setExample(on) {
@@ -415,8 +413,8 @@ ORDER BY o.bucket;`;
     function ready() {
       const empty = KenariCheck.isEmptySql(ed.value);
       if (KenariCheck.hasBlanks(ed.value)) status('todo', 'Fill the yellow boxes, then press Run');
-      else if (empty) status(null, 'Write a query, then press Run');
-      else status('todo', isExample ? 'Example report, ready to run' : 'Ready to run');
+      else if (empty) status('todo', 'Write a query, then press Run');
+      else status(null, isExample ? 'Example report, ready to run' : 'Ready to run');
     }
 
     /* ---------- Loading queries ---------- */
@@ -457,7 +455,7 @@ ORDER BY o.bucket;`;
       ed.clearError();
       showIdle();
       ready();
-      if (kept) UI.toast('Cleared. Your query is in History if you want it back.');
+      if (kept) UI.toast('The editor is empty. Your query is in History if you want it back.');
       ed.focus();
     }
 
@@ -643,6 +641,10 @@ ORDER BY o.bucket;`;
           el('span', { class: 'sp-t-d', text: t.d })),
         body);
       d.addEventListener('toggle', () => { if (d.open) openTables.add(t.t); else openTables.delete(t.t); });
+      /* Opened at the foot of the drawer, a card would hide what is on it: its first three columns come into view. */
+      d.firstChild.addEventListener('click', () => {
+        if (!d.open) requestAnimationFrame(() => body.querySelector('.sp-cols').children[2].scrollIntoView({ block: 'nearest', behavior: UI.motionOK() ? 'smooth' : 'auto' }));
+      });
       return d;
     }
     function renderTables() {
@@ -668,7 +670,7 @@ ORDER BY o.bucket;`;
 
     panels.tables.append(
       refFind,
-      el('p', { class: 'sp-hint', text: tapWord() + ' a column to put it in your query.' }),
+      el('div', { class: 'sp-hint', text: tapWord() + ' a column to put it in your query.' }),
       refNone,
       refList,
       el('section', { class: 'sp-links', 'aria-labelledby': 'sp-links-h' },
@@ -713,7 +715,7 @@ ORDER BY o.bucket;`;
       if (alive) renderTables();
     }
 
-    /* ---------- Printout states ---------- */
+    /* ---------- What comes back: nothing yet, a note, one or more tables ---------- */
     function showIdle() {
       UI.announce('');
       out.replaceChildren(el('div', { class: 'sp-idle' }, el('p', { text: 'Press Run and the result prints here.' })));
@@ -731,7 +733,7 @@ ORDER BY o.bucket;`;
     function claudeButton(outcome, sql) {
       return el('button', {
         type: 'button', class: 'tlink', text: 'Copy for AI',
-        onClick: () => UI.copyForClaude({ kind: 'scratch', sql, outcome })
+        onClick: () => UI.copyForAI({ kind: 'scratch', sql, outcome })
       });
     }
     function showError(e, sql) {
@@ -878,6 +880,7 @@ ORDER BY o.bucket;`;
       const warming = Engine.status !== 'ready';
       status('busy', warming ? 'Warming up the database' : 'Running');
       out.replaceChildren();
+      out.scrollTop = 0;
       if (warming) out.append(el('div', { class: 'sp-idle' }, el('p', { text: 'Starting the database. Your query runs next.' })));
       if (matchMedia('(max-width:999px)').matches && !o.silent) {
         if (edHost.contains(document.activeElement)) ed.blur();
@@ -897,7 +900,7 @@ ORDER BY o.bucket;`;
         status(null, n > 1 ? n + ' results, last one ' + rowsWord(r.results[n - 1].rows.length) : n === 1 ? rowsWord(r.results[0].rows.length) : 'Done', note);
         UI.announce(n ? 'Query ran. ' + summary + '.' : 'Query ran. ' + UI.plainOf(K.describeChange(r.actions, { throwaway: false }) || 'No table came back.'));
         if (r.changed != null) loadPractice();
-        if (isPhone() && !o.silent) { setPane('result'); UI.announce('Result'); }
+        if (isPhone() && !o.silent) { setPane('result'); out.scrollTop = 0; UI.announce('Result'); }
       } catch (e) {
         if (!o.silent) State.bumpQueries();
         if (e && e.type === 'sql') {

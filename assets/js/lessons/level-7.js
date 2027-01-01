@@ -278,7 +278,7 @@ WHERE loan_id NOT IN (SELECT loan_id FROM loans);`
         ],
         traps: [
           { re: /FROM\s+loans\b[\s\S]*LEFT\s+JOIN\s+collection_activities/i, msg: 'This starts from <code>loans</code>, so it finds loans with no activity. Start from <code>collection_activities</code>.' },
-          { re: /(?<!LEFT\s)(?<!OUTER\s)\bJOIN\s+loans\b/i, msg: 'A plain <code>JOIN</code> drops the activities with no loan, and those are the ones you want. Use <code>LEFT JOIN</code>.' }
+          { re: /(?:\b(?!(?:LEFT|OUTER)\b)\w+|[^\w\s])\s+JOIN\s+loans\b/i, msg: 'A plain <code>JOIN</code> drops the activities with no loan, and those are the ones you want. Use <code>LEFT JOIN</code>.' }
         ],
         hints: ['<code>collection_activities</code> points, <code>loans</code> is pointed to.', 'Start <code>FROM collection_activities a</code> and <code>LEFT JOIN loans l</code> on the loan ID.', '<code>WHERE l.loan_id IS NULL</code>'],
         pattern: { sql: `SELECT c.col_a, c.col_b\nFROM child_table c\nLEFT JOIN parent_table p\n  ON p.id = c.parent_id\nWHERE p.id IS NULL;`, note: 'Find orphans: child rows with no parent' },
@@ -1228,7 +1228,7 @@ JOIN customers c2
         id: '7.27',
         title: 'Build a test pack',
         from: 'Maya, UAT lead',
-        teach: '<p>A [[test pack]] is all your checks in one table, stacked with <code>UNION ALL</code>. <code>COUNT(*)</code> is the rows tested, <code>SUM(CASE ...)</code> the ones that failed. Run it after every release, as a [[regression test]]. The list below says what to test, then what fails.</p>',
+        teach: '<p>A [[test pack]] is all your checks in one table, stacked with <code>UNION ALL</code>. <code>COUNT(*)</code> is the rows tested, <code>SUM(CASE ...)</code> the ones that failed. Run it after every release, as a [[regression test]]. The request says what to test, then what fails.</p>',
         ex: [
           [`SELECT 'customers_no_phone' AS check_name,`, `Label the first check,`],
           [`  COUNT(*) AS rows_tested,`, `count the rows it tested`],
@@ -1373,7 +1373,7 @@ WHERE l.status = 'Written Off'
           { re: /^(?![\s\S]*No active collector)/i, msg: `That's one rule of two. Add the loans with no active assignment.` },
           { re: /^(?![\s\S]*No write-off date)/i, msg: `That's one rule of two. Add the loans with no <code>write_off_date</code>.` },
           { re: /LEFT\s+JOIN(?:(?!\bUNION\b)[\s\S])*\bWHERE(?:(?!\bUNION\b)[\s\S])*\bunassigned_date\s+IS\s+NULL/i, msg: 'After a <code>LEFT JOIN</code>, the active test goes in <code>ON</code>. In <code>WHERE</code> it keeps the loans that do have a collector.' },
-          { re: /(?<!LEFT\s)(?<!OUTER\s)\bJOIN\s+loan_assignments\b/i, msg: 'A plain <code>JOIN</code> drops the loans with no assignment, and those are the failures. Use <code>LEFT JOIN</code>.' },
+          { re: /(?:\b(?!(?:LEFT|OUTER)\b)\w+|[^\w\s])\s+JOIN\s+loan_assignments\b/i, msg: 'A plain <code>JOIN</code> drops the loans with no assignment, and those are the failures. Use <code>LEFT JOIN</code>.' },
           { re: /FROM\s+loans(\s+l)?\s+WHERE\s+(l\.)?write_off_date\s+IS\s+NULL/i, msg: 'Rule 1 is only for Written Off loans. The others are supposed to have no write-off date.' }
         ],
         hints: ['Rule 1 needs one table and two tests in <code>WHERE</code>.', 'Rule 2 works like the late loans with nobody on them. Put <code>UNION ALL</code> between the two queries.', `Rule 2: <code>LEFT JOIN loan_assignments g ON g.loan_id = l.loan_id AND g.unassigned_date IS NULL</code>, then <code>WHERE l.status = 'Written Off' AND g.assignment_id IS NULL</code>`],

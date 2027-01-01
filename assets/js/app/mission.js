@@ -1,9 +1,8 @@
 /*
  * Kenari.Mission: the mission screen.
  *
- * Desktop: two panes, each scrolling on its own. The right pane is a stage over a docked console.
- * Everything the database says back rises out of the console as paper and covers the stage, so
- * nothing shifts.
+ * Desktop: the lesson on the left, the request and the computer on the right. What the database says back comes out of the
+ * slot below the computer as paper, so nothing above it moves (assets/room/mission.js gives every part its place and height).
  *
  * Phone (below 1000px): one locked screen with a mission bar,
  * Learn | Task | Result tabs, one step at a time, and a fixed bottom bar with one main action. The same
@@ -24,7 +23,7 @@
   const BLANK = /_{3,}/g;
   const HONORIFIC = /^(bu|pak|ibu|bapak|mas|mbak)$/i;
 
-  /* ---------- Small helpers ---------- */
+  /* ---------- Small functions ---------- */
   const countBlanks = (s) => (String(s || '').match(BLANK) || []).length;
   const lineCount = (s) => String(s || '').split('\n').length;
   const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -59,7 +58,6 @@
     return out;
   }
 
-  const schemaByName = (name) => KenariData.SCHEMA.find((t) => t.t === name);
   function tablesIn(sql) {
     const clean = String(sql || '').replace(/'(?:[^']|'')*'/g, "''");
     return KenariData.SCHEMA.filter((t) => new RegExp('\\b' + t.t + '\\b', 'i').test(clean));
@@ -162,7 +160,7 @@
     const S = {
       disposed: false,
       phase: 'edit',        /* edit | running | printing | stamping | passed */
-      outcome: null,        /* null | 'error' | 'near' | 'fail' | 'timeout' */
+      outcome: null,        /* null | 'error' | 'near' | 'fail' | 'timeout' | 'engine' */
       seq: 0,
       held: false,
       shownHints: review ? 0 : Math.min(hints.length, (State.lesson(lesson.id).hints || 0)),
@@ -190,7 +188,7 @@
     const steps = review ? ['task', 'result'] : isQuiz ? ['learn', 'task'] : ['learn', 'task', 'result'];
     const stepLabel = { learn: isExam ? 'Brief' : 'Learn', task: isQuiz ? 'Question' : 'Task', result: 'Result' };
     S.step = review || saved != null || State.isDone(lesson.id) ? 'task' : 'learn';
-    /* Below 1000px a pass from earlier in this visit is still here: its printout, its stamp and its Next. */
+    /* Below 1000px a pass from earlier in this visit is still here: its result, its stamp and its Next. */
     const restored = !review && !isQuiz && !isWide() && State.isDone(lesson.id) ? lastPass.get(lesson.id) : null;
     if (restored) S.step = 'result';
 
@@ -206,7 +204,7 @@
         const a = el('a', {
           href: '#/m/' + l.id,
           class: 'ms-dot' + (l.id === lesson.id ? ' cur' : '') + (State.isDone(l.id) ? ' on' : '') + (l.checkpoint || l.exam ? ' cp' : ''),
-          'aria-label': l.id + ' ' + l.title + (State.isDone(l.id) ? ', cleared' : ''),
+          'aria-label': l.id + ' ' + l.title + (State.isDone(l.id) ? ', done' : ''),
           'aria-current': l.id === lesson.id ? 'page' : null,
           dataset: { id: l.id }
         }, el('i'));
@@ -274,7 +272,7 @@
               'aria-label': 'Mission ' + lesson.id + ', ' + lesson.title + '. See every mission in level ' + level.n,
               onClick: openPositionSheet
             }, el('span', { class: 'ms-mid', text: lesson.id }), el('span', { class: 'ms-mname', text: lesson.title }), el('span', { class: 'ms-mdown', html: UI.icons.down }))),
-          el('a', { href: '#/passbook', class: 'ms-saldo', 'aria-label': 'Saldo. Open the passbook.' }, el('small', { text: 'Saldo' }), saldoEl)),
+          el('a', { href: '#/passbook', class: 'ms-saldo', 'aria-label': 'Done. Open the list.' }, el('small', { text: 'Done' }), saldoEl)),
         el('span', { class: 'ms-mprog', style: { '--p': ((idx + 1) / level.lessons.length * 100) + '%' } }));
     }
     function tickSaldo() {
@@ -346,7 +344,7 @@
       if (st === 'result' && S.sheet && S.sheet.checkBand) requestAnimationFrame(S.sheet.checkBand);
     }
 
-    /* Try it: on a touch screen the keyboard stays down until the learner taps the editor. */
+    /* From Learn to the task: on a touch screen the keyboard stays down until the learner taps the editor. */
     function goToWork() {
       setStep('task');
       UI.announce(stepLabel.task + ' step');
@@ -382,13 +380,7 @@
 
       if (lesson.other) parts.push(el('p', { class: 'ms-other' }, UI.rich(lesson.other, { inline: true })));
 
-      const glHost = el('div', { class: 'gl', 'aria-hidden': 'true' });
-      const pane = el('div', { class: 'ms-learn', id: 'ms-panel-learn' }, glHost, el('div', { class: 'ms-learn-in' }, parts));
-      if (isWide()) {
-        const g = UI.guilloche(glHost, 620, { k: 0.75 });
-        onCleanup(() => g.destroy());
-      }
-      return pane;
+      return el('div', { class: 'ms-learn', id: 'ms-panel-learn' }, el('div', { class: 'ms-learn-in' }, parts));
     }
 
     function buildExample() {
@@ -438,7 +430,7 @@
     let stubBox = null;
 
     function closedMark() {
-      return el('span', { class: 'tk-closed', text: 'TICKET ' + lesson.id + ' CLOSED' });
+      return el('span', { class: 'tk-closed', text: 'Done' });
     }
 
     function buildTicket() {
@@ -612,7 +604,7 @@
       col.classList.add('want');
       col.append(el('span', { class: 'use-this', text: 'Use this one' }));
       if (isWide()) {
-        /* Only as far as it takes to bring the column clear of the slip, so the ticket stays when there is room. */
+        /* Only as far as it takes to bring the column clear of the slip, so the request stays when there is room. */
         requestAnimationFrame(() => {
           const ur = upper.getBoundingClientRect(), cr = col.getBoundingClientRect();
           const clearOf = S.slip ? ur.bottom - S.slip.offsetHeight - 9 : ur.bottom;
@@ -867,18 +859,19 @@
 
     function refreshStatus() {
       if (isQuiz) {
-        if (S.phase === 'passed') { setStatus('Matches the request'); return; }
+        if (S.phase === 'passed') { setStatus('Right answer'); return; }
         if (S.outcome !== 'fail') setStatus('Choose the answer that fits', 'todo');
         return;
       }
       if (S.phase === 'running' || S.phase === 'printing' || S.phase === 'stamping') return;
       const passedNow = S.phase === 'passed' && !S.editedAfterPass;
       if (passedNow) { setStatus('Matches the request'); return; }
-      if (Engine.status === 'failed' && !S.outcome) { setStatus('The database did not load', 'help'); return; }
+      if (Engine.status === 'failed' && !S.outcome) { setStatus('No database', 'help'); return; }
       if (S.outcome === 'error') { setStatus(isOrder ? 'Check the order of the lines' : S.markedWord ? 'One word to fix' : 'One thing to fix', 'help'); return; }
       if (S.outcome === 'fail') { setStatus('Not yet. Change it, then run it again', 'help'); return; }
       if (S.outcome === 'near') { setStatus('Nearly there. One thing to change', 'help'); return; }
       if (S.outcome === 'timeout') { setStatus('Stopped after 8 seconds', 'help'); return; }
+      if (S.outcome === 'engine') { setStatus('No database', 'help'); return; }
       const sql = getSql();
       if (isOrder) {
         const left = (lesson.lines || []).length - builtLines.length;
@@ -894,21 +887,27 @@
       else setStatus('Ready to run');
     }
 
+    /* After Start over the way back stands in the line of the status, so it covers nothing. It goes with the next thing the learner does. */
+    let wayBack = null;
     function paintNote() {
       noteEl.replaceChildren();
       if (Engine.status === 'loading') noteEl.textContent = 'Warming up the database';
       else if (Engine.status === 'failed') {
-        noteEl.append(el('button', { type: 'button', class: 'plain', text: 'Try loading it again', onClick: () => retryEngine() }));
-      } else noteEl.textContent = 'Every Run starts with clean data';
+        noteEl.append(el('button', { type: 'button', class: 'plain', text: 'Try again', onClick: () => retryEngine() }));
+      } else if (wayBack) noteEl.append(...wayBack);
+      else noteEl.textContent = 'Every Run starts with clean data';
     }
     function retryEngine() {
       const p = Engine.retry();
       paintNote();
-      return Promise.resolve(p).catch(() => {});
+      return Promise.resolve(p).then(() => {
+        /* It answers again, so the note that said it does not goes. */
+        if (!S.disposed && S.phase === 'edit' && S.outcome === 'engine') { clearOutput(); S.outcome = null; refreshStatus(); }
+      }, () => {});
     }
 
     /* Keys */
-    const tryBtn = el('button', { type: 'button', class: 'key canary big ms-try', onClick: goToWork, text: isQuiz ? 'See the question' : isExam ? 'See the task' : 'Try it' });
+    const tryBtn = el('button', { type: 'button', class: 'key canary big ms-try', onClick: goToWork, text: isQuiz ? 'See the question' : isExam ? 'See the task' : 'Go to the task' });
     const editBtn = el('button', { type: 'button', class: 'key canary big ms-edit', onClick: editQuery, text: 'Edit query' });
     const pipsEl = el('span', { class: 'pips', 'aria-hidden': 'true' }, hints.map(() => el('i')));
     const hintBtn = el('button', { type: 'button', class: 'key ms-hintb', onClick: onHint }, 'Hint', pipsEl);
@@ -918,7 +917,7 @@
     /* Below 1000px a cleared mission keeps a quiet way forward. A laptop has its arrows for this. */
     const quietNext = review ? null : el('a', {
       class: 'ghost ms-qnext', href: next ? '#/m/' + next.id : '#/passbook', text: 'Next',
-      'aria-label': next ? 'Next mission: ' + next.id + ' ' + next.title : 'Open your passbook'
+      'aria-label': next ? 'Next mission: ' + next.id + ' ' + next.title : 'Open the list'
     });
     const enterHint = el('span', { class: 'ms-enter', hidden: true, text: 'Enter to continue' });
     const runLabel = el('span', { class: 'ms-run-l', text: 'Run' });
@@ -992,6 +991,7 @@
       /* On a wrong result the Hint key takes the learner back to the editor, where hints open. */
       if (S.step === 'result' && !isWide()) setStep('task');
       setReqOpen(false);
+      closeUnder();
       if (hintsBox.hidden && S.shownHints > 0) {
         setHintsOpen(true);
         paintHints();
@@ -1022,7 +1022,7 @@
       if (!review) State.markAnswerSeen(lesson.id);
       paintHints();
       fitAll();
-      hintsBox.scrollTop = hintsBox.scrollHeight;
+      hintsBox.scrollTop = 0;
     }
     function putAnswer() {
       if (isOrder) {
@@ -1071,8 +1071,9 @@
       refreshStatus();
       fitAll();
       const undo = el('button', {
-        type: 'button', class: 'tlink', text: 'Undo',
+        type: 'button', class: 'plain', text: 'Undo',
         onClick: () => {
+          closeUnder();
           if (isOrder) {
             tilePool.forEach((t) => { t.used = false; });
             builtLines = before;
@@ -1082,13 +1083,17 @@
             ed.replaceAll(before);
             if (!review) State.saveDraft(lesson.id, before);
             refreshStatus();
-            ed.focus();
+            fitAll();
           }
-          const t = document.querySelector('.toast');
-          if (t) t.remove();
+          /* On a touch screen the keyboard stays down. */
+          if (ed && !isOrder && !coarse) ed.focus();
+          else overBtn.focus({ preventScroll: true });
         }
       });
-      UI.toast(el('span', { class: 'ms-toast' }, el('span', { text: isOrder ? 'Your lines went back to the tiles.' : starter ? 'Back to the starter query.' : 'The editor is empty again.' }), undo));
+      const said = isOrder ? 'Your lines went back.' : starter ? 'Back to the starter query.' : 'The editor is empty again.';
+      wayBack = [el('span', { class: 'ms-note-w', text: said + ' ' }), undo];
+      paintNote();
+      UI.announce(said);
       if (!isOrder && ed) { if (!coarse) { if (!ed.selectFirstBlank()) ed.focus(); } }
     }
 
@@ -1130,7 +1135,7 @@
       return pin;
     }
     function lowerLabel(lowered) {
-      return lowered ? 'Back to the printout' : (isQuiz ? 'See the question' : 'See the ticket');
+      return lowered ? (S.slip ? 'Back to the help' : 'Back to the result') : (isQuiz ? 'See the question' : 'See the request');
     }
     function setLowered(v) {
       S.lowered = v;
@@ -1158,9 +1163,8 @@
       S.lowered = false;
       root.classList.remove('paper-up');
       if (root.classList.contains('is-passing')) { root.classList.remove('is-passing'); runLabel.textContent = 'Run'; }
-      /* The printout is gone, so its step is too. */
+      /* The result is gone, so its step is too. */
       if (S.step === 'result') setStep('task'); else paintSegs();
-      clearLeader();
       clearLit();
       if (S.scrolledForLit) { upper.scrollTop = 0; S.scrolledForLit = false; }
       lightHinted();
@@ -1171,6 +1175,7 @@
     function closeUnder() {
       under.hidden = true;
       under.replaceChildren();
+      if (wayBack) { wayBack = null; paintNote(); }
     }
     function showUnder(text) {
       under.replaceChildren(el('i', { class: 'ms-under-mark', 'aria-hidden': 'true' }), el('span', { text }));
@@ -1186,7 +1191,7 @@
     function claudeBtn(outcome, sql) {
       return el('button', {
         type: 'button', class: 'tlink ms-copyai', text: 'Copy for AI',
-        onClick: () => UI.copyForClaude({ kind: review ? 'review' : 'mission', lesson, sql, outcome })
+        onClick: () => UI.copyForAI({ kind: review ? 'review' : 'mission', lesson, sql, outcome })
       });
     }
 
@@ -1235,7 +1240,7 @@
 
     /* The sheet: pinned request, verdict band, rows in their own box, foot. */
     function buildSheet(state, bandNode, slot, results, ledgerOpts, footActions) {
-      const sheet = el('div', { class: 'paper ms-sheet', 'data-state': state, tabindex: '-1', role: 'group', 'aria-label': 'Printout' });
+      const sheet = el('div', { class: 'paper ms-sheet', 'data-state': state, tabindex: '-1', role: 'group', 'aria-label': 'Result' });
       const pin = pinLine();
       const band = el('div', { class: 'vband', 'data-state': state }, bandNode, slot);
       sheet.append(pin, band);
@@ -1268,7 +1273,7 @@
       return sheet;
     }
 
-    /* Below 1000px a verdict too long for its band says so: a fade over the last line and a More control. More gives it the rows' height. */
+    /* Below 1000px a verdict too long for its band says so: a fade over the last line and a More control. */
     function bandMore(sheet) {
       const band = sheet.band;
       const label = el('span', { text: 'More' });
@@ -1318,9 +1323,9 @@
       requestAnimationFrame(() => { if (sheet.pin) sheet.pin.checkOverflow(); });
     }
 
-    /* The slot says NOT YET only on a real wrong answer. On the way to a pass it waits with its label alone, then takes the stamp. */
+    /* The slot says NOT YET only on a real wrong answer. On the way to a pass it waits empty, then takes the stamp. */
     function validationSlot(forPass) {
-      return el('div', { class: 'validation' }, el('small', { text: 'Teller validation' }), forPass ? null : el('span', { class: 'not-yet', text: 'NOT YET' }));
+      return el('div', { class: 'validation' }, forPass ? null : el('span', { class: 'not-yet', text: 'NOT YET' }));
     }
 
     /* ---------- Wrong answer ---------- */
@@ -1366,7 +1371,10 @@
       const body = el('div', { class: 'ms-slip-b' });
       body.append(el('h3', { text: err.title }));
       const rightLines = isOrder && builtLines.length === (lesson.lines || []).length && builtLines.every((t) => (lesson.lines || []).includes(t.text));
+      /* The line it stopped at does not belong here at all: then nothing is missing before it, and another line has to take its place. */
+      const stray = isOrder && builtLines.find((t) => findWord(t.text, err.token) && !(lesson.lines || []).includes(t.text));
       if (rightLines) body.append(UI.rich('<p>Right lines, wrong order. SQL wants its parts in a fixed order. ' + (coarse ? 'Tap' : 'Click') + ' a line to take it back, then place it again.</p>'));
+      else if (stray) body.append(UI.rich('<p>It does not know the line <code>' + UI.esc(stray.text) + '</code>. ' + (coarse ? 'Tap' : 'Click') + ' it to take it back, then use another one.</p>'));
       else if (err.plain) body.append(UI.rich(err.plain));
       if (err.tips && err.tips.length) body.append(el('ul', { class: 'ms-sliptips' }, err.tips.map((t) => el('li', {}, UI.rich(t, { inline: true })))));
       const act = el('div', { class: 'help-act' });
@@ -1397,51 +1405,11 @@
       rise(slip);
       requestAnimationFrame(() => {
         pin.checkOverflow();
-        pointAtWord(err.token);
       });
       if (err.useColumn) lightColumn(err.useColumn);
       UI.announce(UI.plainOf(err.title + '. ' + err.plain));
       refreshStatus();
       paintHintBtn();
-    }
-
-    /* Where the word sits, in viewport pixels. */
-    function wordRect(token) {
-      if (isOrder) {
-        const lines = [...builtBox.querySelectorAll('.ms-line code')];
-        const line = lines.find((n) => findWord(n.textContent, token));
-        return line ? line.getBoundingClientRect() : null;
-      }
-      return ed && ed.markedRect ? ed.markedRect() : null;
-    }
-
-    const leader = el('i', { class: 'ms-leader', 'aria-hidden': 'true', hidden: true });
-    function clearLeader() { leader.hidden = true; }
-    function pointAtWord(token) {
-      if (!S.slip) return;
-      const r = token ? wordRect(token) : null;
-      /* On a phone the status line sits between slip and editor, and the marked word is amber, so no pointer is needed. */
-      if (!r || !isWide()) {
-        S.slip.classList.add('no-ptr');
-        clearLeader();
-        return;
-      }
-      const sr = S.slip.getBoundingClientRect();
-      const trayRect = tray.getBoundingClientRect();
-      const slipBottom = trayRect.bottom - 9;
-      const x = Math.max(sr.left + 14, Math.min(r.left + r.width / 2, sr.right - 14));
-      S.slip.style.setProperty('--ax', (x - sr.left) + 'px');
-      const dr = dock.getBoundingClientRect();
-      const pr = doPane.getBoundingClientRect();
-      const top = slipBottom + 6;
-      leader.style.left = (x - pr.left) + 'px';
-      leader.style.top = (top - pr.top) + 'px';
-      leader.style.height = Math.max(0, r.top - top) + 'px';
-      /* The line skips the status row and any open hints, so it never strikes through their words. */
-      const statusTop = mc.querySelector('.ms-bar').getBoundingClientRect().top;
-      leader.style.setProperty('--gap-a', Math.max(0, statusTop - top) + 'px');
-      leader.style.setProperty('--gap-b', Math.max(0, edBox.getBoundingClientRect().top - top) + 'px');
-      leader.hidden = !(r.top > dr.top && r.top < dr.bottom);
     }
 
     function applyFix(fix) {
@@ -1462,7 +1430,7 @@
       const body = el('div', { class: 'ms-slip-b' }, el('h3', { text: title }), UI.rich(message));
       if (tips && tips.length) body.append(el('ul', { class: 'ms-sliptips' }, tips.map((t) => el('li', {}, UI.rich(t, { inline: true })))));
       if (extra) body.append(el('div', { class: 'help-act' }, extra));
-      const slip = el('div', { class: 'helpslip ms-slip no-ptr', role: 'group', 'aria-label': title });
+      const slip = el('div', { class: 'helpslip ms-slip', role: 'group', 'aria-label': title });
       const pin = pinLine();
       slip.append(pin, body);
       slip.pin = pin;
@@ -1496,7 +1464,7 @@
       if (review) return o.nextLabel || 'Next';
       if (S.levelCleared) return 'Next: see your new rank';
       if (next) return 'Next: ' + next.id + ' ' + next.title;
-      return 'Open your passbook';
+      return 'Open the list';
     }
 
     function flipToNext() {
@@ -1533,10 +1501,10 @@
         if (o.onNext) o.onNext();
         return;
       }
-      if (S.levelCleared && K.Home && K.Home.rankUp) {
+      if (S.levelCleared && K.List) {
         const go = (res) => { if (!S.disposed) K.navigate((res && res.hash) || (next ? '#/m/' + next.id : '#/passbook')); };
         const after = (res) => { if (S.disposed) return; K.Story.levelEnd().then(() => go(res), () => go(res)); };
-        const shown = K.Home.rankUp(S.levelCleared);
+        const shown = K.List.rankUp(S.levelCleared);
         if (shown && shown.then) shown.then(after, () => after());
         else after();
         return;
@@ -1582,8 +1550,7 @@
         return;
       }
 
-      lamp.dataset.state = 'busy';
-      setStatus(Engine.status === 'loading' ? 'Warming up the database' : 'Running');
+      setStatus(Engine.status === 'loading' ? 'Warming up the database' : 'Running', 'busy');
       if (Engine.status === 'failed') retryEngine();
       const keptName = keptTable(sql);
       let r, keptOf = null;
@@ -1612,9 +1579,9 @@
       S.attempts++;
       State.bumpQueries();
       if (r.kind === 'engine') {
-        S.outcome = 'timeout';
+        S.outcome = 'engine';
         showNote('The database is not answering', r.message, null, el('button', { type: 'button', class: 'fixbtn', text: 'Try again', onClick: () => { retryEngine(); doRun(); } }));
-        setStatus('The database is not answering', 'help');
+        refreshStatus();
         return;
       }
       if (r.kind === 'timeout') {
@@ -1649,7 +1616,7 @@
       const meta = el('div', { class: 'ms-meta' });
       if (!review) {
         const bal = State.doneCount();
-        meta.append(el('span', { class: 'vband-line ms-pbline', text: S.firstTime ? UI.stampDate(new Date()) + '   MISI ' + lesson.id + '   +1   Saldo ' + bal : 'Already in your passbook. Saldo ' + bal }));
+        meta.append(el('span', { class: 'vband-line ms-pbline', text: S.firstTime ? UI.stampDate(new Date()) + '   Mission ' + lesson.id + '   Done ' + bal : 'Already on the list. Done ' + bal }));
         if (S.firstTime && lesson.pattern) meta.append(el('a', { class: 'tlink ms-added', href: '#/cheatsheet', html: UI.icons.check + '<span>Added to your Cheat sheet</span>' }));
       }
       if (isExam && lesson.solution) meta.append(el('button', { type: 'button', class: 'tlink', text: 'See the model answer', onClick: openModel }));
@@ -1678,9 +1645,7 @@
       const small = !isWide() || sr.width < 130;
       const size = !isWide() ? stampSize() : small ? 92 : 124;
       UI.stamp(slot, {
-        mission: lesson.id,
         size,
-        rot: -11,
         left: (sr.width - size) / 2,
         top: (sr.height - size) / 2,
         onImpact: () => {
@@ -1688,32 +1653,30 @@
           if (S.held) { K.Header.release(); S.held = false; }
           tickSaldo();
           sheet.classList.add('is-stamped');
-          lamp.removeAttribute('data-state');
-          setStatus('Matches the request');
+          setStatus(isQuiz ? 'Right answer' : 'Matches the request');
           if (ed) ed.readOnly = false;
           S.phase = 'passed';
           S.editedAfterPass = false;
           flipToNext();
-          markTicketClosed(sheet);
+          markTicketClosed();
+          /* The row of keys has come and takes height: the card of the right answer goes back to the top. */
+          if (S.showPick && !isWide()) requestAnimationFrame(S.showPick);
           markDots();
-          UI.announce('Sesuai. ' + UI.plainOf(lesson.win || ''));
+          UI.announce('Done. ' + UI.plainOf(lesson.win || ''));
           if (!review && o.onDone) o.onDone({ ok: true, firstTime: S.firstTime, levelCleared: S.levelCleared, lesson });
         }
       });
     }
 
-    function markTicketClosed(sheet) {
+    function markTicketClosed() {
       if (review) return;
       const t = isQuiz ? root.querySelector('.ms-q') : ticket;
       if (t && !t.querySelector('.tk-closed')) t.append(closedMark());
-      if (sheet && sheet.pin && !sheet.pin.querySelector('.ms-pin-closed')) {
-        sheet.pin.insertBefore(el('span', { class: 'ms-pin-closed', text: 'CLOSED' }), sheet.pin.firstChild);
-      }
     }
     function markDots() {
       root.querySelectorAll('.ms-dot[data-id="' + CSS.escape(lesson.id) + '"]').forEach((a) => {
         a.classList.add('on');
-        a.setAttribute('aria-label', lesson.id + ' ' + lesson.title + ', cleared');
+        a.setAttribute('aria-label', lesson.id + ' ' + lesson.title + ', done');
       });
       const prog = root.querySelector('.ms-prog');
       if (prog) {
@@ -1728,8 +1691,7 @@
 
     function runPass(r, sql, keptOf) {
       S.phase = 'printing';
-      lamp.dataset.state = 'busy';
-      setStatus('Printing');
+      setStatus('Printing', 'busy');
       /* Focus leaves the editor at once, and the editor is locked until the print ends. */
       /* Setting the value puts the query back at its top-left corner, so the whole shape reads. */
       if (ed) { ed.value = sql; ed.readOnly = true; }
@@ -1754,7 +1716,7 @@
     }
     function onSheetClick() { if (S.phase === 'printing') finishPrint(); }
 
-    /* Coming back to a pass from earlier in this visit: the same printout, already stamped, with no second print and no second record. */
+    /* Coming back to a pass from earlier in this visit: the same result, already stamped, with no second print and no second record. */
     function restorePass(p) {
       S.phase = 'passed';
       S.firstTime = p.firstTime;
@@ -1769,12 +1731,11 @@
       slot.classList.add('stamped');
       const sr = slot.getBoundingClientRect();
       const size = stampSize();
-      UI.stamp(slot, { mission: lesson.id, size, rot: -11, left: (sr.width - size) / 2, top: (sr.height - size) / 2, still: true, jolt: false, flare: false });
+      UI.stamp(slot, { size, left: (sr.width - size) / 2, top: (sr.height - size) / 2, still: true, jolt: false });
       sheet.classList.add('is-stamped');
-      lamp.removeAttribute('data-state');
-      setStatus('Matches the request');
+      setStatus(isQuiz ? 'Right answer' : 'Matches the request');
       flipToNext();
-      markTicketClosed(sheet);
+      markTicketClosed();
       S.nextAt = 0;
       if (p.step !== 'result') setStep(p.step);
     }
@@ -1790,12 +1751,15 @@
       if (foot) foot.remove();
       sheet.classList.add('is-landing');
       putSheet(sheet);
-      requestAnimationFrame(() => {
-        if (!S.disposed) {
-          const ur = upper.getBoundingClientRect(), cr = pick.card.getBoundingClientRect();
-          upper.scrollTop += cr.top - ur.top - 12;
-        }
-      });
+      const show = () => {
+        if (S.disposed) return;
+        const ur = upper.getBoundingClientRect(), cr = pick.card.getBoundingClientRect(), why = pick.card.querySelector('.ms-why');
+        const wr = why ? why.getBoundingClientRect() : cr;
+        /* In a low window the words that say why come first. */
+        upper.scrollTop += Math.max(cr.top - ur.top - 12, Math.min(wr.bottom - ur.bottom + 8, wr.top - ur.top - 4));
+      };
+      requestAnimationFrame(show);
+      S.showPick = show;
       setTimeout(() => { if (!S.disposed && S.sheet === sheet) stampSheet(sheet, slot); }, UI.motionOK() ? 260 : 0);
     }
 
@@ -1816,7 +1780,6 @@
         clampRequest();
         if (S.sheet && S.sheet.checkBand) S.sheet.checkBand();
       }
-      if (S.slip && S.markedWord) pointAtWord(S.markedWord);
     }
 
     /* Below 1000px a long request stops at a whole line, with a fade over it and a Read all control. Read all gives it the step. */
@@ -1857,6 +1820,7 @@
       const ur = upper.getBoundingClientRect();
       let cut = top + lines * lh;
       taskEl.querySelectorAll('.rich>:not(p)').forEach((n) => {
+        if (getComputedStyle(n).display.startsWith('inline')) return;
         const r = n.getBoundingClientRect();
         const a = r.top - ur.top, z = r.bottom - ur.top;
         if (a < cut && z > cut && cut - a < 34 && a > top) cut = a;
@@ -1903,7 +1867,7 @@
       keys,
       el('div', { class: 'slot', 'aria-hidden': 'true' }));
     dock = el('div', { class: 'ms-dock' }, mc);
-    doPane = el('div', { class: 'ms-do', id: 'ms-panel-do' }, stage, dock, leader);
+    doPane = el('div', { class: 'ms-do', id: 'ms-panel-do' }, stage, dock);
 
     root.append(buildMissionBar(), buildSegs());
     if (!review) { learnPane = buildLearn(); root.append(learnPane); }
@@ -1956,16 +1920,12 @@
           lastPass.delete(lesson.id);
           if (S.phase === 'passed') {
             S.editedAfterPass = true;
-            statusEl.textContent = 'Changed since it matched. Run it again to check';
+            statusEl.textContent = 'Changed. Run it again';
             lamp.dataset.state = 'todo';
             return;
           }
           S.markedWord = null;
-          if (S.outcome) {
-            clearLeader();
-            if (S.slip) S.slip.classList.add('no-ptr');
-            S.outcome = null;
-          }
+          S.outcome = null;
           closeUnder();
           refreshStatus();
           fitAll();
@@ -2051,6 +2011,8 @@
       if (vv && vv.scale > 1.02) return;   /* Pinch zoom is not a smaller screen. */
       const h = vv ? vv.height : innerHeight;
       root0.style.setProperty('--vvh', Math.round(h) + 'px');
+      root.classList.toggle('is-tight', h < 430);
+      root.classList.toggle('is-low', h < 330);
       if (scrollY || (vv && vv.offsetTop)) window.scrollTo(0, 0);
       if (innerWidth !== lastW) { lastW = innerWidth; tallest = h; }
       tallest = Math.max(tallest, h);

@@ -1,0 +1,443 @@
+/* The Scratchpad. From 1000px: the old computer from near, the paper comes out of the case it stands on. Beside it the steel card cabinet: three small
+   drawers, the one you chose is pulled out, its cards stand in the tray below. Below 1000px one of them at a time, the case with Run always at the foot.
+   Sections: 1 which picture, 2 the computer, 3 the paper, 4 the cards, 5 two columns, 6 computer and keys from 1000px, 7 paper from 1000px, 8 the cabinet,
+   9 low windows, 10 phone, 11 phone on its side, 12 phone: the drawer with your queries, 13 print, forced colours.
+   Pictures of its own: sp-*. Two of their pixels are one px here. */
+
+/* ---------- 1. Night and day, damp and dry (from room 5). Only the pictures that show are loaded. ---------- */
+:root[data-look="room"]{
+  --sp-mon:url(img/sp-mon-n.webp);--sp-base:url(img/sp-base-n.webp);--sp-name:url(img/sp-name-n.webp);--sp-knob:url(img/sp-knob-n.webp);
+  --sp-head:url(img/sp-head-damp-n.webp);--sp-out:url(img/sp-out-damp-n.webp);--sp-tray:url(img/sp-tray-damp-n.webp);
+  --sp-ink:#1D2925;--sp-paint:#F1E8CF;--sp-card:#DED3B5;--sp-card-2:#D9CDAC;--sp-card-3:#E2D8BC;
+  --sp-back:linear-gradient(#070F0C,#13221C 60%);--sp-under:linear-gradient(rgba(2,10,8,.66),rgba(2,10,8,0));--sp-desk:brightness(.5);--sp-steel:brightness(.6) saturate(.95);
+  /* the own colour under a picture: plastic, the glass at its left edge, steel, the card in a holder. It closes the joints, and the words can be read while a picture is on its way. */
+  --sp-u:#DBA56A;--sp-u-glass:#1C160E,#1F1810;--sp-u-steel:#3C4D3C;--sp-u-card:linear-gradient(#C3B898,#C3B898)}
+:root[data-look="room"][data-rm-dry]{--sp-head:url(img/sp-head-dry-n.webp);--sp-out:url(img/sp-out-dry-n.webp);--sp-tray:url(img/sp-tray-dry-n.webp)}
+:root[data-look="room"][data-theme="light"]{
+  --sp-mon:url(img/sp-mon.webp);--sp-base:url(img/sp-base.webp);--sp-name:url(img/sp-name.webp);--sp-knob:url(img/sp-knob.webp);
+  --sp-head:url(img/sp-head-damp.webp);--sp-out:url(img/sp-out-damp.webp);--sp-tray:url(img/sp-tray-damp.webp);
+  --sp-paint:#06120D;--sp-card:#EDE5CD;--sp-card-2:#E8DFC5;--sp-card-3:#F0E9D4;
+  --sp-back:linear-gradient(#16241E,#2A3F35 60%);--sp-under:linear-gradient(rgba(40,30,8,.4),rgba(40,30,8,0));--sp-desk:none;--sp-steel:none;
+  --sp-u:#D5BF9B;--sp-u-glass:#221B12,#241C13;--sp-u-steel:#7E9A86;--sp-u-card:linear-gradient(#E2DAC6,#E2DAC6)}
+:root[data-look="room"][data-rm-dry][data-theme="light"]{--sp-head:url(img/sp-head-dry.webp);--sp-out:url(img/sp-out-dry.webp);--sp-tray:url(img/sp-tray-dry.webp)}
+
+/* --k is the size of the computer's parts, --c and --ch how wide and how high the cabinet is drawn, --cf the front of its tray (1 = as in the picture) */
+:root[data-look="room"] .sp-page{
+  --k:1;--c:.88;--ch:var(--c);--cf:max(var(--ch),.93);--sp-w:352px;
+  --sp-side:calc(34px*var(--k));--sp-top:calc(36px*var(--k));--sp-chin:calc(54px*var(--k));--sp-lid:calc(7px*var(--k));--sp-case:calc(82px*var(--k));--sp-in:calc(10px*var(--k));
+  --sp-u-rails:linear-gradient(90deg,transparent calc(3px*var(--c)),var(--sp-u-steel) 0 calc(13px*var(--c)),transparent 0 calc(100% - 13px*var(--c)),var(--sp-u-steel) 0 calc(100% - 3px*var(--c)),transparent 0) 0 14px/100% calc(100% - 14px) no-repeat;
+  position:relative}
+
+/* ---------- 2. The computer: the front of the monitor with its glass, name plate, knobs ---------- */
+:root[data-look="room"] .mc.sp-console.sp-console.sp-console{position:relative;z-index:0;isolation:isolate;box-sizing:border-box;border:0;border-image:none;border-radius:0;background:none;box-shadow:none}
+:root[data-look="room"] .sp-console::before{content:"";position:absolute;z-index:-1;box-sizing:border-box;--u:calc(1px + 3px*var(--k));padding:calc(var(--sp-top) - var(--u)) calc(var(--sp-side) - var(--u)) calc(var(--sp-chin) - var(--u));border:1px solid transparent;border-image:var(--sp-mon) 126 134 166/calc(63px*var(--k)) calc(67px*var(--k)) calc(var(--sp-chin)*1.537)/1px stretch;border-radius:calc(33px*var(--k))/calc(33px*var(--k)) calc(33px*var(--k)) calc(var(--sp-chin)*.61) calc(var(--sp-chin)*.61);background:var(--rm-glass) center/cover content-box no-repeat,linear-gradient(var(--mc),var(--mc)) content-box no-repeat,linear-gradient(var(--sp-u),var(--sp-u)) 50%/calc(100% - 2px - 4px*var(--k)) calc(100% - 2px - 4px*var(--k)) no-repeat border-box;box-shadow:0 5px 5px rgba(0,0,0,.55);pointer-events:none}
+:root[data-look="room"] .sp-console>.sp-title{position:absolute;display:grid;place-items:center;box-sizing:border-box;width:auto;overflow:visible;clip:auto;margin:0;border:1px solid transparent;border-image:var(--sp-name) 24 fill/calc(12px*var(--sp-nk,1))/3px stretch;background:linear-gradient(#2E1F0D,#2E1F0D) 50%/calc(100% - 1px - 4px*var(--sp-nk,1)) calc(100% - 1px - 4px*var(--sp-nk,1)) no-repeat border-box;color:#EAD9B2;font:600 19px/1 var(--f-display);letter-spacing:.13em;text-indent:.13em;text-transform:uppercase;white-space:nowrap}
+:root[data-look="room"] .sp-knobs{position:absolute;background:var(--sp-knob) 0 0/100% 100% no-repeat;pointer-events:none}
+:root[data-look="room"] .sp-knobs .mc-lamp{position:absolute;left:70.45%;top:47%;width:7.7%;height:auto;aspect-ratio:1;margin:0;translate:-50% -50%}
+/* on the glass: letters only, a line of hyphens under the first one */
+:root[data-look="room"] .sp-console .mc-bar{flex:none;min-height:38px;padding:4px 10px 4px 16px;border:0;font:400 14.5px/1.2 var(--f-mono);background:repeating-linear-gradient(90deg,rgba(255,190,110,.5) 0 5px,rgba(255,190,110,0) 5px 9px) 16px 100%/calc(100% - 32px) 1.5px no-repeat}
+:root[data-look="room"] .sp-console .mc-bar b{font-weight:600}
+:root[data-look="room"] .sp-tag{padding:2px 6px 1px;border-radius:1px;box-shadow:none;background:#D9A364;color:#24160A;font-size:14px;font-weight:600;letter-spacing:.03em}
+:root[data-look="room"] .sp-example{flex:none;border:0;background:none;font-size:15px}
+:root[data-look="room"] .sp-edhost{flex:1 1 0;min-height:0;overflow:hidden;border-radius:0 0 calc(15px*var(--k)) calc(15px*var(--k))}
+:root[data-look="room"] .sp-edhost .ed{height:100%}
+:root[data-look="room"] .sp-edhost .ed-scroll{height:100%;max-height:none}
+:root[data-look="room"] .sp-edhost .ed-grid{min-height:100%}
+:root[data-look="room"] .sp-edhost .ed-g{border-right-color:transparent;background:none;font-size:14px}
+/* only while letters pass under them, the numbers get a ground of their own */
+:root[data-look="room"] .sp-edhost .is-slid .ed-g{background:linear-gradient(90deg,var(--sp-u-glass) calc(100% - 5px),transparent) no-repeat border-box}
+:root[data-look="room"] .sp-edhost .ed.focused::after{box-shadow:none}
+:root[data-look="room"] .sp-slip .fixbtn code{font-size:14.5px}
+
+/* ---------- 3. The paper: several results are one long paper, with the fine cut between its pages ---------- */
+:root[data-look="room"] .sp-out{gap:0}
+:root[data-look="room"] .sp-out.stack>:is(.ledger,.sp-solo){flex:none;margin:0}
+/* words and a table on one paper: where both do not fit it moves as a whole, or the words would take the place of the rows */
+:root[data-look="room"] .sp-out:not(.stack)>.ledger:has(>.sp-band){--lg-max:var(--sp-rows,46dvh);flex:none;max-height:none}
+/* where the paper moves as a whole, the wheel or the finger goes on with it when the rows of one table end */
+:root[data-look="room"] .sp-out:is(.stack,:has(>.ledger>.sp-band)) .lg-scroll{overscroll-behavior:contain auto}
+/* both torn edges are as wide as the paper, which lies 5px inside its box when it has holes */
+:root[data-look="room"] .sp-out>.is-fan{--sp-edge:5px}
+:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo):has(+.ledger)::after{content:none}
+:root[data-look="room"] .sp-out>.ledger+.ledger,:root[data-look="room"] .sp-out>.ledger:first-child:not(:has(>.lg-title)){padding-top:5px}
+:root[data-look="room"] .sp-out.stack>.ledger.is-fan{background-repeat:no-repeat round,no-repeat round,no-repeat}
+:root[data-look="room"] .sp-out>.ledger+.ledger::before{content:"";position:absolute;inset:0 5px auto;height:0;border-top:1.5px dashed rgba(60,50,30,.42);pointer-events:none}
+:root[data-look="room"] .sp-out>.helpslip+.ledger::before{content:"";position:absolute;inset:auto 5px 100%;height:18px;pointer-events:none;background:url(img/fan-top.webp) 0 100%/600px 18px repeat-x}
+
+/* ---------- 4. The cards: index cards that stand one behind the other. The one you open comes out. ---------- */
+:root[data-look="room"] .sp-reflist,:root[data-look="room"] .sp-list{border-radius:0;box-shadow:none;overflow:visible}
+:root[data-look="room"] :is(.sp-t,.sp-list>li,.sp-links,.sp-own-h,.sp-hint,.sp-cards>:is(.sp-none,.sp-worknote),.sp-panel>.sp-none){position:relative;flex:none;margin:0 0 -8px;padding-bottom:9px;border:0;border-radius:7px 7px 0 0;background:var(--sp-card);box-shadow:inset 0 1px 0 rgba(255,253,242,.6),0 -1px 1px rgba(50,34,8,.34),0 -4px 6px rgba(50,34,8,.2)}
+:root[data-look="room"] .sp-t:nth-child(3n+2),:root[data-look="room"] .sp-list>li:nth-child(3n+2){background:var(--sp-card-2);translate:1px 0}
+:root[data-look="room"] .sp-t:nth-child(3n),:root[data-look="room"] .sp-list>li:nth-child(3n){background:var(--sp-card-3);translate:-1px 0}
+:root[data-look="room"] .sp-hint.rm-paper{padding:5px 14px 13px;color:var(--text);font-size:14.5px;line-height:1.3}
+:root[data-look="room"] :is(.sp-cards,.sp-panel)>.sp-none{padding:14px 16px 46px;color:var(--text);font-size:16px;line-height:1.48}
+:root[data-look="room"] .sp-cards>.sp-worknote.rm-paper{margin-top:8px;padding:12px 16px 22px;color:var(--text-2);font-size:14.5px}
+/* a table */
+:root[data-look="room"] .sp-t summary{padding:10px 38px 11px 14px}
+:root[data-look="room"] .sp-t summary::after{right:17px;border-color:var(--text-2)}
+:root[data-look="room"] .sp-t summary:hover{background:none}
+:root[data-look="room"] .sp-t summary:hover .sp-t-h code{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+:root[data-look="room"] .sp-t summary:focus-visible{outline-offset:-4px;border-radius:7px}
+:root[data-look="room"] .sp-t-h code{font-size:16.5px}
+:root[data-look="room"] .sp-t-count{font-size:14px;color:var(--text-2)}
+:root[data-look="room"] .sp-t-count.changed{color:var(--help);font-weight:600}
+:root[data-look="room"] .sp-t-d{margin-top:3px;font-size:14.5px;line-height:1.36}
+:root[data-look="room"] .sp-t-body{padding:0 9px 16px;gap:5px}
+:root[data-look="room"] .sp-t-acts{padding:0 5px}
+:root[data-look="room"] .sp-t-acts .plain{font-size:14.5px}
+:root[data-look="room"] :is(.sp-col,.sp-joinbtn){font-size:14.5px}
+:root[data-look="room"] :is(.sp-col,.sp-joinbtn) code{font-size:14.5px;font-weight:600}
+:root[data-look="room"] .sp-col.want{box-shadow:none;background:rgba(247,196,57,.42)}
+:root[data-look="room"] :is(.sp-conn,.sp-lone){margin-top:4px;padding-top:11px;border-top:1px solid var(--hair)}
+:root[data-look="room"] :is(.sp-conn h4,.sp-links h2){font:600 20px/1.15 var(--f-display);letter-spacing:.012em;color:var(--text)}
+:root[data-look="room"] .sp-conn h4{margin-left:2px}
+:root[data-look="room"] .sp-lone{font-size:14.5px;color:var(--text-2)}
+:root[data-look="room"] .sp-joinadd{font-size:14px;color:var(--text-2)}
+/* the tables you made yourself: one more card, its heading is written by hand */
+:root[data-look="room"] .sp-own-h.rm-paper{margin:0;padding:14px 14px 3px;font:400 20px/1.2 var(--f-hand);color:var(--rm-pen)}
+:root[data-look="room"] .sp-own{position:relative;padding:0 9px 4px;background:var(--sp-card)}
+:root[data-look="room"] .sp-own:last-child{margin-bottom:-8px;padding-bottom:22px}
+/* how the tables connect: drawn with ink on the last card */
+:root[data-look="room"] .sp-links{gap:6px;margin:0;padding:14px 16px 26px}
+:root[data-look="room"] .sp-map path{stroke:#6A6248;stroke-width:1.4}
+:root[data-look="room"] .sp-map rect{fill:rgba(255,252,240,.5);stroke:#6A6248;stroke-width:1.1}
+:root[data-look="room"] .sp-map text{fill:var(--rm-ink);font:600 16.5px var(--f-display);letter-spacing:.01em}
+:root[data-look="room"] .sp-map .m-hub rect{fill:rgba(255,252,240,.8);stroke:var(--rm-ink);stroke-width:1.8}
+:root[data-look="room"] .sp-map .m-hub text{font-weight:700}
+:root[data-look="room"] .sp-map .m-lone text{fill:#42463B}
+:root[data-look="room"] .sp-linklist{font-size:14px;color:var(--text-2)}
+/* a query you ran or kept */
+:root[data-look="room"] .sp-item{gap:4px;padding:11px 14px 12px}
+:root[data-look="room"] .sp-item:hover{background:none}
+:root[data-look="room"] .sp-item:hover :is(.sp-item-name,.sp-item-q:first-child){text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+:root[data-look="room"] .sp-item:focus-visible{outline-offset:-4px;border-radius:7px}
+:root[data-look="room"] .sp-item-q{font-size:14px;color:var(--text)}
+:root[data-look="room"] .sp-saved .sp-item-q{color:var(--text-2)}
+:root[data-look="room"] .sp-item-m{font-size:14px;color:var(--text-2)}
+:root[data-look="room"] .sp-item-name{font-size:16px}
+:root[data-look="room"] .sp-del:hover{background:var(--code-bg)}
+/* the state of the data is painted on the front of the cabinet. You changed it: that is written by hand on a slip stuck to it. */
+:root[data-look="room"] .sp-practice{display:block;color:var(--sp-paint);font-size:15px;font-weight:600;line-height:1.18;text-wrap:balance}
+:root[data-look="room"] .sp-practice::before{display:none}
+:root[data-look="room"] .sp-practice[data-changed="yes"] .sp-state{display:block;width:max-content;margin:1px 0 0 -3px;padding:3px 9px 1px;background:#EEE6CE;box-shadow:1px 2px 3px rgba(0,0,0,.45);color:var(--rm-pen);font:400 17px/1.15 var(--f-hand);rotate:-1.2deg}
+:root[data-look="room"] .sp-head .ghost{padding:0 13px 8px;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/16px 21px 27px/6px 9px 12px stretch;border-radius:7px;background:var(--u-key);box-shadow:none;color:var(--rm-plastic-ink);font-size:15px;font-weight:600;white-space:nowrap}
+:root[data-look="room"] .sp-head .ghost:active{border-image-source:url(img/key-down.webp);padding:3px 13px 5px}
+/* the long label: the word you look for, or what is in this drawer */
+:root[data-look="room"] :is(.sp-input.sp-reffind,.sp-rail .sp-panel-h){box-sizing:border-box;flex:none;width:auto;height:calc(46px*var(--ch));min-height:0;border:0;border-image:none;border-radius:3px;background:none;color:var(--sp-ink)}
+:root[data-look="room"] .sp-reffind:focus-visible{outline-offset:-3px}
+:root[data-look="room"] .sp-panel-h h2{font:600 20px/1.1 var(--f-display);letter-spacing:.02em}
+:root[data-look="room"] .sp-panel-h .plain{font-size:15px}
+/* a small drawer: a card in its holder, written on by hand (without that font in the narrow letters of the signs, other hands are too wide).
+   Closed it is the steel front in the picture of the cabinet, so the key it is built from has neither picture nor colour. The ring goes with the front
+   that is pulled out. */
+:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button,:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button+button{position:relative;border:0;border-image:none;border-radius:4px;background:none;color:var(--sp-ink);font:700 18px/1 Kalam,var(--f-display);text-decoration:none}
+:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button[aria-pressed="true"]{z-index:2;isolation:isolate}
+:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button[aria-pressed="true"]::before{content:"";position:absolute;z-index:-1;background:var(--sp-out) 0 0/100% 100% no-repeat,var(--sp-u-card) 50% 50%/62% 21% no-repeat,linear-gradient(var(--sp-u-steel),var(--sp-u-steel)) 50% 63%/78% 58% no-repeat;pointer-events:none}
+:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button:focus-visible{outline-color:transparent}
+:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button:focus-visible::after{content:"";position:absolute;inset:1px;border:3px solid var(--focus);border-radius:5px;pointer-events:none}
+:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button[aria-pressed="true"]:focus-visible::after{inset:12px 1px -12px}
+@media (hover:hover){:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button:not([aria-pressed="true"]):hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}}
+:root[data-look="room"] .sp-tab-n{display:inline-block;font:600 14px/1 var(--f-body);opacity:1}
+/* in a low drawer only the open card says what it holds. Of the others one sees the upper edge, with name and rows, and the columns come into view. */
+@media (max-height:879px){:root[data-look="room"] .sp-t:not([open]) .sp-t-d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+@media (min-width:1000px){
+
+/* ---------- 5. Two columns. Computer and cabinet stand in front of the pipe. ----------
+   The glass is as high as it wishes (--sp-wish), as long as the paper keeps four rows with their heading, their foot and a scrollbar (--sp-need). */
+:root[data-look="room"] .sp-page{
+  --sp-wish:calc(42dvh - 36px);--sp-least:196px;--sp-need:259px;
+  --sp-body:calc(var(--sp-top) + var(--sp-chin) + var(--sp-lid) + var(--sp-case));
+  --sp-gh:max(var(--sp-least),min(var(--sp-wish),100dvh - var(--topbar-h) - 6px - var(--sp-body) + 13px*var(--k) - var(--sp-need)));
+  --sp-machine:calc(6px + var(--sp-body) + var(--sp-gh));
+  --sp-rows:max(154px,100dvh - var(--topbar-h) - var(--sp-machine) - var(--sp-words));--sp-words:150px;
+  grid-template-columns:minmax(0,1fr) var(--sp-w);gap:0 18px;padding:0 calc(var(--gutter) - 13px)}
+:root[data-look="room"] .sp-page:has(.sp-work.big){--sp-wish:calc(60dvh - 36px);--sp-need:246px}
+@media (min-width:1280px){:root[data-look="room"] .sp-page{--c:.99;--sp-w:396px;gap:0 22px}}
+:root[data-look="room"] .sp-work{position:relative;z-index:61;gap:0;padding:6px 0 0;overflow:visible}
+/* the settings open from the header, in front of everything */
+:root[data-look="room"][data-route="scratchpad"] .top:has(>.menu){z-index:62}
+/* the desk: its front edge under the machine, and the dark below it */
+:root[data-look="room"] .sp-page::before,:root[data-look="room"] .sp-page::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;pointer-events:none}
+:root[data-look="room"] .sp-page::before{z-index:1;top:calc(var(--sp-machine) - 26px);height:54px;background:var(--rm-desk) 50% 100%/800px 130px repeat-x;filter:var(--sp-desk)}
+:root[data-look="room"] .sp-page::after{top:calc(var(--sp-machine) + 14px);height:130px;background:var(--sp-under)}
+
+/* ---------- 6. The monitor stands on the case, the keys stand on its front ---------- */
+:root[data-look="room"] .mc.sp-console.sp-console.sp-console{flex:none;height:calc(var(--sp-machine) - 6px);padding:var(--sp-top) calc(var(--sp-side) + var(--sp-in)) 0}
+:root[data-look="room"] .sp-console::before{inset:0 var(--sp-in) calc(var(--sp-case) + var(--sp-lid))}
+:root[data-look="room"] .sp-console::after{content:"";position:absolute;z-index:-2;inset:auto 0 0;height:calc(var(--sp-case) + 10px*var(--k));border:0 solid transparent;border-image:var(--sp-base) 60 90 108 fill/calc(30px*var(--k)) calc(45px*var(--k)) calc(54px*var(--k))/calc(2px*var(--k)) calc(17px*var(--k)) calc(24px*var(--k)) stretch;background:linear-gradient(#080402,#080402) 50% 0/calc(100% - 52px*var(--k)) calc(9px*var(--k)) no-repeat,linear-gradient(var(--sp-u),var(--sp-u)) 50% calc(9px*var(--k))/calc(100% - 8px) calc(100% - 9px*var(--k) - 3px) no-repeat;pointer-events:none}
+:root[data-look="room"] .sp-console>.sp-title{left:calc(var(--sp-in) + var(--sp-side) + 3px);bottom:calc(var(--sp-case) + var(--sp-lid) + 12px*var(--k));height:calc(31px*var(--k));padding:1px calc(13px*var(--k)) 0}
+:root[data-look="room"] .sp-knobs{right:calc(var(--sp-in) + var(--sp-side) - 8px*var(--k));bottom:calc(var(--sp-case) + var(--sp-lid) + 2px*var(--k));width:calc(220px*var(--k));height:calc(50px*var(--k))}
+:root[data-look="room"] .mc.sp-console>.mc-act{flex:none;flex-wrap:nowrap;gap:6px 14px;height:var(--sp-case);min-height:0;margin:calc(var(--sp-chin) + var(--sp-lid)) calc(-1*var(--sp-side) + 4px) 0;padding:calc(3px*var(--k)) 0 calc(23px*var(--k))}
+:root[data-look="room"] .mc.sp-console>.mc-act :is(.ghost,button.plain){min-height:40px;padding:1px 15px 8px;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/15px 20px 26px/5px 9px 12px stretch;border-radius:7px;background:var(--u-key);color:var(--rm-plastic-ink);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+:root[data-look="room"] .mc.sp-console>.mc-act :is(.ghost,button.plain):active{border-image-source:url(img/key-down.webp);padding:4px 15px 5px}
+:root[data-look="room"] .mc.sp-console>.mc-act .key{min-height:46px;font-size:17px}
+:root[data-look="room"] .sp-run .kbd{font-size:14px}
+:root[data-look="room"] .sp-console .sp-grow{font:500 15px/1 var(--f-body)}
+:root[data-look="room"] .sp-example{padding:9px 16px 3px}
+:root[data-look="room"] .sp-edhost .ed{--ed-pad-x:15px}
+@media (min-width:1280px){:root[data-look="room"] .sp-edhost .ed{--ed-font:16px}}
+@media (min-width:1680px) and (min-height:980px){:root[data-look="room"] .sp-edhost .ed{--ed-font:17px;--ed-lh:28px}}
+
+/* ---------- 7. The paper is fed out of the slot in the case. A note is taped to its lower edge. ---------- */
+:root[data-look="room"] .sp-out{position:relative;z-index:1;margin:calc(-13px*var(--k)) calc(27px*var(--k)) 0;padding:0 0 30px;scrollbar-color:rgba(243,235,211,.4) transparent}
+@media (min-width:1000px){:root[data-look="room"] .sp-out{overflow-x:hidden}}
+:root[data-look="room"] .sp-out:has(>:first-child:is(.ledger,.sp-solo,.sp-idle))::before{content:"";position:sticky;top:0;z-index:9;flex:none;height:11px;margin:0 5px -11px;background:linear-gradient(rgba(24,13,3,.6),rgba(24,13,3,0));pointer-events:none}
+:root[data-look="room"] .sp-out>.ledger:first-child:not(:has(>.lg-title)){padding-top:9px}
+:root[data-look="room"] .sp-idle{flex:none;min-height:86px;max-height:none;padding:16px 40px 8px;border:0;border-radius:0;color:var(--paper-ink);font:400 15px/1.45 var(--f-mono);text-align:center}
+/* a narrow paper has no holes, but it is torn off as well */
+:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo,.sp-idle):not(.is-fan){position:relative;box-shadow:none}
+:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo,.sp-idle):not(.is-fan):last-child::after{content:"";position:absolute;z-index:1;inset:100% 0 auto;height:15px;opacity:1;mix-blend-mode:normal;pointer-events:none;background:url(img/fan-tear.webp) 0 0/600px 18px repeat-x}
+:root[data-look="room"] .sp-out>.is-fan::after{height:15px}
+:root[data-look="room"] .sp-out:has(>.helpslip:first-child){margin-top:calc(-23px*var(--k))}
+:root[data-look="room"] .sp-out>.helpslip.sp-slip{margin:25px 22px 24px}
+@media (prefers-reduced-motion:no-preference){
+:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo,.sp-idle):first-child{animation:sp-feed .44s cubic-bezier(.25,.6,.3,1) both}
+:root[data-look="room"] .sp-out .ledger.printing .lg tr{animation:none}
+:root[data-look="room"] .sp-tabs button[aria-pressed="true"]{animation:sp-pull .16s ease-out}
+@keyframes sp-feed{from{translate:0 -100%}}
+@keyframes sp-pull{from{translate:0 -10px}}
+}
+
+/* ---------- 8. The cabinet: its front with the drawers and the label, below it the tray, on the front of the tray one more label ---------- */
+:root[data-look="room"] .sp-cab{position:relative;z-index:61;isolation:isolate;display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;background:var(--sp-back);box-shadow:7px 0 14px rgba(0,0,0,.3)}
+:root[data-look="room"] .sp-cab::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(188px*var(--ch));background:var(--sp-head) 0 0/100% 100% no-repeat,var(--sp-u-card) 9.5% 47%/22% 11.5% no-repeat,var(--sp-u-card) 50% 47%/22% 11.5% no-repeat,var(--sp-u-card) 90.5% 47%/22% 11.5% no-repeat,var(--sp-u-card) 50% 92%/90.6% 19.4% no-repeat,var(--sp-u-steel)}
+:root[data-look="room"] .sp-cab::after{content:"";position:absolute;z-index:4;inset:calc(188px*var(--ch) - 12px) 0 0;border:0 solid transparent;border-image:var(--sp-tray) 60 60 186 fill/calc(30px*var(--c)) calc(30px*var(--c)) calc(93px*var(--cf)) stretch;background:var(--sp-u-card) 50% calc(100% - 18px*var(--cf))/calc(100% - 48px*var(--c)) calc(43px*var(--cf)) no-repeat,linear-gradient(var(--sp-u-steel),var(--sp-u-steel)) 50% 100%/calc(100% - 8px) calc(79px*var(--cf)) no-repeat,var(--sp-u-rails);pointer-events:none}
+:root[data-look="room"] .sp-head{box-sizing:border-box;height:calc(62px*var(--ch));padding:calc(17px*var(--ch)) calc(14px*var(--c)) 0 calc(19px*var(--c));gap:10px}
+:root[data-look="room"] .sp-practice{font-size:14.5px}
+:root[data-look="room"] .sp-head .ghost{min-height:36px;padding:0 12px 7px;border-image-width:13px 17px 23px;border-image-outset:5px 8px 10px;font-size:14.5px}
+:root[data-look="room"] .sp-head .ghost:active{padding:3px 12px 4px}
+:root[data-look="room"] .sp-rail{flex:1 1 0;gap:0;height:auto;overflow:visible}
+:root[data-look="room"] .seg.sp-tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(6px*var(--c));height:calc(64px*var(--ch));margin:0;padding:0 calc(14px*var(--c))}
+:root[data-look="room"] .seg.sp-tabs button,:root[data-look="room"] .seg.sp-tabs button+button{height:100%;padding:0 6px calc(8px*var(--ch))}
+:root[data-look="room"] .seg.sp-tabs button[aria-pressed="true"]{padding:calc(28px*var(--ch)) 6px calc(8px*var(--ch))}
+:root[data-look="room"] .seg.sp-tabs button[aria-pressed="true"]::before{left:calc(-12px*var(--c));right:calc(-12px*var(--c));top:calc(-12px*var(--ch));height:calc(104px*var(--ch))}
+:root[data-look="room"] .sp-rail-body{display:flex;flex-direction:column;overflow:hidden;padding:0}
+:root[data-look="room"] .sp-panel:not([hidden]){display:flex;flex:1 1 0;flex-direction:column;gap:0;min-height:0}
+:root[data-look="room"] :is(.sp-input.sp-reffind,.sp-rail .sp-panel-h){margin:calc(8px*var(--ch)) calc(15px*var(--c));padding:0 calc(16px*var(--c))}
+:root[data-look="room"] :is(.sp-cards,.sp-panel>.sp-list){flex:1 1 0;min-height:0;margin:0 calc(12px*var(--c));padding:10px 5px 26px;scroll-padding:14px 0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(60,42,14,.45) transparent}
+/* the label on the front of the tray is two lines high. With more lines (wider letters, own spacing) its card sticks out of the holder at the top. */
+:root[data-look="room"] .sp-rail>.sp-worknote{--n:calc(78px*var(--cf));box-sizing:border-box;position:relative;z-index:5;display:flex;align-items:center;min-height:var(--n);margin:0;padding:calc(12px*var(--cf)) calc(32px*var(--c)) calc(16px*var(--cf));border:0;background:var(--sp-u-card) 50% 0/calc(100% - 45px*var(--c)) min((100% - var(--n) - 2px)*99,100% - var(--n) + 18px*var(--cf)) no-repeat;color:var(--sp-ink);font-size:14px;line-height:1.28}
+/* one card in an empty drawer */
+:root[data-look="room"] .sp-panel>.sp-none{margin:26px calc(18px*var(--c)) 0;padding:16px 18px 40px;border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,253,242,.6),3px 8px 12px rgba(0,0,0,.6)}
+}
+
+/* ---------- 9. Low windows: everything gets a little smaller, first the plastic, then the lines. The paper keeps its four rows. ---------- */
+@media (min-width:1000px) and (max-height:879px){
+:root[data-look="room"] .sp-page{--sp-need:236px;--sp-words:130px}
+:root[data-look="room"] .sp-out{padding-bottom:15px}
+:root[data-look="room"] .sp-out .ledger:not(.compact) .lg-foot{min-height:38px;padding-block:6px 0}
+:root[data-look="room"] .sp-out .lg-foot>.lg-morecols{height:30px}
+/* the bigger glass takes the plastic below it, with the name plate and the knobs. The heading stays for who listens. */
+:root[data-look="room"] .sp-page:has(.sp-work.big){--sp-chin:calc(18px*var(--k));--sp-lid:calc(4px*var(--k));--sp-need:218px}
+:root[data-look="room"] .sp-work.big .sp-out{--row:28px}
+:root[data-look="room"] .sp-work.big .sp-knobs{display:none}
+:root[data-look="room"] .sp-work.big .sp-console>.sp-title{inset:auto auto 0 0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);border-image:none}
+}
+@media (min-width:1000px) and (max-height:779px){
+:root[data-look="room"] .sp-page{--k:.86;--ch:calc(var(--c)*.93)}
+:root[data-look="room"] .mc.sp-console>.mc-act{padding-top:0}
+:root[data-look="room"] .mc.sp-console>.mc-act :is(.ghost,button.plain){min-height:38px}
+:root[data-look="room"] .mc.sp-console>.mc-act .key{min-height:43px;font-size:16.5px}
+:root[data-look="room"] .sp-console>.sp-title{font-size:18px}
+:root[data-look="room"] .sp-out>.helpslip.sp-slip{padding:25px 30px 14px}
+:root[data-look="room"] .sp-out .ledger>.sp-band{padding-block:7px 2px;line-height:1.34}
+:root[data-look="room"] .sp-out .ledger>.sp-band .vband-title.vband-title.vband-title{font-size:23px}
+:root[data-look="room"] .sp-out .sp-band .vband-body{margin-top:0}
+}
+/* the cards stand closer, but only for a mouse: a finger needs their full height */
+@media (min-width:1000px) and (max-height:779px) and (pointer:fine){
+:root[data-look="room"] .sp-t summary{padding-block:7px 4px}
+:root[data-look="room"] .sp-t summary::after{top:10px}
+:root[data-look="room"] .sp-t[open] summary::after{top:14px}
+:root[data-look="room"] .sp-t-h{line-height:1.25}
+:root[data-look="room"] .sp-t-body{gap:3px}
+}
+@media (min-width:1000px) and (max-height:719px){
+:root[data-look="room"] .sp-page{--k:.76;--ch:calc(var(--c)*.86);--sp-chin:31px;--sp-lid:4px;--sp-nk:.7;--sp-wish:calc(42dvh - 58px);--sp-least:150px}
+:root[data-look="room"] .sp-console .mc-bar{min-height:33px}
+:root[data-look="room"] .mc.sp-console>.mc-act :is(.ghost,button.plain){min-height:35px;padding-bottom:7px}
+:root[data-look="room"] .mc.sp-console>.mc-act .key{--k:.86;min-height:39px}
+:root[data-look="room"] .sp-console>.sp-title{bottom:calc(var(--sp-case) + var(--sp-lid) + 6px);height:20px;padding:1px 8px 0;font-size:14px}
+:root[data-look="room"] .sp-knobs{bottom:calc(var(--sp-case) + var(--sp-lid) + 1px);width:132px;height:30px}
+}
+/* still lower, as on a phone: the thin rim alone, and the lines of query and paper a little closer */
+@media (min-width:1000px) and (max-height:599px){
+:root[data-look="room"] .sp-page,:root[data-look="room"] .sp-page:has(.sp-work.big){--ch:calc(var(--c)*.8);--sp-chin:13px;--sp-lid:2px;--sp-least:130px;--sp-need:223px}
+:root[data-look="room"] .sp-page:has(.sp-work.big){--sp-need:218px}
+:root[data-look="room"] .sp-knobs{display:none}
+:root[data-look="room"] .sp-console>.sp-title{inset:auto auto 0 0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);border-image:none}
+:root[data-look="room"] .sp-edhost .ed{--ed-lh:24px;--ed-pad-y:7px}
+:root[data-look="room"] .sp-out{--row:28px}
+:root[data-look="room"] .sp-out .ledger:not(.compact) .lg-foot{min-height:36px;padding-top:5px}
+:root[data-look="room"] .sp-out .lg-title{padding-block:5px 1px}
+:root[data-look="room"] .sp-out .ledger>.sp-band{padding-block:2px 0;font-size:15.5px}
+:root[data-look="room"] .sp-out .ledger>.sp-band .vband-title.vband-title.vband-title{font-size:22px}
+}
+/* so low that the page scrolls as a whole, under the header */
+@media (min-width:1000px) and (max-height:519px){
+:root[data-look="room"] .sp-page{padding-bottom:40px}
+:root[data-look="room"] :is(.sp-work,.sp-cab){z-index:2}
+:root[data-look="room"] .sp-cab{height:auto;min-height:620px}
+:root[data-look="room"] .sp-out .lg-scroll{overscroll-behavior:contain auto}
+}
+
+/* ---------- 10. Phone: Query, Result, Tables. The computer fills the screen: glass, the case with Run, below it the keyboard. ---------- */
+@media (max-width:999px){
+:root[data-look="room"] .sp-page{--k:.34;--sp-chin:32px;--sp-lid:3px;--c:1;--ch:1.06;--sp-nk:.7}
+:root[data-look="room"] .sp-ptabs{height:49px;padding:4px max(8px,env(safe-area-inset-right,0px)) 1px max(8px,env(safe-area-inset-left,0px));gap:0 4px;border:0;background:none}
+:root[data-look="room"] .sp-ptabs button{height:44px;font-size:16.5px;color:var(--text)}
+:root[data-look="room"] .sp-ptabs button[aria-selected="true"]{isolation:isolate;color:var(--sp-ink);background:none}
+:root[data-look="room"] .sp-ptabs button[aria-selected="true"]::after{z-index:-1;inset:0;height:auto;border:0 solid transparent;border-image:url(img/label-2x.webp) 60 fill/10px/2px stretch;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 19px) calc(100% - 19px) no-repeat,linear-gradient(#8E856D,#8E856D) 50%/calc(100% - 7px) calc(100% - 7px) no-repeat}
+:root[data-look="room"] .sp-ptabs button:disabled{color:var(--text-2);opacity:.6}
+/* only papers and cards slide, never the cabinet, when a column is brought into view */
+:root[data-look="room"][data-route="scratchpad"] #view{overflow:clip}
+:root[data-look="room"] .sp-cab{display:contents}
+
+/* the computer. Held sideways, the glass goes on beside the camera, but no word does. */
+:root[data-look="room"] .mc.sp-console.sp-console.sp-console{--ground:var(--mc);padding:var(--sp-top) max(var(--sp-side),env(safe-area-inset-right,0px)) calc(var(--sp-chin) + var(--sp-lid)) max(var(--sp-side),env(safe-area-inset-left,0px))}
+:root[data-look="room"] .sp-page[data-pane="query"] .sp-console{overflow:visible}
+:root[data-look="room"] .sp-console::before{inset:0 0 var(--sp-lid)}
+:root[data-look="room"] .sp-console>.sp-title{left:calc(var(--sp-side) + 2px);bottom:12px;height:20px;padding:1px 7px 0;font-size:14px;letter-spacing:.11em;text-indent:.11em}
+:root[data-look="room"] .sp-knobs{right:calc(var(--sp-side) - 4px);bottom:6px;width:132px;height:30px}
+:root[data-look="room"] .sp-console .mc-bar{min-height:30px;padding:3px 12px;background-position:12px 100%;background-size:calc(100% - 24px) 1.5px}
+/* the tag stands in the first line of its sentence */
+:root[data-look="room"] .sp-example:not([hidden]){display:block;padding:6px 10px 0 12px;font-size:14px;line-height:1.4}
+:root[data-look="room"] .sp-example .sp-tag{display:inline-block;margin-right:7px;vertical-align:1px}
+:root[data-look="room"] .sp-edhost .ed{--ed-pad-x:12px}
+:root[data-look="room"] .sp-phslip:not([hidden]){max-height:min(74%,100% - 132px);margin:0;padding:0 0 4px;border:0;background:none;scrollbar-width:none}
+:root[data-look="room"] .sp-phslip .help-act{gap:3px 14px;margin-top:9px}
+:root[data-look="room"] .sp-phslip .help-sub{margin-top:1px}
+:root[data-look="room"] .sp-phslip .help-raw{margin-top:7px}
+:root[data-look="room"] .sp-phslip .fixbtn{flex-wrap:wrap;gap:1px 7px;max-width:calc(100% - 12px)}
+/* the keyboard is up: every line of the glass counts */
+:root[data-look="room"][data-keybar="up"] .sp-page{--k:.24;--sp-chin:9px;--sp-lid:0px}
+:root[data-look="room"][data-keybar="up"] .sp-console .mc-bar{min-height:28px}
+:root[data-look="room"][data-keybar="up"] :is(.sp-console>.sp-title,.sp-knobs,.sp-example:not([hidden])){display:none}
+
+/* the case with the keys */
+:root[data-look="room"] .sp-bar{position:relative;isolation:isolate;gap:14px;height:64px;padding-block:1px 15px;border:0;background:none}
+:root[data-look="room"] .sp-bar::before{content:"";position:absolute;z-index:-1;inset:-8px -9px 0;border:0 solid transparent;border-image:var(--sp-base) 60 90 108 fill/25px 37px 45px/2px 14px 20px stretch;background:linear-gradient(#080402,#080402) 50% 0/calc(100% - 42px) 7px no-repeat,linear-gradient(var(--sp-u),var(--sp-u)) 50% 7px/calc(100% - 8px) calc(100% - 10px) no-repeat;pointer-events:none}
+:root[data-look="room"] .sp-libbtn{min-height:46px;padding:1px 15px 9px;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/17px 22px 29px/6px 10px 13px stretch;border-radius:8px;background:var(--u-key);box-shadow:none;color:var(--rm-plastic-ink);font-size:16px;font-weight:600}
+:root[data-look="room"] .sp-libbtn:active{border-image-source:url(img/key-down.webp);padding:4px 15px 6px}
+:root[data-look="room"] .key.sp-barrun{--k:.86;min-height:48px;font-size:18px}
+:root[data-look="room"] .sp-barrun:active{translate:none}
+
+/* the paper lies in front of the wall and ends where the print ends */
+:root[data-look="room"] .sp-page[data-pane="result"] .sp-out{padding:14px max(8px,env(safe-area-inset-right,0px)) 30px max(8px,env(safe-area-inset-left,0px));isolation:isolate;overscroll-behavior:contain}
+:root[data-look="room"] .sp-out:not(.stack)>:is(.ledger,.sp-solo){flex:0 1 auto}
+:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo){box-shadow:none}
+:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo):first-child::before{content:"";position:absolute;inset:auto var(--sp-edge,0) 100%;height:18px;pointer-events:none;background:url(img/fan-top.webp) 0 100%/600px 18px repeat-x}
+:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo):last-child::after{content:"";position:absolute;z-index:1;inset:100% var(--sp-edge,0) auto;height:18px;opacity:1;mix-blend-mode:normal;pointer-events:none;background:url(img/fan-tear.webp) 0 0/600px 18px repeat-x}
+
+/* the cabinet: the plain part of its front above, the label, then the tray */
+:root[data-look="room"] .sp-page[data-pane="tables"] .sp-head{position:relative;box-sizing:border-box;height:66px;padding:15px max(14px,env(safe-area-inset-right,0px)) 4px max(16px,env(safe-area-inset-left,0px));border:0;background:var(--sp-u-steel) var(--sp-head) 0 0/100% calc(188px*var(--ch)) no-repeat}
+:root[data-look="room"] .sp-head .ghost{min-height:44px}
+:root[data-look="room"] .sp-page[data-pane="tables"] .sp-rail{position:relative;isolation:isolate;gap:0;padding:0;overflow:hidden;overflow:clip;background:var(--sp-back)}
+:root[data-look="room"] .sp-rail::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(61px*var(--ch));background:var(--sp-head) 0 100%/100% calc(188px*var(--ch)) no-repeat,var(--sp-u-card) 50% 50%/91% 60% no-repeat,var(--sp-u-steel)}
+:root[data-look="room"] .sp-rail::after{content:"";position:absolute;z-index:4;inset:calc(61px*var(--ch) - 12px) 0 -62px;border:0 solid transparent;border-image:var(--sp-tray) 60 60 186 fill/28px 28px 93px stretch;background:var(--sp-u-rails);pointer-events:none}
+:root[data-look="room"] .sp-rail-body{display:flex;flex:1 1 0;flex-direction:column;overflow:hidden}
+:root[data-look="room"] .sp-rail .sp-panel:not([hidden]){display:flex;flex:1 1 0;flex-direction:column;gap:0;min-height:0}
+:root[data-look="room"] .sp-input.sp-reffind{margin:calc(7px*var(--ch)) 3.7% calc(8px*var(--ch));padding:0 calc(1.5% + 10px);font-size:16.5px}
+:root[data-look="room"] .sp-rail .sp-cards{flex:1 1 0;min-height:0;margin:0 max(12px,env(safe-area-inset-right,0px)) 0 12px;padding:14px 3px 24px;scroll-padding:14px 0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+}
+
+/* ---------- 11. A small phone, then a phone on its side: the glass, the paper and the cards need every line ---------- */
+@media (max-width:999px) and (max-height:600px){
+:root[data-look="room"] .sp-page{--sp-chin:12px;--sp-lid:0px}
+:root[data-look="room"] .sp-knobs{display:none}
+:root[data-look="room"] .sp-console>.sp-title{inset:auto auto 0 0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);border-image:none}
+:root[data-look="room"] .sp-phslip:not([hidden]){max-height:calc(100% - 92px)}
+:root[data-look="room"] .sp-phslip>.helpslip.sp-slip{padding-top:19px}
+}
+@media (max-width:999px) and (max-height:500px){
+:root[data-look="room"] .sp-ptabs{height:46px;padding-block:2px 0}
+:root[data-look="room"] .sp-bar{height:54px;padding-block:2px 8px}
+:root[data-look="room"] .sp-bar :is(.sp-libbtn,.key.sp-barrun){min-height:44px}
+/* the example is marked by its tag alone, its sentence would take the place of the code */
+:root[data-look="room"] .sp-console .sp-example{display:none}
+:root[data-look="room"] .sp-tag-bar:not([hidden]){display:inline-block}
+:root[data-look="room"] .sp-edhost .ed{--ed-pad-y:6px}
+:root[data-look="room"] .sp-bar::before{inset-block:-8px}
+:root[data-look="room"] .sp-phslip:not([hidden]){max-height:78%}
+:root[data-look="room"] .sp-phslip>.helpslip.sp-slip{margin:2px 12px 4px;padding:7px 16px 9px;line-height:1.38}
+/* the title of the note runs into its text */
+:root[data-look="room"] .sp-phslip>.helpslip:has(>h3)>:is(h3,h3+*){display:inline}
+:root[data-look="room"] .sp-phslip>.helpslip.sp-slip.sp-slip.sp-slip>h3{margin-right:10px;font-size:20px}
+:root[data-look="room"] .sp-phslip .help-act{margin-top:5px}
+:root[data-look="room"] .sp-phslip>.helpslip.sp-slip::after{inset:0;border-image:none;background:#EFDCA6}
+/* the paper is longer than the window: it moves as a whole, and the rows come right below its torn edge. What it is called is said, not shown. */
+:root[data-look="room"] .sp-page[data-pane="result"] .sp-out{padding-top:9px}
+:root[data-look="room"] .sp-out.sp-out:not(.stack)>.ledger{--lg-max:none;flex:none;padding-top:1px}
+:root[data-look="room"] .sp-out .ledger:not(.compact) .lg th{height:30px}
+:root[data-look="room"] .sp-out .ledger>.sp-band{padding-block:7px 3px}
+:root[data-look="room"] .sp-out .ledger>.sp-band :is(.vband-title,.vband-body,.vband-body>.rich){display:inline;margin:0}
+:root[data-look="room"] .sp-out .ledger>.sp-band .vband-title.vband-title.vband-title{margin-right:10px;font-size:20px}
+:root[data-look="room"] .sp-out.sp-out .lg-scroll{overscroll-behavior:contain auto}
+:root[data-look="room"] .sp-out:not(.stack)>.ledger>.lg-title{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+/* what is said about the data stands beside the cards */
+:root[data-look="room"] .sp-page[data-pane="tables"] .sp-cab{display:flex;flex:1 1 0;min-height:0}
+:root[data-look="room"] .sp-rail .sp-cards{padding-top:8px}
+:root[data-look="room"] .sp-page[data-pane="tables"] .sp-head{flex:none;flex-direction:column;justify-content:center;width:calc(192px + max(14px,env(safe-area-inset-left,0px)));height:auto;padding:10px 14px 10px max(14px,env(safe-area-inset-left,0px));background-size:900px 760px;background-position:-300px -70px}
+}
+
+/* ---------- 12. Phone: your queries are a drawer of the same cabinet. ---------- */
+@media (max-width:999px){
+:root[data-look="room"] dialog.sheet:has(.sp-lib){
+  --ground:#3C5747;--ground-3:#3C5747;--text:var(--sp-paint);--text-2:var(--sp-paint);--text-3:var(--sp-paint);--hair:rgba(6,28,20,.34);--hair-2:var(--sp-paint);--term:var(--sp-paint);--focus:#FFF6DF;
+  isolation:isolate;display:flex;flex-direction:column;box-sizing:border-box;inset:auto 0 4px;width:calc(100% - 4px);max-width:560px;height:min(88dvh,760px);max-height:none;padding:19px 19px 18px;overflow:hidden;border:0;border-radius:0;background:none;box-shadow:none;color:var(--text)}
+:root[data-look="room"] dialog.sheet:has(.sp-lib)::before{content:"";position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:url(img/drawer-plain.webp) 80 fill/34px stretch;background:linear-gradient(#648D74,#648D74) 50%/calc(100% - 30px) calc(100% - 30px) no-repeat;filter:var(--sp-steel);pointer-events:none}
+:root[data-look="room"] dialog.sheet:has(.sp-lib) .dlg-h{flex:none;position:static;padding:0 0 8px;border:0;background:none}
+:root[data-look="room"] dialog.sheet:has(.sp-lib) .dlg-h h2{padding:5px 14px 4px;border:9px solid transparent;border-image:url(img/label-2x.webp) 60 fill/15px stretch;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 34px) calc(100% - 34px) no-repeat border-box,linear-gradient(#8E856D,#8E856D) 50%/calc(100% - 15px) calc(100% - 15px) no-repeat border-box;color:var(--sp-ink)}
+:root[data-look="room"] dialog.sheet:has(.sp-lib) .dlg-b{flex:1 1 0;min-height:0;padding:0;overflow:hidden}
+:root[data-look="room"] .sp-lib{display:flex;flex-direction:column;height:100%}
+:root[data-look="room"] .sp-lib .sheet-group{flex:none;display:flex;flex-wrap:wrap;gap:10px 12px;margin:0;padding:0 7px 14px}
+:root[data-look="room"] .sp-lib .menu-row{width:auto;min-height:46px;padding:1px 14px 9px;border:1px solid transparent;border-image:url(img/key.webp) 40 52 70 52 fill/16px 21px 28px/5px 9px 12px stretch;border-radius:8px;background:var(--u-key);color:var(--rm-plastic-ink);font-size:15.5px;font-weight:600}
+:root[data-look="room"] .sp-lib .menu-row:active{border-image-source:url(img/key-down.webp);padding:4px 14px 6px}
+/* a closed drawer is cut out of the picture of the front */
+:root[data-look="room"] .seg.sp-libseg{flex:none;display:grid;grid-template-columns:132px 132px;justify-content:center;gap:8px;height:72px;margin:0;padding:0}
+:root[data-look="room"] .seg.sp-libseg button,:root[data-look="room"] .seg.sp-libseg button+button{height:72px;padding:0 6px 11px;background:var(--sp-head) -15.4px -67px/440px 207px no-repeat,var(--sp-u-card) 50% 20px/98px 22px no-repeat,var(--sp-u-steel)}
+:root[data-look="room"] .seg.sp-libseg button[aria-pressed="true"]{padding:30px 6px 11px;background:none}
+:root[data-look="room"] .seg.sp-libseg button[aria-pressed="true"]::before{left:-13px;right:-13px;top:-12px;height:115px}
+:root[data-look="room"] .sp-lib .sp-panel:not([hidden]){display:flex;flex:1 1 0;flex-direction:column;gap:0;min-height:0;margin-top:6px}
+:root[data-look="room"] .sp-lib .sp-panel-h{flex:none;box-sizing:border-box;height:62px;margin:0 2px 8px;padding:0 12px;border:9px solid transparent;border-image:url(img/label-2x.webp) 60 fill/14px stretch;background:linear-gradient(#DAD5C9,#DAD5C9) 50%/calc(100% - 32px) calc(100% - 32px) no-repeat border-box,linear-gradient(#8E856D,#8E856D) 50%/calc(100% - 15px) calc(100% - 15px) no-repeat border-box}
+:root[data-look="room"] .sp-lib .sp-panel-h .plain{color:#0E4638;text-decoration-color:rgba(14,70,56,.5)}
+:root[data-look="room"] .sp-lib .sp-list{flex:1 1 0;min-height:0;margin:0 3px;padding:14px 5px 26px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;background:linear-gradient(#0D1A15,#20332A 60%);box-shadow:inset 0 9px 9px rgba(0,0,0,.6)}
+:root[data-look="room"] .sp-lib .sp-none{margin:14px 12px 0;border-radius:7px;box-shadow:2px 5px 8px rgba(6,20,14,.6)}
+@media (max-height:560px){
+:root[data-look="room"] dialog.sheet:has(.sp-lib) .dlg-b{overflow:auto}
+:root[data-look="room"] .sp-lib{height:auto}
+:root[data-look="room"] .sp-lib .sp-list{flex:none;overflow:visible}
+}
+}
+
+/* ---------- 13. Print, forced colours ---------- */
+/* on real paper: the query, below it what came out */
+@media print{
+  :root[data-look="room"][data-route="scratchpad"] :is(body,#view,.sp-page,.sp-work,.ed,.ed-scroll,.ed-grid,.ed-code){display:block;height:auto;min-height:0;max-height:none;padding:0;overflow:visible;border:0;background:none;box-shadow:none}
+  :root[data-look="room"] .sp-page :is(.sp-ptabs,.sp-bar,.sp-cab,.sp-knobs,.mc-bar,.mc-act,.sp-example,.sp-idle,.ed-g,.ed-ta,.ed-cur,.lg-morecols,.lg-foot .tlink){display:none!important}
+  :root[data-look="room"] .sp-page::before,:root[data-look="room"] .sp-page::after,:root[data-look="room"] .sp-page :is(.sp-console,.sp-out,.ledger,.sp-solo,.lg-frame)::before,:root[data-look="room"] .sp-page :is(.sp-console,.ledger,.sp-solo,.lg-frame)::after{content:none!important}
+  :root[data-look="room"] .mc.sp-console.sp-console.sp-console{display:block!important;height:auto;padding:0;overflow:visible;color:#000}
+  :root[data-look="room"] .sp-console>.sp-title{position:static;display:block;width:auto;height:auto;margin:0 0 12px;padding:0;clip-path:none;border:0;border-image:none;background:none;color:#000}
+  :root[data-look="room"] .sp-edhost{overflow:visible}
+  :root[data-look="room"] .sp-page .ed-hl,:root[data-look="room"] .sp-page .ed-hl span{color:#000!important}
+  :root[data-look="room"] .sp-page .sp-out{display:block!important;margin:20px 0 0;padding:0;overflow:visible}
+  :root[data-look="room"] .sp-page .sp-out :is(.ledger,.lg-frame,.lg-scroll,.lg-wrap){display:block;max-height:none;padding:0;overflow:visible;background:none;box-shadow:none;animation:none!important}
+}
+@media (forced-colors:active){
+  :root[data-look="room"] :is(.sp-page,.sp-console,.sp-cab,.sp-rail,.sp-bar)::before,:root[data-look="room"] :is(.sp-page,.sp-console,.sp-cab,.sp-rail)::after,:root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button[aria-pressed="true"]::before,:root[data-look="room"] dialog.sheet:has(.sp-lib)::before{content:none!important}
+  :root[data-look="room"] :is(.mc.sp-console.sp-console.sp-console,.sp-cab,.sp-t,.sp-list>li,.sp-links,.sp-panel-h,.sp-own-h),:root[data-look="room"] dialog.sheet:has(.sp-lib){border:1px solid CanvasText}
+  :root[data-look="room"] .sp-console>.sp-title{border-image:none;color:CanvasText}
+  :root[data-look="room"] :is(.mc.sp-console>.mc-act :is(.ghost,button.plain),.sp-head .ghost,.sp-libbtn,.sp-lib .menu-row,.seg.sp-tabs button,.seg.sp-libseg button){border-image:none;border:1px solid ButtonText;color:ButtonText}
+  :root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button[aria-pressed="true"],:root[data-look="room"] .sp-ptabs button[aria-selected="true"]{outline:2px solid Highlight;outline-offset:-4px;color:CanvasText}
+  :root[data-look="room"] :is(.sp-knobs,.sp-idle,.sp-page[data-pane] .sp-head,.sp-page[data-pane] .sp-rail,.seg.sp-libseg button,.sp-lib .sp-list){background:none}
+  :root[data-look="room"] .sp-input.sp-reffind{border:1px solid ButtonText}
+  :root[data-look="room"] .sp-out>:is(.ledger,.sp-solo,.sp-idle){border:1px solid CanvasText;background:Canvas!important}
+  :root[data-look="room"] .sp-out::before,:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo,.sp-idle)::before,:root[data-look="room"] .sp-out>:is(.ledger,.sp-solo,.sp-idle)::after{content:none!important}
+  :root[data-look="room"] .seg:is(.sp-tabs,.sp-libseg) button[aria-pressed]{padding:0 6px}
+  :root[data-look="room"] .sp-edhost .is-slid .ed-g{background:Canvas}
+  :root[data-look="room"] .sp-ptabs button[aria-selected="true"]::after{content:none}
+  :root[data-look="room"] dialog.sheet:has(.sp-lib){background:Canvas}
+  :root[data-look="room"] dialog.sheet:has(.sp-lib) .dlg-h h2{border:0}
+  :root[data-look="room"] .sp-lib .sp-panel-h{border-image:none}
+}

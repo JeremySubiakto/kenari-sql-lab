@@ -211,7 +211,7 @@
     return order.flat().slice(0, MAX_ITEMS + 4);
   }
 
-  /* ---------- Small helpers ---------- */
+  /* ---------- Small functions ---------- */
   const CURLY = /[\u2018\u2019\u201A\u201B\u2032\u201C\u201D\u201E\u2033\u00A0\u2009\u202F\u200B\u2013\u2014]/;
   /** Word processors and phone keyboards swap in curly quotes and long dashes, which SQL cannot read. */
   const straighten = (s) => s
@@ -451,6 +451,15 @@
 
     const fire = () => { if (o.onInput) o.onInput(ta.value); };
 
+    /* In Safari a new selection also takes the focus, and on a phone the page then looks as if the keyboard were up. A disabled field cannot take it. */
+    const quietly = (change) => {
+      const away = document.activeElement !== ta;
+      if (away) ta.disabled = true;
+      change();
+      if (away) ta.disabled = false;
+    };
+    const select = (s, e) => quietly(() => ta.setSelectionRange(s, e));
+
     /** Replaces a range. With focus it uses execCommand, which keeps native undo. Without focus it edits directly. */
     const edit = (s, e, text) => {
       const before = ta.value;
@@ -466,7 +475,7 @@
       }
       if (!done) {
         if (ta.value !== before) ta.value = before;
-        ta.setRangeText(text, s, e, 'end');
+        quietly(() => ta.setRangeText(text, s, e, 'end'));
         afterChange();
       }
       internal = false;
@@ -487,7 +496,7 @@
       const k = ((ix % blanks.length) + blanks.length) % blanks.length;
       touched = true;
       if (opts && opts.focus) ta.focus({ preventScroll: true });
-      ta.setSelectionRange(blanks[k][0], blanks[k][1]);
+      select(blanks[k][0], blanks[k][1]);
       syncSelection();
       if (document.activeElement !== ta) reveal(blanks[k][0]);
       return true;
@@ -755,6 +764,8 @@
         if (!this.shown) return;
         const inset = this.inset();
         const rootStyle = document.documentElement.style;
+        /* Little is left above the keyboard (a small phone, or one on its side): both rows of keys stand in one, so the query keeps its lines. */
+        this.el.classList.toggle('is-low', (window.visualViewport ? visualViewport.height : innerHeight) < 330);
         rootStyle.setProperty('--kb-inset', inset + 'px');
         rootStyle.setProperty('--kb-safe', inset > 0 ? '0px' : 'env(safe-area-inset-bottom, 0px)');
         rootStyle.setProperty('--keybar-h', this.el.offsetHeight + 'px');
@@ -1095,11 +1106,13 @@
           const ix = blanks.findIndex(([a]) => a >= from);
           selectBlank(ix < 0 ? 0 : ix);
         } else {
-          ta.setSelectionRange(s + t.length, s + t.length);
+          select(s + t.length, s + t.length);
           syncSelection();
         }
         keybar.paint();
       },
+      /** Puts the cursor somewhere without taking the focus. */
+      select,
       /** Leaves the editor at once, key bar included: for Run, whose tap has already landed. */
       blur() {
         ta.blur();
@@ -1126,7 +1139,7 @@
         touched = true;
         paint();
         if (wantsFocus()) ta.focus({ preventScroll: true });
-        ta.setSelectionRange(range[0], range[1]);
+        select(range[0], range[1]);
         syncSelection();
         reveal(range[1]);
         reveal(range[0]);

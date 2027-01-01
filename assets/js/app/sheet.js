@@ -32,10 +32,10 @@
 
     if (!earned.length) {
       patterns.append(el('div', { class: 'cs-empty' },
-        el('div', { class: 'cs-empty-ros', html: UI.rosette(0, 76) }),
+        el('div', { class: 'cs-empty-ros', html: UI.levelMark(0, 76) }),
         el('div', { class: 'cs-empty-t' },
-          el('h3', { text: 'Your first pattern is one mission away' }),
-          el('p', { text: 'Each mission you finish leaves its query pattern here, ready to copy.' }),
+          el('h3', { text: 'No patterns yet' }),
+          el('p', { text: 'Finish a mission and its pattern is here, ready to copy.' }),
           next ? el('a', { class: 'key canary cs-cta', href: '#/m/' + next.id }, State.doneCount() ? 'Continue: Mission ' + next.id + ' ' + next.title : 'Start Mission ' + next.id, el('span', { html: UI.icons.arrow })) : null)));
     }
     const levelGroups = [];
@@ -46,7 +46,7 @@
       const list = el('div', { class: 'cs-pats' });
       const group = el('details', { class: 'cs-level', open: true },
         el('summary', {},
-          el('span', { class: 'cs-level-ros', html: UI.rosette(level.n, 38) }),
+          el('span', { class: 'cs-level-ros', html: UI.levelMark(level.n, 38) }),
           el('span', { class: 'cs-level-t' },
             el('b', { text: 'Level ' + level.n + ', ' + level.title }),
             el('small', { text: 'Rank: ' + level.rank })),
@@ -64,7 +64,7 @@
       levelGroups.push(group);
       patterns.append(group);
     }
-    /* What a search would find in missions not cleared yet, without giving those patterns away. */
+    /* What a search would find in missions that are not done yet, without giving those patterns away. */
     const unearned = withPattern.filter((l) => !State.isDone(l.id));
     const stillNote = el('p', { class: 'cs-still' });
     if (earned.length && unearned.length) patterns.append(stillNote);
@@ -116,13 +116,18 @@
         : el('td', { 'data-c': i >= 2 ? i - 2 : null, class: i === 1 ? 'lab' : null }, el('code', { text: cell })))));
       dt.tBodies[0].append(add('dialects', tr, row.join(' ')));
     }
-    /* On a phone six columns cannot fit, so it compares this lab with one product at a time. */
-    const seg = el('div', { class: 'seg cs-seg', role: 'group', 'aria-label': 'Compare SQLite with', style: { gridTemplateColumns: 'repeat(' + others.length + ',minmax(0,1fr))' } },
+    /* On a phone six columns cannot fit, so it compares this lab with one product at a time. The chosen one moves next to the task. */
+    const beside = (i) => {
+      const box = dt.closest('.rich-tbl'), head = dt.tHead.rows[0].cells;
+      if (box) box.scrollTo({ left: head[i + 2].offsetLeft - head[0].offsetWidth, behavior: UI.motionOK() ? 'smooth' : 'auto' });
+    };
+    const seg = el('div', { class: 'seg cs-seg', role: 'group', 'aria-label': 'Compare SQLite with' },
       others.map((name, i) => el('button', {
         type: 'button', text: name, 'aria-pressed': i === 0 ? 'true' : 'false',
         onClick: (e) => {
           dt.dataset.show = String(i);
           seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false'));
+          beside(i);
         }
       })));
     const dialectCount = el('span', { class: 'cs-n' });
@@ -145,8 +150,9 @@
       const b = el('button', {
         type: 'button', 'data-key': s.key,
         onClick: () => {
-          /* The sheet is very long on a phone, so a chip jumps there at once. */
-          s.node.scrollIntoView({ block: 'start', behavior: UI.motionOK() && UI.isWide() ? 'smooth' : 'auto' });
+          /* A part that is near slides into view. To one that is far away the page jumps: with every pattern earned it is very long. */
+          const near = Math.abs(s.node.getBoundingClientRect().top) < window.innerHeight * 1.5;
+          s.node.scrollIntoView({ block: 'start', behavior: near && UI.motionOK() && UI.isWide() ? 'smooth' : 'auto' });
           const h = s.node.querySelector('h2');
           if (h) h.focus({ preventScroll: true });
         }
@@ -165,8 +171,8 @@
     const none = el('div', { class: 'cs-none', hidden: true });
 
     const lead = !earned.length
-      ? 'The patterns fill in as you finish missions.'
-      : 'You have earned ' + earned.length.toLocaleString('en-US') + ' of ' + plural(withPattern.length, 'pattern') + ' so far. Copy one and change the names.';
+      ? 'Each mission you finish adds a pattern. The glossary is already here.'
+      : 'You have ' + earned.length + ' of ' + plural(withPattern.length, 'pattern') + '. Copy one and change the names.';
 
     const main = el('div', { class: 'cs-main' },
       el('div', { class: 'cs-find' }, el('span', { class: 'cs-find-i', html: FIND_ICON }), input),
@@ -227,7 +233,7 @@
       const first = list.find((l) => !next || l.index >= next.index) || list[0];
       stillNote.append(
         terms.length
-          ? plural(list.length, 'more pattern') + ' on this search ' + (list.length === 1 ? 'is' : 'are') + ' waiting in missions you have not cleared. '
+          ? (list.length === 1 ? '1 more pattern matches, in a mission' : list.length + ' more patterns match, in missions') + ' you have not done yet. '
           : plural(list.length, 'more pattern') + ' to earn. ',
         el('a', { class: 'plain', href: '#/m/' + first.id, text: 'Go to Mission ' + first.id + ', ' + first.title }));
     };
@@ -262,7 +268,7 @@
         found.hidden = true;
         none.hidden = false;
         none.replaceChildren(
-          el('h3', {}, 'Nothing here matches "' + input.value.trim() + '"'),
+          el('h3', {}, 'Nothing found for "' + input.value.trim() + '"'),
           el('p', { text: 'Try a shorter word, or the Excel name for it.' }),
           el('button', { type: 'button', class: 'ghost', text: 'Clear the search', onClick: () => { input.value = ''; apply(); input.focus(); } }));
         const anyStill = stillNote.isConnected && !stillNote.hidden;
@@ -298,10 +304,8 @@
           if (!e.isIntersecting) continue;
           const s = SECTIONS.find((x) => x.node === e.target);
           navLinks.forEach((b) => (b === s.navB ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-          /* On a phone the chips scroll sideways, so the current one stays in view. */
-          if (!UI.isWide()) nav.scrollTo({ left: s.navB.offsetLeft - (nav.clientWidth - s.navB.offsetWidth) / 2, behavior: UI.motionOK() ? 'smooth' : 'auto' });
         }
-      /* On a phone the mark follows a thin line just under the sticky search and chips. */
+      /* On a phone the mark follows a thin line just under the sticky search and tabs. */
       }, { rootMargin: UI.isWide() ? '-20% 0px -70% 0px' : '-172px 0px -' + Math.max(0, window.innerHeight - 176) + 'px 0px' });
       SECTIONS.forEach((s) => spy.observe(s.node));
     }
